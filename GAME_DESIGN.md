@@ -134,7 +134,6 @@ Dây dài 1.9 (cũ 2.4) để đáy cung nằm ngay trên cốc máy bắn đặ
 - **Sao bay vào bộ đếm gấu** mỗi khi hạ một gấu.
 - **Lồng nổ tung** ở màn boss: chấn song bay ra, sao xoay, hải cẩu được thả đáp đất vẫy tay.
 - **Ăn mừng trên bụng gấu**: hải cẩu dừng trên gấu đã gục thì đứng lên ăn mừng.
-- **Ninja đá chéo** vào gấu đứng gần nhất phía dưới (thay cho rơi thẳng khi có gấu trong tầm 5 đơn vị).
 - **Vua Gấu bốc hơi giận** từ hai tai khi đứng trên bệ.
 
 ### R7d. Sau khi chơi lại bản flashmuseum (đã làm 12/11)
@@ -158,7 +157,7 @@ Dây dài 1.9 (cũ 2.4) để đáy cung nằm ngay trên cốc máy bắn đặ
 - **Tạm dừng**: màn tối đi, chữ "TẠM DỪNG" lớn, hàng nút Tiếp tục / Chơi lại / Bản đồ / Âm thanh (không có panel).
 - **Bản đồ**: nút màn là **đá "?"** (`node_stone`), màn đã qua = **đá có sao vàng** (`node_star`), màn kế = hải cẩu đứng
   trên **đệm xanh phát sáng** (`node_glow`); boss = lồng trên đá, màn thưởng = cá; không số màn, không chú thích, không tên
-  vùng. Giữ của game: đếm sao góc phải, nút Nâng cấp, hàng 3 sao nhỏ dưới đá đã qua, khóa dưới đá chưa mở.
+  vùng. Giữ của game: đếm sao góc phải, nút Cửa hàng, hàng 3 sao nhỏ dưới đá đã qua, khóa dưới đá chưa mở.
 - **Menu chính**: logo ngang giữa trên, nút Chơi vàng to ở giữa, hàng Cách chơi / Cài đặt / Giới thiệu dưới; loa / nhạc /
   ? trên-giữa. **Lần Chơi đầu** (chưa có sao màn 1) vào thẳng màn 1, không qua thẻ Cách chơi và bản đồ: màn 1 tự dạy bằng gợi ý trong game (R9, 15/11; trước đó mở thẻ Cách chơi).
 - **Tường phải hố bắn** cao thêm `WallRaise` ngay trong tranh: `Tools/prep_backgrounds.py` `raise_wall()` kéo giãn phần
@@ -171,7 +170,7 @@ Dây dài 1.9 (cũ 2.4) để đáy cung nằm ngay trên cốc máy bắn đặ
   (sao, choáng); màn 12 boss có 2 mạng. Nút sàn chỉ **hất boss khỏi bệ xuống sàn một lần** (dễ trúng hơn), không trừ mạng.
   Các mục cũ nói "Vua Gấu Băng to gấp đôi / thanh máu dọc / trèo lại bệ" ở §0, §2, §8, §11 không còn đúng.
   `ui_bar` (64×32 px) dùng viền 9-slice 14 px (viền 44 px chung của `ui_*` lớn hơn ảnh).
-- **Giữ cửa hàng và sao** (người dùng 13/11: "vẫn giữ cửa hàng"): bản đồ có đếm sao + nút Nâng cấp + hàng sao nhỏ; bảng
+- **Giữ cửa hàng và sao** (người dùng 13/11: "vẫn giữ cửa hàng"): bản đồ có đếm sao + nút Cửa hàng + hàng sao nhỏ; bảng
   kết quả có 3 sao. **Bỏ điểm**: không hiện điểm ở kết quả, không còn chữ "+điểm" bay lên (điểm vẫn tính ngầm cho sao thứ 3).
 - **Pha 1 theo CPC §16.1** (người dùng 13/11: "xem kĩ lại cpc để sửa lại pha 1 và 2"): lối thoát là cả khoảng hở trên tường
   phải (`WallRaise` 0, tranh không kéo tường nữa: `WALL_RAISE` 0), cú bắn dẹt hơn (`strikeAngle` 40). Thay các số 12/11
@@ -180,8 +179,8 @@ Dây dài 1.9 (cũ 2.4) để đáy cung nằm ngay trên cốc máy bắn đặ
   pha 1 → đường bay pha 2** (`GameManager` không truyền `launch.Exits` nữa).
 - **Khối đứng yên** (CPC §17.1): mọi `Block` là `Static`; khối bị trúng thì vỡ, khối bên cạnh giữ nguyên chỗ, không có tháp đổ.
   Gấu vẫn là vật lý nên rơi khi khối dưới chân vỡ.
-- **Vật lý và hoạt ảnh theo CPC** (người dùng 13/11): mọi hải cẩu nảy thêm `BaseBounces` 2 lần như quả bóng sau cú trúng đầu
-  (nâng cấp Cuộn tròn cộng thêm), kéo **đuôi khói xám** (`Fx.Smoke`) khi đang nảy; **gấu luôn quay mặt sang trái** (phía
+- **Vật lý và hoạt ảnh theo CPC** (người dùng 13/11): mọi hải cẩu nảy thêm `BaseBounces` 2 lần như quả bóng sau cú trúng đầu,
+  kéo **đuôi khói xám** (`Fx.Smoke`) khi đang nảy; **gấu luôn quay mặt sang trái** (phía
   hải cẩu bay vào; người dùng 13/11), không quay theo hải cẩu.
   Màn 2 = cổng vòm (2 cột 3 khối + dầm 5 khối, cần 3), màn 3 = tháp 6 khối + dầm chữ T + bậc băng (cần 4), mỗi màn 6 con;
   `Design.Row` xếp dầm ngang.
@@ -266,7 +265,7 @@ Luật áp dụng cho mọi màn hình và màn chơi từ nay:
 - **Chạm**: mọi ngón tay đều tính (`GameInput.ActionPressed` duyệt hết `touches`), không chỉ ngón đầu tiên.
 - **Cụm nút tròn trên-giữa** cách nhau đúng `UiKit.MinHit` (130) để vùng chạm không chồng nhau. Nhãn nút chừa 20 px mỗi đầu.
 - **Shop**: 3 thẻ nằm trong ±800 (vừa 4:3), dùng safe area; nút giá chỉ ghi số + sao; chưa đủ sao thì nút xám + ổ khóa, bấm vào
-  hiện "Cần thêm N sao". Nút Nâng cấp trên bản đồ có huy hiệu sao ghi số sao còn tiêu được, nhấp nháy khi mua được gì đó.
+  hiện "Cần thêm N sao". Nút Cửa hàng trên bản đồ có huy hiệu sao ghi số sao còn tiêu được, nhấp nháy khi mua được một skin.
 - **Thẻ kết quả**: bỏ dòng "Tổng gấu" (vẫn có ở thẻ nhiệm vụ và trang Thống kê) để lấy chỗ ghi luật dưới 3 sao; mỗi sao nằm trên đúng luật của nó (sao giữa có thể trống khi sao thứ ba đạt; ở màn boss luật sao giữa ghi "Hạ trùm khi còn dư hải cẩu"). Thắng màn boss
   ghi câu kết. Màn bonus ghi "Cá đã gom x/y".
 - **Màn 1–3 là màn dạy** (`tutorial: true`): màn 3 cần 3 gấu (trước là 4 và tắt trợ giúp). Màn dạy vẽ 8 chấm theo đường lao
@@ -299,7 +298,7 @@ Luật áp dụng cho mọi màn hình và màn chơi từ nay:
 ### R10. Giao diện phương án A "Arcade Bold" (người dùng 16/11: "làm A thử đi"; 6 phương án ở canvas Seal Catapult UI Concepts)
 Học theo Angry Birds 2; thay cụm nút tròn trên-giữa của R7e:
 - **Menu chính**: góc trái trên = chân dung hải cẩu + tên vùng + "Màn N" (màn sẽ chơi); góc phải trên = số sao còn tiêu
-  · nút Cách chơi · nút Cài đặt. Logo giữa trên. Hai **dải nút lớn** hai bên (300×112): trái Nâng cấp (mở shop ngay tại menu)
+  · nút Cách chơi · nút Cài đặt. Logo giữa trên. Hai **dải nút lớn** hai bên (300×112): trái Cửa hàng (mở shop ngay tại menu)
   · Truyện; phải Bản đồ · Thống kê. Dưới giữa: **một nút Chơi to** "Chơi · Màn N" vào thẳng màn tiếp theo
   (`MapView.CurrentLevel`), không qua bản đồ. Bật/tắt âm thanh, nhạc nằm trong Cài đặt (thanh trượt) và menu tạm dừng.
   Nút Giới thiệu bỏ khỏi menu (tác giả, phông chữ đã có trong Cài đặt).
@@ -308,7 +307,7 @@ Học theo Angry Birds 2; thay cụm nút tròn trên-giữa của R7e:
   (gợi ý tự hiện ở màn dạy và khi hải cẩu bay vòng lâu).
 - **Menu tạm dừng**: thêm nút tròn bật/tắt nhạc dưới hàng nút (nút Âm thanh vẫn ở cuối hàng).
 - **Thẻ thắng**: Bản đồ và Chơi lại thành nút vuông chỉ có hình (120×108); "Tiếp tục" là nút lớn duy nhất (560).
-- **Nhất quán mọi trang** (người dùng 16/11: "nhất quán lại mọi thứ của app"): màn toàn trang (Bản đồ, Nâng cấp) dùng chung
+- **Nhất quán mọi trang** (người dùng 16/11: "nhất quán lại mọi thứ của app"): màn toàn trang (Bản đồ, Cửa hàng) dùng chung
   **thanh trên** `UiKit.TopBar`: nút Back vuông 104 ở góc trái, tiêu đề 64 px cạnh nó, viên sao ở góc phải. Bản đồ: tiêu đề
   là tên vùng của trang, không còn nút âm thanh/nhạc. Bảng popup (Cách chơi, Giới thiệu, Thống kê, Cài đặt) dùng chung dải tiêu đề
   `UiKit.Ribbon`; bảng cao (Cách chơi, Cài đặt) thu nhỏ theo chiều cao màn hình để dải không bị cắt trên 21:9. Nút chính luôn Vàng, nút phụ Xanh, nút nhấn mạnh Cam; trang mới phải dùng hai helper này.
@@ -409,7 +408,6 @@ Học theo Angry Birds 2; thay cụm nút tròn trên-giữa của R7e:
   mới như cpc, nhiều kiểu vào … mỗi loại hoạt ảnh sẽ có nhiều kiểu"; "tăng khung hình lên để hoạt ảnh mượt mà"; "cẩn thận vẽ lỗi"):
   - Cú chạm đầu tiên không còn cuộn thành bóng: hải cẩu văng ra kiểu búp bê vải, khung hình tự xoay (thân không quay).
     4 kiểu văng: lộn nhào, nhào lộn dang tay (`fling_cartwheel`), lộn ngược (`fling_backflip`), xoắn ốc (`fling_corkscrew`).
-    Chỉ nâng cấp Ice Spikes còn là quả bóng gai (đó là hình của nâng cấp).
   - Mỗi hải cẩu bốc một kiểu riêng (`PupRig.Variant`) cho từng loại: bay ra ở pha 1 (cũ, hoảng loạn `launch_panic`, siêu
     nhân `launch_hero`; mỗi bộ có góc vẽ riêng `ArtAngle` 35°/25°/15°), kẹt vách (nằm ngửa đạp chân, vùi đầu `stuck_buried`,
     mặt bẹp `stuck_splat`), nghỉ (ngồi choáng, hoặc nằm bẹp co giật `flat`).
@@ -641,7 +639,7 @@ Android: thẻ "Star Upgrade" sau khi đủ sao: danh sách kỹ năng, chọn m
 1. **Canh nhịp dễ hiểu, khó thành thạo:** một nút chạm cho cả hai pha; nhìn là biết, luyện mới giỏi.
 2. **Phá phải đã tay:** khối văng, gấu lộn nhào, rung camera, điểm bay lên; vật lý thật nhưng hướng về niềm vui.
 3. **Dễ thương, không bạo lực:** gấu bị "hạ" là lộn nhào choáng váng, không máu, không đau.
-4. **Chơi lại có lý do:** sao, danh hiệu "Hoàn hảo", cá giấu, nâng cấp mở thêm cách chơi.
+4. **Chơi lại có lý do:** sao, danh hiệu "Hoàn hảo", cá giấu, skin mua bằng sao.
 
 ## 2. Thế giới & nhân vật
 
@@ -675,11 +673,11 @@ trường tương phản với đêm cực quang ở hố bắn và menu.
 
 ```
 Bản đồ (chọn màn) → Màn chơi: Pha 1 (bắn N hải cẩu) → Chuyển cảnh (camera lia) → Pha 2 (M hải cẩu đã thoát tấn công)
-→ Kết quả (sao, Hoàn hảo, cá) → Bản đồ (mở màn kế / nâng cấp)
+→ Kết quả (sao, Hoàn hảo, cá) → Bản đồ (mở màn kế / cửa hàng skin)
 ```
-- Số hải cẩu mỗi màn N = 5–8 (+ nâng cấp Bầy). Chỉ con **thoát được** hố mới được tấn công; con bay hỏng là mất.
+- Số hải cẩu mỗi màn N = 5–8. Chỉ con **thoát được** hố mới được tấn công; con bay hỏng là mất.
 - Thắng khi hạ hết gấu. Thua khi hết hải cẩu mà gấu còn. Còn dư hải cẩu = thưởng sao.
-- Sao mua nâng cấp. Danh hiệu Hoàn hảo và cá giấu là mục tiêu chơi lại.
+- Sao mua skin (chỉ đổi hình). Danh hiệu Hoàn hảo và cá giấu là mục tiêu chơi lại.
 
 ## 4. Pha 1 · Hố bắn
 
@@ -734,29 +732,15 @@ xuyên tiếp (chậm 15%). **Trúng đá:** nảy, không phá. **Đáp đất:
 (frame walk), con kế bay vào. **Camera** lia theo hải cẩu theo trục dọc (và ngang nhẹ) trong đấu trường rộng 1.3 màn 🆕.
 Hạ đủ mục tiêu vẫn chơi tiếp các con còn lại để lấy Perfect (hạ **tất cả** gấu) 🆕.
 
-🆕 Cần làm: **vòng tăng tốc** (hoop, ảnh #9), **lửa** (ảnh #10), **đổi hướng ninja** (ảnh #13) — xem §6; **cá giấu** và
+🆕 Cần làm: **vòng tăng tốc** (hoop, ảnh #9), **lửa** (ảnh #10), ~~đổi hướng ninja~~ (đã bỏ 07/12, §6); **cá giấu** và
 **lồng** — xem §7.
 
-## 6. Kỹ năng bay & nâng cấp
+## 6. Kỹ năng bay & nâng cấp (đã bỏ)
 
-Tham chiếu gắn kỹ năng vào **loại chim** trong hàng (mũ khác nhau), mở theo màn, không mua. Game mình gộp: **loại hải cẩu**
-(mũ len màu khác) xuất hiện trong hàng từ màn mở khoá, mỗi loại có kỹ năng riêng tự kích hoạt; **sao mua cấp** để kỹ năng mạnh
-hơn (3 cấp). Hàng chờ hiện rõ mũ nào sắp tới lượt nên người chơi lên kế hoạch được.
-
-| Kỹ năng | Tác dụng trong pha 2 | Cách dùng | Mở ở | Trạng thái |
-|---|---|---|---|---|
-| Gai băng (Ice Spikes) | xuyên 1/2/3 khối băng khi lao | tự động | màn 3 | ✅ |
-| Cuộn tròn (Bouncy) | nảy thêm 1/2/3 lần sau va chạm | tự động | màn 2 | ✅ |
-| Bầy hải cẩu (Pod) | +1/+2/+3 hải cẩu mỗi màn | tự động | màn 4 | ✅ |
-| Chân chèo lái (Steer) | đổi hướng trên không 1/2/3 lần | vuốt trái/phải | màn 6 | ✅ (chưa có hướng dẫn) |
-| Vòng băng (Boost Ring) 🆕 | vòng đặt trong màn; bay qua vòng → tăng tốc, bay thẳng tiếp 3 đơn vị | bay qua | màn 5 (vật thể màn) | 🆕 |
-| Cầu lửa (Blaze) 🆕 | chạm lần 2 khi đang lao → bốc lửa, xuyên mọi khối băng cho tới cú va đá/gấu; mất lửa khi va | chạm lần 2 | màn 7 | 🆕 |
-
-❓ Có giữ Steer (vuốt) không, hay gộp vào "đổi hướng ninja" (chạm lần 2 khi đang lao → quay 90° xuống thẳng)? Một ngón tay
-chạm nhất quán hơn vuốt.
-
-Giá (sao) cấp 1/2/3: Gai 1/2/3 · Cuộn 1/2/3 · Bầy 1/2/3 · Ninja 2/2/3 · Lửa 2/2/3 = 32 sao cho cả shop; 12 màn cho tối đa
-36 sao (R9, 15/11: giá cũ cộng lại 117 sao nên không bao giờ mua nổi 1/3 shop; test `EconomyTests` giữ tổng giá ≤ số sao có trong game).
+**Bỏ hẳn khỏi game** (người dùng 07/12: "bỏ cái màu lông và nâng cấp đi nhé", chọn "Bỏ hẳn khỏi game"). Không còn Gai băng,
+Cuộn tròn, Bầy, Ninja, Lửa: mọi hải cẩu như nhau, xuyên `GameTuning.basePierce` khối băng và nảy `BaseBounces` lần; chạm
+lần 2 khi đang lao không làm gì. Sao chỉ mua skin (§Shop). Save cũ: `upgrades` bị bỏ qua, `Skins.Normalize` tính lại
+`spentStars` = tổng giá skin đang sở hữu, nên sao đã tiêu cho nâng cấp và màu lông được trả lại.
 
 ## 7. Vật thể trong đấu trường
 
@@ -807,7 +791,7 @@ trong test tự động (`FullLevelReachesAResult`) và bằng tay trên máy �
 - Sao: ★ qua màn (hạ đủ số gấu yêu cầu) · +★ còn dư ≥ 1 hải cẩu (chỉ xảy ra khi hạ hết gấu trước con cuối) · +★ điểm ≥ 60% tổng điểm phá được của màn (tự tính khi dựng màn). Thẻ kết quả ghi luật dưới từng sao (R9).
 - Màn bonus (cá) luôn dùng hết hải cẩu nên chấm theo cá: ★ chơi xong · +★ gom ≥ 50% cá · +★ gom ≥ 80% cá (`StarRating.ComputeBonus`).
 - **Hoàn hảo** 🆕 (ảnh #7 "PERFECT MISSION"): hạ hết gấu **và** nhặt đủ 3 cá → huy hiệu vàng trên nút màn, +1 sao thưởng (❓).
-- Lưu: sao/màn, huy hiệu/màn, cấp nâng cấp, cài đặt, ngôn ngữ (JSON, có kiểm tra từng trường, lỗi thì về mặc định).
+- Lưu: sao/màn, huy hiệu/màn, skin đã mua/đang dùng, cài đặt, ngôn ngữ (JSON, có kiểm tra từng trường, lỗi thì về mặc định).
 
 ## 10. Màn hình & trải nghiệm
 
@@ -850,9 +834,7 @@ make_art ghi đè chừng nào `BEAR_ANIMS` còn trong `ASSETS` → khi có shee
 | Hải cẩu | idle / walk / leap / hang / flail / cheer / dizzy / ball / lever / launch / fall / glide | 4·3, 6·theo bước, 4·10, 4·5 (nhanh theo đu), 4·10, 4·8, 4·6, 1, 8·3/14, 4·10, 4·8, 4·8 | hàng chờ, đi trên cầu, bật chụp dây, đu, bị đập bay, mừng trên gờ, choáng, cuộn rơi, gạt cần, bay chéo, rơi khỏi hố, dự phòng bay | ✅ |
 | Hải cẩu | **fly** 8·9 | bay ngang qua đấu trường, vây vỗ như ngư lôi | ✅ sheet E (ChatGPT 11/11) |
 | Hải cẩu | **dive** 2·10 + xoay −90° trong 0.2 s rồi cuộn (ball) | chạm lần 1 | ✅ sheet E |
-| Hải cẩu | **ninja** 1 (trong bong bóng `bubble_ninja`, khựng 0.25 s) | chạm lần 2 có Ninja | ✅ sheet E |
 | Hải cẩu | **getup** 4·7 (nằm → chống tay → ngồi → đứng) rồi walk đi ra + mờ dần | nằm yên 0.8 s sau khi đáp | ✅ sheet E |
-| Hải cẩu | lửa = ball + vệt tia lửa cam mỗi 0.025 s | Blaze | ✅ (hiệu ứng code) |
 | Gấu | idle 4·3 (thở, chớp) / taunt 4·7 / dizzy 4·6 (+2 frame đầu = hit) / ko 4·5 (nằm, mắt X) | đứng gác, trêu, bị trúng, bị hạ nằm lại (frame vẽ nằm sẵn; gốc không xoay, collider nằm ngang) | ✅ `bear_sheet.png` (ChatGPT 11/11, gấu phe ác: cau có, nanh, sẹo, bụng phệ — người dùng: "gấu bên phe ác, nhìn hơi trẻ con" → vẽ lại) |
 | Gấu | **eat** 4·4 (tô cá) / **sleep** 4·2 (z bay) | tâm trạng `BearMood` theo màn | ✅ `bear_sheet_b.png` |
 | Vua Gấu | dùng bộ gấu ×2 cỡ; bay khỏi bệ (dizzy) → đáp (-1 mạng) → trèo lại (taunt, cung 1.4 s) → idle; hết mạng = ko | nút sàn cùng nhóm | ✅ code, art = gấu |
@@ -869,7 +851,7 @@ make_art ghi đè chừng nào `BEAR_ANIMS` còn trong `ASSETS` → khi có shee
 | Hố bắn | tường/trần đá 9-slice, nhũ, cầu dầm, dây, bảng đếm, máy đập + cần | lớp đá có vân/nhũ phong phú hơn (hiện phẳng) 🔧 |
 | Đấu trường | trời hoàng hôn, dải đồi + chân trời + biển băng, đá cuội lát, viền tuyết, dốc, khối băng/tuyết/đá | vòng băng, cá, lồng, thùng gỗ texture, nhũ rơi |
 | Bản đồ | đảo vùng 1 | nút thưởng/boss, huy hiệu Hoàn hảo, đảo vùng 2–3 |
-| UI | nút 3 màu, pill, panel, ribbon, icon 4 nâng cấp, glyph | icon Lửa, icon cá, huy hiệu |
+| UI | nút 3 màu, pill, panel, ribbon, glyph | icon cá, huy hiệu |
 | Hiệu ứng | bụi tuyết, mảnh băng, sao, vệt, tuyết rơi | lửa (trail), vòng sáng khi qua vòng |
 
 ## 12. Âm thanh
@@ -972,8 +954,6 @@ bật/tắt, EN/VI, tắt app mở lại giữ tiến trình, xoay hai chiều n
 ## 16. Quyết định đã chốt (người dùng 11/11/2026: "làm hết tất cả để hoàn thiện", theo đề xuất)
 
 1. **Lao:** theo tham chiếu — cắm đầu, rơi nhanh dần, giữ 30% đà ngang, nảy khi trúng gấu, combo ×N. Số trong `Tuning.asset`.
-1b. **Đổi hướng trên không:** chạm lần 2 (Ninja): hải cẩu khựng 0.25 s trong bóng thoại rồi lao thẳng xuống. Thay cho vuốt.
-2. **Cầu lửa:** kỹ năng mua bằng sao (cấp 1/2/3 = xuyên 2/4/∞ khối băng tới cú va cứng).
 3. **Hoàn hảo:** huy hiệu trên bản đồ, không thêm sao. Tổng sao vùng 1 = 36 (12 màn × 3).
 4. **Boss:** cuối vùng 1 (màn 12), màn thưởng là màn 11.
 5. **Tiền tệ:** chỉ sao.
@@ -1078,7 +1058,7 @@ Code dùng chung: `UiKit.Cast` (nhân vật đứng theo chân), `UiKit.ListRow`
     phần lớn tốc độ.
   - Trong game: `pup_sheet_16_flung.png` (16 khung, một vòng lộn nhào, vẽ đang bay sang phải, không mũ), chạy 0,65 s/vòng;
     thân KHÔNG xoay bằng code nữa (`PufferController.Spin` khoá xoay, chỉ lật mặt theo hướng bay); vệt `Fx.Smoke` xám
-    suốt lúc văng. Dáng lăn trên đất (`Roll`) và quả cầu gai (nâng cấp) giữ nguyên.
+    suốt lúc văng. Dáng lăn trên đất (`Roll`) giữ nguyên.
 - 16 khung, đợt 19/11 (tiếp): thêm `hang`, `hang_fast` (đu dây), `cheer_bare`, `walk_bare`. Còn dưới 16: `op_pull` (8),
   `lever`, `reach`, `grab`, `leap`, `ready`, `idle`/`idle_bare` (đứng yên + thở bằng code), `ball`/`ball_bare` (một hình
   xoay), `dive`, `ninja`.
@@ -1139,7 +1119,7 @@ Code dùng chung: `UiKit.Cast` (nhân vật đứng theo chân), `UiKit.ListRow`
     - Công cụ bám nhân vật: `Tools/cpc_track.py <giây bắt đầu> <độ dài> <fps> <out.png> [ô] [cột] [video]` (đốm tối đang
       chuyển động = chim cánh cụt). Luôn dùng nó, đừng nhìn khung toàn cảnh.
   - `ready`: khung 1 là dáng đứng (cao bằng `idle_2`, 283 px), khung 16 là dáng ngồi cũ; chạy một lần trong 0,25 s chờ ở
-    mép cầu (`EdgeCrouch`), rồi giữ. `ninja`: 16 khung lặp 0,8 s, cùng một dáng, chỉ khăn/băng đầu bay và chớp mắt.
+    mép cầu (`EdgeCrouch`), rồi giữ. `ninja` (đã bỏ 07/12 cùng nâng cấp, khung đã xoá): 16 khung lặp 0,8 s, cùng một dáng, chỉ khăn/băng đầu bay và chớp mắt.
   - Bộ chạy MỘT LẦN rồi giữ khung cuối (`op_pull`, `ready`): khung 16 phải là dáng đứng yên đẹp. Lần vẽ đầu `op_pull`
     kết thúc bằng mặt nhăn, phải xin lại "khung 16 gần giống khung 1".
   - `dive`: khung 0–9 chúi mũi một lần (0,25 s), 10–15 lặp dáng ngư lôi giữ góc -70° (`DiveArtAngle`), chỉ khăn và quả
@@ -1156,7 +1136,7 @@ Sáu reviewer đọc toàn bộ code; các luật dưới đây là kết quả,
   bản đồ (kiểm 5 tỉ lệ × 10 thế giới × 41 đá, có và không có tai thỏ 100 px ở màn dài hơn 16:9: không viên nào khuất
   hoặc nằm dưới nút; đá lồng và đá trùm phải lộ cả chỗ lồng/gấu đứng).
 - **Bốn góc bản đồ, mỗi góc một điều khiển**: Back trên-trái, mũi tên "vùng sau" trên-phải, mũi tên "vùng trước"
-  dưới-trái (cách đáy 114), Nâng cấp dưới-phải. Đây là hai chỗ duy nhất một nút 110 không che đá, lồng hay trùm của cả
+  dưới-trái (cách đáy 114), Cửa hàng dưới-phải. Đây là hai chỗ duy nhất một nút 110 không che đá, lồng hay trùm của cả
   10 thế giới ở mọi tỉ lệ (tìm bằng `Tools/map_reach.py`; giữa mép trái/phải che đá của 5 thế giới ở 16:9, dưới nút
   Back thì trông như hai nút Back). **Số sao của thành** là một dòng nhỏ dưới tên vùng (ngôi sao + "n/123"), không còn
   là ô sao góc trên-phải: ô 260 px đó che hai con trùm và một viên đá; tên vùng và số sao không bắt chạm.
@@ -1172,12 +1152,8 @@ Sáu reviewer đọc toàn bộ code; các luật dưới đây là kết quả,
 - **Màu dùng chung** lấy từ `UiKit`: `Accent` (số trong bảng: xanh), `Muted` (chữ phụ), `Danger` (cảnh báo). Không viết
   màu thẳng trong màn hình cho ba vai trò này.
 - **Chữ ≥ 24 đơn vị (~9 sp)** kể cả khi tự co; chữ đọc lâu (luật sao, các bước Cách chơi, credits) ≥ 30.
-- **Màu không là tín hiệu duy nhất**: cấp nâng cấp chưa mua là viên ngọc **nhỏ và mờ**; ngôn ngữ đang chọn có sao.
-- **Shop nói con số thật.** Dòng mô tả: "Tên · Cấp n/3: tác dụng", là cấp **sắp mua** (đã tối đa thì cấp cao nhất), số
-  lấy từ `Shop.Effect` (Gai băng = xuyên gốc + cấp; Lửa = 2, 4, rồi "mọi khối băng"; còn lại = cấp). Số 1 dùng câu số ít
-  (`upd_<id>_one`). Hết cấp thì chỗ nút mua là nhãn "Tối đa", không phải nút.
+- **Màu không là tín hiệu duy nhất**: skin chưa đủ sao có ổ khóa + chữ mờ; ngôn ngữ đang chọn có sao.
 - **Màn trùm**: thẻ nhiệm vụ ghi "Hạ gấu trùm để đi tiếp" (thắng chỉ cần hạ trùm), không ghi số gấu.
-- **Lửa không làm giảm số lần xuyên**: bật Lửa lấy số lớn hơn giữa số còn lại và số của Lửa.
 - **Lưu lỗi thì phải nói.** Ghi save thất bại hoặc file save hỏng: một dải thông báo trên cùng (`SaveNotice`), game thử
   ghi lại khi app ra nền. File `.tmp` đọc được là bản mới nhất (lần lưu bị cắt trước bước đổi tên).
 - **Màn đứng yên chạy 30 fps**: bản đồ, bảng Tạm dừng, thẻ kết quả.
@@ -1203,24 +1179,24 @@ với ảnh" nên làm lại sát mẫu: nền sáng, bệ băng, khung lưới,
 - **Tín hiệu không chỉ bằng màu**: tab đang mở = dòng vàng cam + to hơn; thẻ đang chọn = viền vàng dày (hình riêng nằm sau thẻ:
   `Outline` của UI chỉ vẽ lại sprite viền tối) + to hơn; đang dùng = dải vàng cam + tick + chữ; đã có = tick + chữ; chưa đủ
   sao = ổ khóa + chữ mờ, vẫn bấm được và phần xem trước ghi "Cần thêm N sao".
-- **Tab 1 = Nâng cấp** (luật cũ giữ nguyên: dòng mô tả "Cấp n/3: tác dụng" từ `Shop.Effect`).
-- **7 loại skin × 9 = 63 skin** (`Progress/Skins.cs`, mỗi loại có 1 bản "Cổ điển" miễn phí), **chỉ đổi hình, không đổi lối chơi**:
-  Màu lông · Trang phục · Bóng (quả bóng trên cần máy phóng) · Vệt bay · Va chạm · Máy phóng · Dây đu.
-  Shader `Resources/Shaders/Recolor` nhân màu lông vào điểm ảnh nhạt-ít bão hòa (lông trắng) và xoay sắc độ điểm ảnh đỏ/xanh
-  ngọc sáng-bão hòa (mũ, khăn), giữ viền navy, má hồng, kính vàng; đo trên giá trị gamma (dự án render Linear). Mọi hình hải
-  cẩu (PupRig và ảnh UI tên `pup*`, `hud_pup` qua `UiKit.Image`) đều mặc skin. Shader không hỗ trợ mask của UI: hình hải cẩu
-  trong vùng cuộn phải bỏ material.
-- **Mua bằng sao** (người dùng 23/11: "bỏ cá đi, mua bằng sao"; bản đầu có tiền "cá" riêng, đã bỏ). Cùng ví với nâng cấp
-  (`spentStars`). Giá 1–5 sao, cả 62 skin trả tiền = 165 sao (+32 sao nâng cấp); sao kiếm vô hạn ở các lâu đài sinh tự động.
+- **6 loại skin, 49 skin** (`Progress/Skins.cs`, mỗi loại có 1 bản "Cổ điển" miễn phí), **chỉ đổi hình, không đổi lối chơi**:
+  Trang phục (4) · Bóng (quả bóng trên cần máy phóng) · Vệt bay · Va chạm · Máy phóng · Dây đu (mỗi loại 9). Mọi skin đều
+  **vẽ**, không có skin đổi màu: tab Màu lông và shader `Recolor` đã bỏ (người dùng 07/12).
+- **Mua bằng sao** (người dùng 23/11: "bỏ cá đi, mua bằng sao"; bản đầu có tiền "cá" riêng, đã bỏ). Ví là
+  `spentStars`. Giá 1–5 sao, cả 43 skin trả tiền = 138 sao; sao kiếm vô hạn ở các lâu đài sinh tự động.
   Xóa dữ liệu lưu xóa cả skin (câu xác nhận có ghi).
 - **Save**: `skins` (id đã mua), `worn` (id đang dùng theo `SkinKind`, "" = cổ điển). `Skins.Normalize` bỏ id lạ/trùng
-  và không cho mặc thứ chưa sở hữu. `SkinKind` lưu theo chỉ số: chỉ thêm vào cuối.
+  (cả id màu lông cũ `fur_*`), không cho mặc thứ chưa sở hữu, xếp `worn` theo **loại của chính id** chứ không theo ô cũ
+  (bỏ Fur làm các ô dịch đi 1), và đặt `spentStars` = tổng giá skin đang có (trả lại sao của nâng cấp/màu lông đã bỏ).
 - **Skin chỉ hiện trong màn chơi** (pha 1 và pha 2; người dùng 23/11: "skin chỉ thay ở pha 1 và pha 2 thôi"):
   `Skins.InPlay` bật khi `GameManager` bắt đầu màn, tắt khi rời màn; menu, bản đồ, thẻ kết quả giữ hải cẩu cổ điển. Shop
   vẫn cho xem thử từ save.
 - **Trang phục vẽ tay** (tab Trang phục): **Hải tặc** và **Ninja** (băng đầu xanh đen có tua + tấm bạc, áo võ xanh đen,
   đai đỏ; 25/11, cả 43 tờ đạt lần đầu nhờ gửi kèm ảnh mẫu bộ đồ + câu "This is a DIFFERENT sheet… redraw THESE poses
-  only" cho các tờ giống nhau). Bộ đầu là **Hải tặc** (mũ ba góc đầu lâu có viền đỏ + áo thuyền trưởng đỏ viền
+  only" cho các tờ giống nhau). **Viking** (25/11: mũ sắt xám tròn có 2 sừng kem + vành đồng đinh tán, áo gi-lê nâu viền lông, thắt lưng
+  khóa đồng tròn; cả 43 tờ đạt lần đầu cùng cách trên, mỗi tờ gửi 2 ảnh: tờ wave đã duyệt + tờ gốc). Ảnh HUD + mũ rơi
+  (`outfit_<tên>/hud_hat.png`) vẽ bằng cách gửi tờ mẫu bộ đồ + `outfit_pirate/hud_hat.png` làm khuôn bố cục; mũ rơi phải
+  "nothing inside it", không thì dính lông (ninja phải vẽ lại riêng `hat_band.png`). Bộ đầu là **Hải tặc** (mũ ba góc đầu lâu có viền đỏ + áo thuyền trưởng đỏ viền
   vàng, thắt lưng nâu). **Không có bịt mắt** (người dùng: "các ảnh bịt mắt bị lệch r kìa"): ChatGPT không giữ được chỗ
   bịt mắt giữa các khung; chi tiết nhỏ trên mặt đều bị lệch, nên trang phục không đặt gì lên mặt. Mỗi bộ ~40 tờ 16 khung,
   chỉ các hoạt ảnh trong màn (bỏ menu, thẻ kết quả, loading, hải cẩu bị nhốt). Tờ nguồn:
@@ -1236,7 +1212,7 @@ với ảnh" nên làm lại sát mẫu: nền sáng, bệ băng, khung lưới,
 - **Máy phóng và dây đu đều vẽ mới** (25/11), không còn bản đổi màu: 8 máy phóng (tre, kẹo, hải tặc, băng, tên lửa, núi lửa,
   rồng, hoàng gia) từ `catapult_skin_<t>.png`; 8 dây (dây leo, kẹo, ruy băng, cáp cảnh báo, băng, cầu vồng, xích vàng, phép
   thuật) từ một tờ `rope_skins.png` (8 dải dọc), cắt bằng `Tools/cut_ropes.py`: mỗi dải được cắt đúng số chu kỳ lặp (tự
-  tương quan theo chiều dọc) nên ghép liền không lộ mối khi `SwingRope` lát dọc. Chỉ tab Màu lông còn là đổi màu.
+  tương quan theo chiều dọc) nên ghép liền không lộ mối khi `SwingRope` lát dọc.
 - **Tranh mới**: `skin_props.png` (7 hình hiệu ứng + dấu tick + 8 quả bóng), `shop_podium.png`, cắt bằng `Tools/cut_props.py`.
   Thêm PNG mới xong phải chạy `ProjectBuilder.ConfigureArt`.
 

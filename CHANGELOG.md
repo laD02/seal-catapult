@@ -1,26 +1,33 @@
 # Changelog
 
 ## [Unreleased]
+
+## [0.2.0] — 2026-12-07
+
+What's new (store text): A brand-new shop with 49 skins to buy with stars: three hand-drawn outfits (Pirate,
+Ninja, Viking), catapults, ropes, balls, flight trails and impact effects. Every level now has its own arena
+shape. Pup upgrades are gone: every pup is equal, and stars you spent on them come back to spend on skins.
+
 - Arena layouts redrawn after the original catapult game: every level on the map has its own shape (ice gates,
   towers, stairs, overhangs with icicles, ice houses, plank bridges), chosen to suit each castle's map.
 - New shop page on a bright bay painting: a tab list on the left, cards in the middle and the chosen item large on an
-  ice podium on the right. Upgrades moved into its first tab.
-- Skins in 7 kinds, bought with stars like the upgrades: fur colours, outfits, catapult balls, flight trails, impact
-  effects, catapults and ropes. Skins show while you play a level.
-- Two hand-drawn outfits, the Pirate Captain and the Ninja, each with its own drawing for every move the pup makes in
+  ice podium on the right.
+- Skins in 6 kinds, bought with stars: outfits, catapult balls, flight trails, impact effects, catapults and ropes.
+  Skins only change how things look, and show while you play a level.
+- Removed: the five pup upgrades (Ice Spikes, Bouncy Ball, Pod, Ninja Pup, Blazing Pup). Stars spent on them are
+  given back.
+- Three hand-drawn outfits, the Pirate, the Ninja and the Viking, each with its own drawing for every move the pup makes in
   a level.
 - Eight hand-drawn catapults (Bamboo, Candy, Pirate Ship, Ice Crystal, Rocket, Volcano, Dragon, Royal) and eight
   hand-drawn ropes (jungle vine, candy cane, ribbon, hazard cable, ice, rainbow, gold chain, magic).
 - The level map can be dragged on screens that crop it (tablets and long phones), so no level is ever out of reach; it
   opens on your next level, and a tap always picks the level nearest your finger.
-- The upgrade shop now tells you exactly what the next level does, with the real numbers.
-- Fixed: Blazing Pup could melt fewer ice blocks than Ice Spikes alone.
 - Fixed: a tap on the hint text did not fire or dive; the pause menu's Map button could switch the music instead.
 - The win and loss cards, Settings and How to play now fit long and tablet screens; small text is larger.
 - The game now tells you when it could not save your progress, and tries again.
 - The boss mission card says what it takes to win: beat the boss.
 - Less battery use on the map, the pause menu and the result cards.
-- The upgrade shop now has the painted home scene behind it; the About page has its animated cast.
+- The About page has its animated cast.
 - Pups knocked flying in the attack phase now tumble through a drawn somersault with a dust trail.
 - Every character animation was redrawn at 16 frames for smoother motion.
 - A pup knocked flying now tumbles in six styles and changes style at every bounce, with smoke puffing off it.

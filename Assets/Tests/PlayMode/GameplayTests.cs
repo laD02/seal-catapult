@@ -152,7 +152,7 @@ namespace SealCatapult.Tests
             var roof = Object.FindObjectsByType<Block>(FindObjectsSortMode.None)
                 .Where(b => !bears.Any(c => Mathf.Abs(c.transform.position.x - b.transform.position.x) < 0.7f && c.transform.position.y > b.transform.position.y))
                 .OrderByDescending(b => b.transform.position.y).First();
-            var puffer = PufferController.Spawn((Vector2)roof.transform.position + new Vector2(-0.75f, 0.8f), tuning, new int[SaveData.UpgradeCount], Vector2.zero);
+            var puffer = PufferController.Spawn((Vector2)roof.transform.position + new Vector2(-0.75f, 0.8f), tuning, Vector2.zero);
             puffer.Dive();
             yield return new WaitForSeconds(3f);
             Block.Broken -= CountBlock;
@@ -361,7 +361,7 @@ namespace SealCatapult.Tests
             Block.Armed = true;
             // The dive is steep: start 3 up and 1.5 left of a point inside the gap (clear of the ramp on the left).
             Vector2 gap = AttackPhase.Origin + new Vector2(level.gapTo - 0.4f - 2.8f, 3f);
-            var pup = PufferController.Spawn(gap, GameDatabase.Instance.tuning, new int[5], Vector2.zero);
+            var pup = PufferController.Spawn(gap, GameDatabase.Instance.tuning, Vector2.zero);
             pup.Dive();
             float lowest = float.MaxValue;
             for (float t = 0f; t < 2.5f && pup != null; t += Time.deltaTime)
@@ -460,7 +460,7 @@ namespace SealCatapult.Tests
             yield return new WaitForSeconds(1f);
             var bear = Object.FindObjectsByType<Bear>(FindObjectsSortMode.None).First(b => b.name == "Bear");   // no helmet: one hit
             Block.Armed = true;
-            var pup = PufferController.Spawn((Vector2)bear.transform.position + new Vector2(0f, 3f), GameDatabase.Instance.tuning, new int[5], Vector2.zero);
+            var pup = PufferController.Spawn((Vector2)bear.transform.position + new Vector2(0f, 3f), GameDatabase.Instance.tuning, Vector2.zero);
             pup.Dive();
             var rb = pup.GetComponent<Rigidbody2D>();
             rb.linearVelocity = Vector2.down * 8f;
@@ -478,9 +478,7 @@ namespace SealCatapult.Tests
             var tuning = GameDatabase.Instance.tuning;
             var spec = new BlockSpec { material = BlockMaterial.Snow, position = new Vector2(6.5f, 7f), size = new Vector2(0.8f, 0.8f) };
             var block = Block.Create(spec, AttackPhase.Origin, tuning, null);
-            var upgrades = new int[5];
-            upgrades[(int)UpgradeId.Spiky] = 1;
-            var pup = PufferController.Spawn((Vector2)block.transform.position + Vector2.up * 1.5f, tuning, upgrades, Vector2.zero);
+            var pup = PufferController.Spawn((Vector2)block.transform.position + Vector2.up * 1.5f, tuning, Vector2.zero);
             pup.Dive();
             pup.GetComponent<Rigidbody2D>().linearVelocity = Vector2.down * 8f;
             for (float t = 0f; t < 1f && block != null; t += Time.deltaTime) yield return null;
@@ -498,30 +496,6 @@ namespace SealCatapult.Tests
             Assert.Greater(attack.FishTotal, 0, "the bonus level has fish");
             Assert.AreEqual(0, attack.BearsLeft);
             Assert.IsFalse(attack.Perfect, "no fish collected yet: not perfect");
-        }
-
-        /// <summary>Ninja: after the mid-air hang the pup kicks diagonally at the nearest standing bear below.</summary>
-        [UnityTest]
-        public IEnumerator NinjaKicksTowardTheNearestBear()
-        {
-            yield return LoadLevel(0);
-            var bear = Object.FindFirstObjectByType<Bear>();
-            Block.Armed = true;
-            var upgrades = new int[5];
-            upgrades[(int)UpgradeId.Ninja] = 1;
-            Vector2 start = (Vector2)bear.transform.position + new Vector2(-3f, 4f);
-            var pup = PufferController.Spawn(start, GameDatabase.Instance.tuning, upgrades, Vector2.zero);
-            pup.Dive();
-            yield return new WaitForSeconds(0.1f);
-            pup.SecondTap();
-            yield return new WaitForSeconds(GameDatabase.Instance.tuning.ninjaHang + 0.05f);
-            var v = pup.GetComponent<Rigidbody2D>().linearVelocity;
-            Debug.Log($"[SealCatapult] ninja kick velocity {v}");
-            Assert.Greater(v.x, 1f, "kicks sideways toward the bear (to the right)");
-            Assert.Less(v.y, -1f, "and down");
-            bool knocked = false;
-            for (float t = 0f; t < 3f && !knocked; t += Time.deltaTime) { knocked = bear.IsDown; yield return null; }
-            Assert.IsTrue(knocked, "the kick knocks the bear out");
         }
 
         /// <summary>The boss falls to direct hits (2 lives, no life bar); a button only throws it off its perch.</summary>
@@ -633,14 +607,10 @@ namespace SealCatapult.Tests
         [UnityTest]
         public IEnumerator SwingTimingChangesTheTrajectory()
         {
-            SaveSystem.EnsureLoaded();
-            int school = SaveSystem.Data.upgrades[(int)UpgradeId.School];
-            SaveSystem.Data.upgrades[(int)UpgradeId.School] = 3;   // more pups to sample with (restored below)
             yield return LoadLevel(9);
-            SaveSystem.Data.upgrades[(int)UpgradeId.School] = school;
             var launch = Object.FindFirstObjectByType<SealCatapult.Launch.LaunchPhase>();
             var results = new System.Collections.Generic.List<string>();
-            for (int shot = 0; shot < 16; shot++)
+            for (int shot = 0; shot < 16 && launch.Waiting > 0; shot++)   // as many shots as the level has pups
             {
                 float wait = 0f;
                 while (!launch.CanFire && wait < 10f) { wait += Time.deltaTime; yield return null; }

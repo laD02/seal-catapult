@@ -189,11 +189,11 @@ namespace SealCatapult.UI
             UiKit.Text(bar, CastleName(page), 54, UiKit.TopLeft, new Vector2(150, 4), new Vector2(760, 62), Color.white, TextAlignmentOptions.Left, true);
             UiKit.Image(bar, "star_full", UiKit.BottomLeft, new Vector2(150, -2), new Vector2(46, 46));
             starsLabel = UiKit.Text(bar, "", 40, UiKit.BottomLeft, new Vector2(204, -4), new Vector2(300, 48), Color.white, TextAlignmentOptions.Left, true);
-            var upgrades = UiKit.Button(root, Loc.T("shop"), ButtonStyle.Warm, UiKit.BottomRight, new Vector2(-24, 24), new Vector2(320, 110),
+            var shopButton = UiKit.Button(root, Loc.T("shop"), ButtonStyle.Warm, UiKit.BottomRight, new Vector2(-24, 24), new Vector2(320, 110),
                 () => { playNext = -1; shop.Open(); }, "glyph_shop");
             // Stars left to spend, on the button that spends them (the pill above counts stars earned, a different
             // number); the badge pulses while something is affordable.
-            var badge = UiKit.Image(upgrades.transform, "star_full", UiKit.TopRight, new Vector2(4, 50), new Vector2(84, 84));   // on the corner, clear of the label
+            var badge = UiKit.Image(shopButton.transform, "star_full", UiKit.TopRight, new Vector2(4, 50), new Vector2(84, 84));   // on the corner, clear of the label
             spendLabel = UiKit.Text(badge.transform, "", 40, UiKit.Center, new Vector2(0, -4), new Vector2(70, 60));
             spendPulse = badge.gameObject.AddComponent<Bob>();
             spendPulse.pulse = true;
@@ -201,7 +201,7 @@ namespace SealCatapult.UI
             if (shop == null) shop = ShopView.Create(RefreshStars);
             RefreshStars();
             // Page arrows, one control per corner: next area top-right, previous area bottom-left above the edge
-            // (top-left is Back, bottom-right Upgrades). These are the only two places where a 110 px button covers no
+            // (top-left is Back, bottom-right Shop). These are the only two places where a 110 px button covers no
             // stone, cage or boss of any of the ten worlds on any screen shape: mid-height on the side edges hid stones
             // of five worlds at 16:9, where nothing can pan. Tools/map_reach.py checks every stone against them.
             if (page + 1 < PageCount(SaveSystem.Data))
@@ -260,7 +260,7 @@ namespace SealCatapult.UI
             spendLabel.text = spendable.ToString();
             spendPulse.gameObject.SetActive(spendable > 0);   // nothing to spend: no badge
             bool affordable = false;
-            foreach (var def in GameDatabase.Instance.upgrades.upgrades) affordable |= Shop.CanBuy(data, def);
+            foreach (var def in Skins.All) affordable |= Skins.CanBuy(data, def);
             spendPulse.enabled = affordable;
             if (!affordable) spendPulse.transform.localScale = Vector3.one;
         }

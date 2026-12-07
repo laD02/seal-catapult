@@ -98,7 +98,7 @@ namespace SealCatapult.Core
             }
             launch = new GameObject("Launcher").AddComponent<LaunchPhase>();
             launch.QueueChanged += hud.SetPuffers;
-            int count = level.pufferCount + SaveSystem.Data.upgrades[(int)UpgradeId.School] + bonusPups;
+            int count = level.pufferCount + bonusPups;
             Current = State.Launch;
             launch.Begin(tuning, count, OnLaunchDone, level.launcher, level.showTutorial);
             if (level.launcher == LaunchStyle.Bungee) StartCoroutine(After(2.4f, () => hud.Banner(Loc.T("bungee_tip"))));
@@ -298,7 +298,7 @@ namespace SealCatapult.Core
             Current = State.Attack;
             AudioManager.Instance.PlayMusic("music_arena");
             hud.Banner(Loc.T("attack"));
-            attack.Begin(ammo, SaveSystem.Data.upgrades, Finish, exits);   // each pup's exit sets its entry height and speed (user 13/11: keep the link)
+            attack.Begin(ammo, Finish, exits);   // each pup's exit sets its entry height and speed (user 13/11: keep the link)
         }
 
         PufferController heldFor;

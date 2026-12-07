@@ -5,8 +5,9 @@ using UnityEngine;
 
 namespace SealCatapult.Progress
 {
-    /// <summary>Skin categories, in shop tab order. Saved by index (SaveData.worn): append only.</summary>
-    public enum SkinKind { Fur, Outfit, Ball, Trail, Impact, Launcher, Rope }
+    /// <summary>Skin categories, in shop tab order. Saved by index (SaveData.worn); Normalize re-files an old save's
+    /// ids by their kind (Fur was dropped 07/12).</summary>
+    public enum SkinKind { Outfit, Ball, Trail, Impact, Launcher, Rope }
 
     /// <summary>One skin: looks only, never gameplay. What the fields mean depends on the kind.</summary>
     public sealed class SkinDef
@@ -15,17 +16,15 @@ namespace SealCatapult.Progress
         public readonly SkinKind kind;
         public readonly int price;        // stars; 0 = the classic everyone owns
         public readonly string sprite;    // Ball: the ball's picture. Trail/Impact: the particle's picture. Launcher/Outfit: drawn set's prefix. Rope: drawn strip
-        public readonly Color color;      // Fur: fur tint. Trail/Impact: particle tint
-        public readonly Vector3 hsv;      // hue shift 0..1, saturation ×, value × (no skin uses it now: every launcher and rope is drawn)
+        public readonly Color color;      // Trail/Impact: particle tint
 
-        public SkinDef(string id, SkinKind kind, int price, string sprite = null, Color? color = null, Vector3? hsv = null)
+        public SkinDef(string id, SkinKind kind, int price, string sprite = null, Color? color = null)
         {
             this.id = id;
             this.kind = kind;
             this.price = price;
             this.sprite = sprite;
             this.color = color ?? Color.white;
-            this.hsv = hsv ?? new Vector3(0f, 1f, 1f);
         }
 
         public bool IsClassic => price == 0;
@@ -33,33 +32,21 @@ namespace SealCatapult.Progress
         public string NameKey => "sk_" + id.Substring(id.IndexOf('_') + 1);
     }
 
-    /// <summary>The skin catalogue and what the player wears. Skins cost stars, the same wallet as the upgrades
-    /// (user 23/11: "bỏ cá đi, mua bằng sao"). Fur colours are done by Resources/Shaders/Recolor, so a skin needs no new frames of the hand-drawn pup.</summary>
+    /// <summary>The skin catalogue and what the player wears. Skins cost stars (user 23/11: "bỏ cá đi, mua bằng sao");
+    /// every skin is drawn, none recoloured (user 07/12 dropped fur colours and the upgrades: "bỏ cái màu lông và nâng cấp").</summary>
     public static class Skins
     {
-        public const int KindCount = 7;
-
-        static Color C(int r, int g, int b) => new Color32((byte)r, (byte)g, (byte)b, 255);
-        static Vector3 H(float hue, float sat = 1f, float val = 1f) => new Vector3(hue, sat, val);
+        public const int KindCount = 6;
 
         // At most nine per kind: one shop page shows a whole kind without scrolling (ShopView's 3×3 grid).
         public static readonly SkinDef[] All =
         {
-            new SkinDef("fur_classic", SkinKind.Fur, 0),
-            new SkinDef("fur_silver", SkinKind.Fur, 1, color: C(196, 206, 222)),
-            new SkinDef("fur_cream", SkinKind.Fur, 1, color: C(255, 236, 184)),
-            new SkinDef("fur_pink", SkinKind.Fur, 2, color: C(255, 198, 220)),
-            new SkinDef("fur_sky", SkinKind.Fur, 2, color: C(180, 224, 255)),
-            new SkinDef("fur_mint", SkinKind.Fur, 3, color: C(186, 244, 212)),
-            new SkinDef("fur_lilac", SkinKind.Fur, 3, color: C(218, 198, 255)),
-            new SkinDef("fur_peach", SkinKind.Fur, 4, color: C(255, 204, 158)),
-            new SkinDef("fur_coal", SkinKind.Fur, 5, color: C(96, 100, 120)),
-
             // Whole outfits, drawn frame by frame (user 23/11: skins must look different, not recoloured): `sprite` is the
             // outfit's frame prefix (Tools/slice_sheets.py --outfit <name> -> <name>_pup_<anim>_<i>).
             new SkinDef("fit_classic", SkinKind.Outfit, 0),
             new SkinDef("fit_pirate", SkinKind.Outfit, 5, "pirate"),
             new SkinDef("fit_ninja", SkinKind.Outfit, 5, "ninja"),
+            new SkinDef("fit_viking", SkinKind.Outfit, 5, "viking"),
 
             // The ball on the whacker's arm.
             new SkinDef("ball_classic", SkinKind.Ball, 0, "snowball"),
@@ -195,15 +182,13 @@ namespace SealCatapult.Progress
         /// <summary>"pirate_" for a drawn outfit, "" for the classic.</summary>
         public static string OutfitPrefix(SkinDef outfit) => outfit.sprite != null ? outfit.sprite + "_" : "";
 
-        /// <summary>Editor play mode without a domain reload keeps statics: drop last play's listeners and materials.</summary>
+        /// <summary>Editor play mode without a domain reload keeps statics: drop last play's listeners.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
         {
             Changed = null;
             InPlay = false;
             Art.SetOutfit("");
-            materials.Clear();
-            shader = null;
         }
 
         /// <summary>Saved data is untrusted: unknown, repeated or free ids are dropped, and nothing is worn that is not owned.</summary>
@@ -217,13 +202,21 @@ namespace SealCatapult.Progress
                     if (def != null && !def.IsClassic && !owned.Contains(id)) owned.Add(id);
                 }
             data.skins = owned.ToArray();
+            // Filed by each id's own kind, not its old slot: the kinds were renumbered when Fur was dropped (07/12).
             var worn = new string[KindCount];
-            for (int k = 0; k < KindCount; k++)
-            {
-                var def = data.worn != null && k < data.worn.Length ? Find(data.worn[k]) : null;
-                worn[k] = def != null && (int)def.kind == k && !def.IsClassic && owned.Contains(def.id) ? def.id : "";
-            }
+            for (int k = 0; k < KindCount; k++) worn[k] = "";
+            if (data.worn != null)
+                foreach (string id in data.worn)
+                {
+                    var def = Find(id);
+                    if (def != null && !def.IsClassic && owned.Contains(def.id)) worn[(int)def.kind] = def.id;
+                }
             data.worn = worn;
+            // The stars spent are what the owned skins cost at today's prices: refunds what went on the dropped upgrades and
+            // fur colours. Invariant: changing a price or removing a skin changes every player's balance on the next load.
+            int spent = 0;
+            foreach (string id in owned) spent += Find(id).price;
+            data.spentStars = Math.Min(spent, Shop.TotalStars(data));   // a hand-edited save never shows a negative balance
         }
 
         // ---- what the game draws ----
@@ -252,35 +245,6 @@ namespace SealCatapult.Progress
         /// <summary>What the game draws now: the worn skin inside a level, the classic everywhere else.</summary>
         public static SkinDef Current(SkinKind kind) => InPlay ? Worn(SaveSystem.Data, kind) : classics[(int)kind];
 
-        static Shader shader;
-        static readonly Dictionary<(Color, Vector3, bool), Material> materials = new Dictionary<(Color, Vector3, bool), Material>();
-
-        /// <summary>A shared recolour material, or null (the renderer's own default) when nothing changes or the shader
-        /// is missing.</summary>
-        static Material Recolor(Color fur, Vector3 hsv, bool gate)
-        {
-            if (fur == Color.white && hsv == new Vector3(0f, 1f, 1f)) return null;
-            var key = (fur, hsv, gate);
-            if (materials.TryGetValue(key, out var material) && material != null) return material;
-            if (shader == null) shader = Resources.Load<Shader>("Shaders/Recolor");
-            if (shader == null)
-            {
-                Debug.LogWarning("[SealCatapult] Missing shader Resources/Shaders/Recolor: skins keep their classic colours");
-                return null;
-            }
-            material = new Material(shader) { name = "Recolor" };
-            material.SetColor("_Fur", fur);
-            material.SetVector("_Hsv", hsv);
-            material.SetFloat("_Gate", gate ? 1f : 0f);
-            materials[key] = material;
-            return material;
-        }
-
-        /// <summary>The pup's look: fur tint + outfit colours. Null = as drawn.</summary>
-        public static Material PupMaterial(SkinDef fur, SkinDef outfit) => Recolor(fur.color, outfit.hsv, true);
-
-        public static Material PupMaterial() => PupMaterial(Current(SkinKind.Fur), Current(SkinKind.Outfit));
-
         /// <summary>The cart's two pictures: a drawn launcher skin has its own, a repaint uses the classic ones.</summary>
         public static string CartBase(SkinDef def) => def.sprite != null ? def.sprite + "_base" : "catapult_base";
 
@@ -288,11 +252,5 @@ namespace SealCatapult.Progress
 
         /// <summary>The rope's tiled picture: a drawn rope skin has its own strip, a repaint uses the classic one.</summary>
         public static string RopeSprite(SkinDef def) => def.sprite ?? "rope";
-
-        /// <summary>Launcher or rope paint. Null = as drawn.</summary>
-        public static Material Paint(SkinDef def) => Recolor(Color.white, def.hsv, false);
-
-        /// <summary>True for the sprites that show the pup itself, which wear the fur and outfit skins.</summary>
-        public static bool IsPup(string sprite) => Art.IsPup(sprite);
     }
 }

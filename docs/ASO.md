@@ -147,8 +147,7 @@ How it plays
 What's inside
 • 18 levels in two areas: Frost Bay (10 fortress levels, a bonus fish level and a boss level with caged pups to free) and the Glacier River (6 harder fortresses)
 • Up to 3 stars per level, and a Perfect badge for knocking out every bear
-• 5 seal upgrades bought with stars, 3 levels each: Ice Spikes, Bouncy Ball, Pod, Ninja Pup and Blazing Pup
-• 50+ skins bought with stars: fur colours, outfits, catapult balls, flight trails, impact effects, catapult paint and ropes
+• 49 skins bought with stars: hand-drawn outfits (Pirate, Ninja, Viking), catapults, ropes, catapult balls, flight trails and impact effects
 • Floor buttons, ice gates, bumpers and TNT in later levels
 • A stats page: bears knocked out, double, triple and quadruple combos, Perfect missions
 • Hand-painted cartoon art and a short opening story
@@ -187,8 +186,7 @@ Cách chơi
 Có gì trong game
 • 18 màn ở hai vùng: Vịnh Băng Giá (10 màn pháo đài, một màn thưởng nhặt cá và một màn boss có lồng nhốt hải cẩu con) và Sông Băng (6 pháo đài khó hơn)
 • Tối đa 3 sao mỗi màn, và huy hiệu Hoàn hảo khi hạ hết gấu
-• 5 nâng cấp hải cẩu mua bằng sao, mỗi cái 3 cấp: Gai băng, Cuộn tròn, Bầy hải cẩu, Hải cẩu ninja và Hải cẩu lửa
-• 50+ skin mua bằng sao: màu lông, trang phục, bóng máy phóng, vệt bay, hiệu ứng va chạm, màu máy phóng và dây đu
+• 49 skin mua bằng sao: trang phục vẽ tay (Hải tặc, Ninja, Viking), máy phóng, dây đu, bóng máy phóng, vệt bay và hiệu ứng va chạm
 • Nút sàn, cổng băng, vòng bật và thùng TNT ở các màn sau
 • Trang thống kê: tổng gấu đã hạ, số lần hạ 2, 3, 4 gấu một lượt, số màn hoàn hảo
 • Tranh hoạt hình vẽ tay và một đoạn truyện mở đầu ngắn
@@ -219,18 +217,13 @@ riêng. Tên giữ thương hiệu "Pup Launch" trước ":" (người châu Âu
 (main thread dịch 2026-11-13), nên mô tả ghi danh sách ngôn ngữ đó. Bản dịch do Claude viết, **chưa có người bản xứ đọc
 lại**: nhờ một người đọc trước khi dán, nhất là `pl-PL`.
 
-**Tên trong game phải khớp listing.** Tên nâng cấp, vùng và huy hiệu trong mô tả dưới đây là tên đề xuất; khi dịch
+**Tên trong game phải khớp listing.** Tên trang phục, vùng và huy hiệu trong mô tả dưới đây là tên đề xuất; khi dịch
 `Loc.cs` dùng đúng các tên này (hoặc sửa mô tả theo tên đã dịch), để ảnh chụp và mô tả nói cùng một chữ:
 
 | en (`Loc.cs`) | de | fr | es | it | pl |
 |---|---|---|---|---|---|
 | Frost Bay | Frostbucht | Baie Gelée | Bahía Helada | Baia Gelata | Mroźna Zatoka |
 | Glacier River | Gletscherfluss | Rivière Glacée | Río Glaciar | Fiume Glaciale | Lodowa Rzeka |
-| Ice Spikes | Eisstacheln | Pics de glace | Púas de hielo | Punte di ghiaccio | Lodowe kolce |
-| Bouncy Ball | Hüpfball | Boule rebondissante | Bola saltarina | Palla rimbalzante | Skacząca piłka |
-| Pod | Rudel | Bande | Manada | Branco | Stado |
-| Ninja Pup | Ninja-Robbe | Phoque ninja | Foca ninja | Foca ninja | Foka ninja |
-| Blazing Pup | Feuer-Robbe | Phoque de feu | Foca de fuego | Foca di fuoco | Ognista foka |
 | Perfect (badge) | Perfekt | Parfait | Perfecto | Perfetto | Perfekcyjnie |
 
 #### Từ khoá châu Âu
@@ -289,8 +282,7 @@ So wird gespielt
 Das steckt drin
 • 18 Level in zwei Gebieten: die Frostbucht (10 Festungslevel, ein Bonuslevel mit Fischen und ein Bosslevel mit gefangenen Robbenbabys) und der Gletscherfluss (6 schwerere Festungen)
 • Bis zu 3 Sterne pro Level und ein Perfekt-Abzeichen, wenn alle Bären fallen
-• 5 Robben-Upgrades für Sterne, je 3 Stufen: Eisstacheln, Hüpfball, Rudel, Ninja-Robbe und Feuer-Robbe
-• 50+ Skins für Sterne: Fellfarben, Outfits, Katapultbälle, Flugspuren, Treffereffekte, Katapultfarben und Seile
+• 49 Skins für Sterne: handgezeichnete Outfits (Pirat, Ninja, Wikinger), Katapulte, Seile, Katapultbälle, Flugspuren und Treffereffekte
 • Bodenschalter, Eistore, Bumper und TNT in späteren Leveln
 • Eine Statistikseite: besiegte Bären, Zweier-, Dreier- und Viererkombos, perfekte Missionen
 • Handgemalte Cartoon-Grafik und eine kurze Vorgeschichte
@@ -328,8 +320,7 @@ Comment jouer
 Au programme
 • 18 niveaux dans deux zones : la Baie Gelée (10 niveaux de forteresse, un niveau bonus de poissons et un niveau de boss avec des bébés phoques en cage) et la Rivière Glacée (6 forteresses plus dures)
 • Jusqu'à 3 étoiles par niveau, et un badge Parfait quand tous les ours tombent
-• 5 améliorations achetées avec des étoiles, 3 niveaux chacune : Pics de glace, Boule rebondissante, Bande, Phoque ninja et Phoque de feu
-• 50+ skins à acheter avec des étoiles : pelages, tenues, balles de catapulte, traînées, effets d'impact, peintures de catapulte et cordes
+• 49 skins à acheter avec des étoiles : tenues dessinées à la main (Pirate, Ninja, Viking), catapultes, cordes, balles de catapulte, traînées et effets d'impact
 • Interrupteurs au sol, portes de glace, bumpers et TNT dans les niveaux suivants
 • Une page de statistiques : ours mis K.O., combos doubles, triples et quadruples, missions parfaites
 • Des dessins façon dessin animé peints à la main et une courte histoire d'introduction
@@ -367,8 +358,7 @@ Cómo se juega
 Qué incluye
 • 18 niveles en dos zonas: la Bahía Helada (10 niveles de fortaleza, un nivel extra de peces y un nivel de jefe con crías enjauladas) y el Río Glaciar (6 fortalezas más difíciles)
 • Hasta 3 estrellas por nivel y una insignia Perfecto si caen todos los osos
-• 5 mejoras que se compran con estrellas, 3 niveles cada una: Púas de hielo, Bola saltarina, Manada, Foca ninja y Foca de fuego
-• 50+ aspectos que se compran con estrellas: pelajes, atuendos, bolas de catapulta, estelas, efectos de impacto, pintura de catapulta y cuerdas
+• 49 aspectos que se compran con estrellas: atuendos dibujados a mano (Pirata, Ninja, Vikingo), catapultas, cuerdas, bolas de catapulta, estelas y efectos de impacto
 • Interruptores en el suelo, puertas de hielo, rebotadores y TNT en los niveles posteriores
 • Una página de estadísticas: osos derribados, combos dobles, triples y cuádruples, misiones perfectas
 • Dibujos animados pintados a mano y una breve historia inicial
@@ -406,8 +396,7 @@ Come si gioca
 Cosa c'è dentro
 • 18 livelli in due zone: la Baia Gelata (10 livelli fortezza, un livello bonus con i pesci e un livello boss con cuccioli in gabbia) e il Fiume Glaciale (6 fortezze più difficili)
 • Fino a 3 stelle per livello e un distintivo Perfetto quando cadono tutti gli orsi
-• 5 potenziamenti da comprare con le stelle, 3 livelli ciascuno: Punte di ghiaccio, Palla rimbalzante, Branco, Foca ninja e Foca di fuoco
-• 50+ skin da comprare con le stelle: pellicce, completi, palle da catapulta, scie, effetti d'impatto, vernici per la catapulta e corde
+• 49 skin da comprare con le stelle: completi disegnati a mano (Pirata, Ninja, Vichingo), catapulte, corde, palle da catapulta, scie ed effetti d'impatto
 • Pulsanti a terra, cancelli di ghiaccio, respingenti e TNT nei livelli successivi
 • Una pagina di statistiche: orsi messi KO, combo doppie, triple e quadruple, missioni perfette
 • Grafica a cartone animato dipinta a mano e una breve storia iniziale
@@ -445,8 +434,7 @@ Jak grać
 Co jest w grze
 • 18 poziomów w dwóch krainach: Mroźna Zatoka (10 poziomów z fortecami, poziom bonusowy z rybami i poziom z bossem, gdzie trzeba uwolnić małe foki z klatek) oraz Lodowa Rzeka (6 trudniejszych fortec)
 • Do 3 gwiazdek na poziom i odznaka Perfekcyjnie, gdy padną wszystkie niedźwiedzie
-• 5 ulepszeń za gwiazdki, każde po 3 poziomy: Lodowe kolce, Skacząca piłka, Stado, Foka ninja i Ognista foka
-• 50+ skórki za gwiazdki: kolory futra, stroje, kule katapulty, smugi, efekty uderzeń, farby katapulty i liny
+• 49 skórek za gwiazdki: ręcznie rysowane stroje (Pirat, Ninja, Wiking), katapulty, liny, kule katapulty, smugi i efekty uderzeń
 • Przyciski w podłodze, lodowe bramy, odbijacze i TNT w dalszych poziomach
 • Strona statystyk: znokautowane niedźwiedzie, combo podwójne, potrójne i poczwórne, perfekcyjne misje
 • Ręcznie malowana grafika w stylu kreskówki i krótka historia na początek
@@ -483,7 +471,7 @@ Gotowy? Załaduj katapultę i wystrzel swoją pierwszą fokę.
 | 2 | Pha 1: hải cẩu đu dây ngay trên máy bắn, cần đang quét lên | Tap to launch through the gap | Chạm đúng lúc, bay qua khe |
 | 3 | Combo: chữ "×2"/"×3" lớn giữa màn, gấu lộn nhào | Bounce for big combos | Nảy liên tiếp, combo cực đã |
 | 4 | Thẻ kết quả thắng: 3 sao + "Nhiệm vụ hoàn hảo!" | Earn 3 stars and Perfect badges | Giành 3 sao và huy hiệu Hoàn hảo |
-| 5 | Cửa hàng Nâng cấp: thẻ 5 nâng cấp | 5 upgrades for your pups | 5 nâng cấp cho hải cẩu |
+| 5 | Cửa hàng: tab Trang phục, Viking trên bệ | 49 skins to collect | 49 skin để sưu tầm |
 | 6 | Bản đồ Vịnh Băng Giá với nút boss có lồng | 18 levels in two areas, a bonus and a boss | 18 màn ở hai vùng, màn thưởng và boss |
 | 7 | Màn boss: gấu boss trên bệ, lồng nhốt hải cẩu con | Free the caged pups | Giải cứu hải cẩu bị nhốt |
 | 8 | Tranh truyện mở đầu (story_5: Pip thoát) | Plays offline, no account | Chơi không cần mạng |

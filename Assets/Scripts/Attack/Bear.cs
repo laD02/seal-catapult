@@ -17,7 +17,7 @@ namespace SealCatapult.Attack
         const float HitCooldown = 0.3f;
 
         public static event Action<Bear, int> Defeated;
-        /// <summary>Bears in the scene, so pups never search the hierarchy (ninja target, hat collisions).</summary>
+        /// <summary>Bears in the scene, so pups never search the hierarchy (hat collisions, roll-through).</summary>
         public static readonly List<Bear> All = new List<Bear>();
 
         int hp;

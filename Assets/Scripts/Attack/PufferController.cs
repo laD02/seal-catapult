@@ -9,8 +9,7 @@ namespace SealCatapult.Attack
     /// <summary>
     /// Phase-2 pup, modelled on the genre's level screens: glides level across the arena and wraps from the right
     /// edge back to the left (a few loops), noses down on the tap and drops faster and faster, bounces up off bears
-    /// it hits, smashes through a few ice cubes, lands with real physics, then gets up and walks off. Second tap
-    /// mid-dive: Ninja (hang in a speech bubble, then drop straight down) or Blaze (catch fire, melt through ice).
+    /// it hits, smashes through a few ice cubes, lands with real physics, then gets up and walks off.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D), typeof(CircleCollider2D))]
     public class PufferController : MonoBehaviour
@@ -34,27 +33,20 @@ namespace SealCatapult.Attack
         Vector2 lastVelocity;
         int pierceLeft;
         int bouncesLeft;
-        int ninjaLeft;
-        int blazeLevel;
-        bool blazing;
         bool done;
         bool leaving;
-        bool hanging;
         int loops;
         float age;
         float restTimer;
         float trailTimer;
-        SpriteRenderer bubble;
 
         public bool Dived { get; private set; }
         public bool Landed { get; private set; }
-        public bool Blazing => blazing;
 
         /// <summary>The pup most recently sent into the arena while it is still in play (bears watch it).</summary>
         public static PufferController Latest { get; private set; }
-        bool spikyUpgrade;
 
-        public static PufferController Spawn(Vector2 position, GameTuning tuning, int[] upgrades, Vector2 velocity)
+        public static PufferController Spawn(Vector2 position, GameTuning tuning, Vector2 velocity)
         {
             var rig = PupRig.Create(null, position, BodyOrder);
             rig.name = "Puffer";
@@ -77,11 +69,8 @@ namespace SealCatapult.Attack
             p.col = col;
             p.rig = rig;
             p.tuning = tuning;
-            p.pierceLeft = tuning.basePierce + upgrades[(int)UpgradeId.Spiky];
-            p.spikyUpgrade = upgrades[(int)UpgradeId.Spiky] > 0;
-            p.bouncesLeft = BaseBounces + upgrades[(int)UpgradeId.PuffUp];
-            p.ninjaLeft = upgrades[(int)UpgradeId.Ninja];
-            p.blazeLevel = upgrades[(int)UpgradeId.Blaze];
+            p.pierceLeft = tuning.basePierce;
+            p.bouncesLeft = BaseBounces;
             rb.linearVelocity = velocity;
             Latest = p;
             return p;
@@ -90,23 +79,17 @@ namespace SealCatapult.Attack
         static PhysicsMaterial2D material;
         static PhysicsMaterial2D Material => material != null ? material : material = new PhysicsMaterial2D("Puffer") { bounciness = 0.15f, friction = 0.08f };   // little bounce, slides along snow and down slopes (reference §18)
 
-        public int NinjaLeft => ninjaLeft;
         /// <summary>Still gliding after maxLoops laps: time to show the tap hint.</summary>
         public bool NeedsNudge => !Dived && !Landed && loops >= tuning.maxLoops;
         float divedAt;
         const int AutoDiveLaps = 4;      // × maxLoops laps without a tap
-        const float NinjaReach = 5f;     // sideways reach of the ninja kick, world units
-        const int BaseBounces = 3;       // every pup bounces on as a ball after its first hit (reference §16.2); the upgrade adds more
+        const int BaseBounces = 3;       // every pup bounces on as a ball after its first hit (reference §16.2)
 
         void Update()
         {
             if (done || leaving) return;
             bool listening = age > InputGrace;   // the tap that launched the pup is not a dive
-            if (listening && GameInput.ActionPressed())
-            {
-                if (!Dived && !Landed) Dive();
-                else if (Dived && !Landed && !hanging) SecondTap();
-            }
+            if (listening && GameInput.ActionPressed() && !Dived && !Landed) Dive();
             Vector2 v = rb.linearVelocity;
             if (!Dived && !Landed)
             {
@@ -123,11 +106,10 @@ namespace SealCatapult.Attack
             if (Landed && sliding <= 0f && rig.Current == PupRig.Pose.Slide)
                 rb.rotation = Mathf.MoveTowardsAngle(rb.rotation, 0f, LevelOutSpeed * Time.deltaTime);   // off the slope: lie flat again
             trailTimer -= Time.deltaTime;
-            if (trailTimer <= 0f && (blazing || sliding > 0f || v.sqrMagnitude > 9f))
+            if (trailTimer <= 0f && (sliding > 0f || v.sqrMagnitude > 9f))
             {
-                trailTimer = blazing ? 0.025f : 0.04f;
-                if (blazing) Fx.Burst("spark", transform.position, 1, 1.5f, 0.35f, 0.3f, -2f, 0.15f, new Color(1f, 0.6f + 0.3f * UnityEngine.Random.value, 0.1f));
-                else if (Dived && !Landed && v.sqrMagnitude > 25f) Fx.WindStreak(transform.position, v);   // diving: wind lines
+                trailTimer = 0.04f;
+                if (Dived && !Landed && v.sqrMagnitude > 25f) Fx.WindStreak(transform.position, v);   // diving: wind lines
                 else if (sliding > 0f) Fx.Burst("spark", transform.position, 1, 1.2f, 0.25f, 0.18f, -1f, 0.1f, new Color(1f, 0.55f, 0.15f));   // friction fire on a slope
                 else if (rig.Current == PupRig.Pose.Flung) Fx.BodySmoke(transform.position, BodyOrder + 1);   // CPC: grey puffs ride on the flung pup
                 else if (Landed) Fx.Smoke(transform.position);
@@ -194,10 +176,9 @@ namespace SealCatapult.Attack
             rig.SetPose(PupRig.Pose.Dive);
             Fx.Puff(transform.position, 6);
             AudioManager.Sfx("dive");
-            int ninjaAtStart = ninjaLeft;   // a ninja tap during the dive owns the pup from then on
             for (float t = 0f; ; t += Time.deltaTime)
             {
-                if (done || Landed || ninjaLeft != ninjaAtStart || rig.Current != PupRig.Pose.Dive) yield break;
+                if (done || Landed || rig.Current != PupRig.Pose.Dive) yield break;
                 // The ball's weight and size arrive on the old schedule (0.2 s after the tap), so the levels' block
                 // knocks and star thresholds stay as tuned; only the picture waits for the impact.
                 if (t >= BallPhysicsAfter) BallPhysics();
@@ -224,7 +205,7 @@ namespace SealCatapult.Attack
             rb.mass = tuning.pufferMass * 1.5f;
         }
 
-        /// <summary>First contact of a torpedo dive: flung off as a rag doll (or the spiky ball) that bounces on.</summary>
+        /// <summary>First contact of a torpedo dive: flung off as a rag doll that bounces on.</summary>
         void BallUpOnImpact()
         {
             if (!Dived || rig.Current != PupRig.Pose.Dive) return;
@@ -233,94 +214,15 @@ namespace SealCatapult.Attack
             PuffUp();
         }
 
-        /// <summary>Second tap mid-dive: Ninja hang-and-drop first, Blaze when there is no ninja turn left (public for tests).</summary>
-        public void SecondTap()
-        {
-            if (ninjaLeft > 0) StartCoroutine(NinjaDrop());
-            else if (blazeLevel > 0 && !blazing) Ignite();
-        }
-
-        IEnumerator NinjaDrop()
-        {
-            ninjaLeft--;
-            hanging = true;
-            rb.linearVelocity = Vector2.zero;
-            rb.angularVelocity = 0f;
-            rb.gravityScale = 0f;
-            rig.SetPose(PupRig.Pose.NinjaHang);
-            rb.rotation = 0f;   // the torpedo turned the body, not just the transform
-            transform.rotation = Quaternion.identity;
-            bubble = Art.Spawn("bubble_ninja", null, (Vector2)transform.position + new Vector2(0f, 0.9f), 1.3f, 35);
-            AudioManager.Sfx("click", 0.1f, 0.8f);
-            for (float t = 0f; t < tuning.ninjaHang; t += Time.deltaTime)
-            {
-                if (done) yield break;
-                bubble.transform.position = (Vector2)transform.position + new Vector2(0f, 0.9f);
-                yield return null;
-            }
-            Destroy(bubble.gameObject);
-            bubble = null;
-            hanging = false;
-            if (done || Landed) yield break;
-            rb.gravityScale = tuning.diveGravity;
-            // Ninja kick (report §10.5): leap feet-first at the nearest standing bear below; straight down if none.
-            var target = NearestBearBelow();
-            Vector2 dir = target != null
-                ? ((Vector2)target.position + Vector2.up * 0.5f - (Vector2)transform.position).normalized
-                : Vector2.down;
-            rb.linearVelocity = dir * AttackPhase.SpawnVelocity.x * tuning.diveSpeedScale * 1.2f;
-            if (target != null) Fx.Burst("spark", transform.position, 6, 3f, 0.3f, 0.2f, 0f, 0.1f, new Color(1f, 0.9f, 0.5f));
-            PuffUp();
-            AudioManager.Sfx("dive", 0.2f);
-            Fx.Puff(transform.position, 4, 0.2f);
-        }
-
-        /// <summary>Closest standing bear (or the boss) below the pup and within NinjaReach sideways.</summary>
-        Transform NearestBearBelow()
-        {
-            Transform best = null;
-            float bestD = float.MaxValue;
-            foreach (var b in Bear.All)
-                if (!b.IsDown) Closer(b.transform, ref best, ref bestD);
-            var boss = BossBear.Current;
-            if (boss != null && !boss.IsBeaten) Closer(boss.transform, ref best, ref bestD);
-            return best;
-        }
-
-        void Closer(Transform candidate, ref Transform best, ref float bestD)
-        {
-            Vector2 d = (Vector2)candidate.position - (Vector2)transform.position;
-            if (d.y > -0.8f || Mathf.Abs(d.x) > NinjaReach) return;   // clearly below: the kick always aims down
-            if (d.sqrMagnitude < bestD) { bestD = d.sqrMagnitude; best = candidate; }
-        }
-
-        /// <summary>Blaze: a fiery pup melts through ice cubes until it hits something solid.</summary>
-        void Ignite()
-        {
-            blazing = true;
-            // Never fewer than the pup still had: Ice Spikes 2-3 gave 3-4 and Blaze 1 cut that down to 2 (audit 20/11).
-            pierceLeft = Mathf.Max(pierceLeft, Shop.BlazePierce(blazeLevel));
-            AudioManager.Sfx("launch", 0.3f);
-            Fx.Burst("spark", transform.position, 10, 4f, 0.5f, 0.3f, 0f, 0.3f, new Color(1f, 0.7f, 0.2f));
-        }
-
         /// <summary>The hit flings the pup off as a flailing rag doll in one of several drawn styles (user 17/11: "bỏ
         /// hoạt ảnh tròn khi văng đi … như cpc, nhiều kiểu"); the frames carry the spin, so the body does not turn.
-        /// Only the Ice Spikes upgrade still curls into its spiky ball, which is that upgrade's look.</summary>
+        /// </summary>
         void PuffUp()
         {
             if (rig.Current == PupRig.Pose.Ball || rig.Current == PupRig.Pose.Flung) return;
             BallPhysics();
             StartCoroutine(Pop(Vector3.one * ArenaScale));
             AudioManager.Sfx("puff");
-            if (spikyUpgrade)   // not pierceLeft: Blaze raises that too
-            {
-                rig.SetBallSprite("pup_spiky");
-                rig.SetPose(PupRig.Pose.Ball);
-                rb.freezeRotation = false;
-                rb.angularVelocity = -540f;
-                return;
-            }
             Tumble();
         }
 
@@ -407,7 +309,7 @@ namespace SealCatapult.Attack
                 rb.linearVelocity = lastVelocity;
                 return;
             }
-            // Ice and snow: a diving pup smashes through a few cubes (Spiky upgrade) before it is slowed to real physics.
+            // Ice and snow: a diving pup smashes through a few cubes (GameTuning.basePierce) before it is slowed to real physics.
             if (Dived && !Landed && pierceLeft > 0 && other.TryGetComponent(out Block block) && block.Material != BlockMaterial.Stone)
             {
                 pierceLeft--;
@@ -436,11 +338,6 @@ namespace SealCatapult.Attack
             }
             bool firstHit = !Landed;
             Landed = true;
-            if (blazing)
-            {
-                blazing = false;   // the fire goes out on the first solid hit
-                Fx.Puff(transform.position, 5, 0.3f);
-            }
             if (firstHit)
             {
                 DropHat();
@@ -503,7 +400,7 @@ namespace SealCatapult.Attack
         /// rotation, so the body stops spinning.</summary>
         void Skid(PupRig.Pose pose, Vector2 along)
         {
-            if (!Landed || hanging) return;
+            if (!Landed) return;
             transform.localScale = Vector3.one * ArenaScale;   // a Pop or Squash may be mid-way
             rb.freezeRotation = true;
             rb.angularVelocity = 0f;
@@ -705,7 +602,6 @@ namespace SealCatapult.Attack
         {
             if (done) return;
             done = true;
-            if (bubble != null) Destroy(bubble.gameObject);
             if (!leaving) Fx.Puff(transform.position, 8);
             Finished?.Invoke(this);
             if (Latest == this) Latest = null;

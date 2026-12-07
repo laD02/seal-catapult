@@ -56,7 +56,7 @@ SHEETS = [
     ("pup_sheet_a.png", "pup", 4, 4, [None, None, "flail", "cheer"], ("scale", 1.069)),   # hang: sheet K
     ("pup_sheet_c.png", "pup", 4, 4, ["leap", "glide", "dizzy", "ball"], "dizzy"),
     ("pup_sheet_d.png", "pup", 4, 4, ["lever", "lever", "launch", "fall"], "lever"),
-    # hero sheet E (docs/pup-art-brief-2.md): level flight (2 rows = 8 frames), nose-down turn + ninja hang, getting up
+    # hero sheet E (docs/pup-art-brief-2.md): level flight (2 rows = 8 frames), nose-down turn + ninja hang (unused), getting up
     ("pup_sheet_e.png", "pup", 4, 4, ["fly", "fly", "divening", "getup"], "getup"),
     # hero sheet F (v10 redesign, ChatGPT edit of sheet A): grab the rope, stuck upside down, flinch, spin ball
     ("pup_sheet_f.png", "pup", 4, 4, ["grab", "stuck", "flinch", "spin"], "flinch"),
@@ -351,8 +351,8 @@ def out_name(prefix: str, anim: str, slot: int) -> str | None:
     """File name for a frame by its slot in the animation's cells; None for a cell that is not a frame."""
     if anim != "divening":
         return f"{prefix}_{anim}_{slot}"
-    # the mixed row of sheet E: two nose-down frames, then the ninja hang; the 4th cell is a spare (PupRig loads 1)
-    return f"{prefix}_dive_{slot}" if slot < 2 else (f"{prefix}_ninja_0" if slot == 2 else None)
+    # the mixed row of sheet E: two nose-down frames, then the ninja hang (unused since the upgrades went, 07/12) and a spare
+    return f"{prefix}_dive_{slot}" if slot < 2 else None
 
 
 # 16-frame redraws (user 17/11: "tăng khung hình lên để hoạt ảnh mượt mà"): Reference/pup_sheet_16_<anim>.png holds one
@@ -386,7 +386,6 @@ SMOOTH_SIZE = {
     ("pup", "loader"): ("height", 420),
     ("pup", "captive"): ("beanie", FRONT_BEANIE),
     ("pup", "ready"): ("first", 283),   # frame 1 stands like idle_2, then sinks into the crouch
-    ("pup", "ninja"): ("first", 304),
     **{("pup", a): ("fur", 138) for a in ("flung", "fling_spin", "fling_star", "fling_paddle", "fling_drill", "fling_top", "slide")},   # BARE_FUR
     ("pup", "exit"): ("beanie", FRONT_BEANIE),   # CPC's sheepish hop out after the turn (19/11)
     # Bears: frame 1 of each redraw as tall as frame 0 of the committed 4-frame set (19/11). Matching the frames already

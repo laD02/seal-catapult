@@ -39,8 +39,6 @@ namespace SealCatapult.Progress
         [Range(0f, 1f)] public float pierceKeep = 0.85f;
         [Tooltip("Upward kick after bouncing off a bear, world units per second")]
         public float bearBounce = 2.6f;   // a low hop off a bear (reference §18: the rebound stays about one bear high)
-        [Tooltip("Ninja: hang time in the speech bubble before the straight drop")]
-        public float ninjaHang = 0.25f;
         public float pufferMass = 2.2f;
         [Range(0f, 1f)] public float bounceKeep = 0.5f;
         [Tooltip("A puffer is done after resting this long, or this long after its dive")]

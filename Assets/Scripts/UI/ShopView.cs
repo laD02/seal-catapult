@@ -9,21 +9,21 @@ namespace SealCatapult.UI
 {
     /// <summary>The shop page (design 1 of Assets/Art/Reference/shop_mockups.png, user 23/11): a tab list on the left,
     /// a framed 3×3 card grid in the middle, the selected item large on its ice podium on the right, over the bright
-    /// bay painting, with its one main button. Tab 0 is the
-    /// upgrades, the others are the skin kinds; everything is bought with stars. GAME_DESIGN.md "Shop".</summary>
+    /// bay painting, with its one main button. One tab per skin kind, bought with stars (user 07/12 dropped the
+    /// upgrades and fur colours). GAME_DESIGN.md "Shop".</summary>
     public class ShopView : MonoBehaviour
     {
         Canvas canvas;
         Action onChanged;
         Transform content;
-        int tab;                                    // 0 = upgrades, 1 + SkinKind otherwise
-        readonly string[] picked = new string[1 + Skins.KindCount];   // the card selected on each tab (upgrade or skin id)
+        int tab;                                    // the SkinKind shown
+        readonly string[] picked = new string[Skins.KindCount];   // the card selected on each tab (skin id)
         string note;                                // "Stars missing: 2" after a refused purchase, until the next tap
 
         // Layout in reference pixels, checked for the narrowest (4:3, 1663 wide) and the flattest (20:9, 966 tall) screen:
         // tab list 24..324, grid frame 850 wide centred at x = -40 (18 px clear of the list and 22 of the preview at
         // 4:3), preview 400 wide. The body is 792 tall at 20:9: header 96 + three card rows of 222 + 24 fit the frame; the
-        // eight tabs at 130 apart (1040) do not, so the list scrolls.
+        // six tabs at 130 apart (780) fit too; the list still scrolls if a kind is added.
         const float BodyTop = 150f, BodyBottom = 24f;
         const float RailWidth = 300f, TabPitch = UiKit.MinHit, TabHeight = 116f;
         const float FrameWidth = 850f, FrameCentreX = -40f, HeaderHeight = 96f;   // the heading sits under the frame's snow cap
@@ -31,8 +31,8 @@ namespace SealCatapult.UI
         const float PreviewWidth = 400f, PreviewHeight = 760f;
         float railScroll = 1f;                      // the tab list's scroll position (1 = top), kept across rebuilds
 
-        static readonly string[] TabKeys = { "tab_up", "tab_fur", "tab_fit", "tab_ball", "tab_trail", "tab_hit", "tab_cart", "tab_rope" };
-        static readonly string[] TabIcons = { "star_full", "hud_pup", "pup_hattip_0", "ball_beach", "fx_heart", "fx_bolt", "catapult_base", "rope" };
+        static readonly string[] TabKeys = { "tab_fit", "tab_ball", "tab_trail", "tab_hit", "tab_cart", "tab_rope" };
+        static readonly string[] TabIcons = { "pup_hattip_0", "ball_beach", "fx_heart", "fx_bolt", "catapult_base", "rope" };
 
         public static ShopView Create(Action onChanged)
         {
@@ -107,18 +107,17 @@ namespace SealCatapult.UI
             frameBg.sprite = Art.Get("ui_panel");
             frameBg.type = Image.Type.Sliced;
             frameBg.raycastTarget = false;
-            UiKit.Image(frame, TabIcons[tab], UiKit.TopLeft, new Vector2(48, -46), new Vector2(56, 48)).material = null;
+            UiKit.Image(frame, TabIcons[tab], UiKit.TopLeft, new Vector2(48, -46), new Vector2(56, 48));
             var heading = UiKit.Text(frame, Loc.T(TabKeys[tab]), 44, UiKit.TopLeft, new Vector2(116, -40), new Vector2(560, 56), Color.white,
                 TextAlignmentOptions.Left, true);
             heading.textWrappingMode = TextWrappingModes.NoWrap;
-            if (tab == 0) BuildUpgrades(frame, body, data, animate);
-            else BuildSkins(frame, body, data, (SkinKind)(tab - 1), animate);
+            BuildSkins(frame, body, data, (SkinKind)tab, animate);
         }
 
         // ---------- tabs ----------
 
-        /// <summary>The tab list of the design: one column of ice rows in a frame. Eight rows at ≥130 apart need 1040 px,
-        /// more than any screen's body, so the list scrolls inside its frame (it opens where it was left).</summary>
+        /// <summary>The tab list of the design: one column of ice rows in a frame. Six rows at ≥130 apart (780 px) fit every
+        /// screen's body; more kinds would scroll inside its frame (it opens where it was left).</summary>
         void BuildTabs(Transform body, float height)
         {
             var rail = UiKit.Place(UiKit.Node(body, "Tabs"), new Vector2(0f, 0.5f), new Vector2(24, 0), new Vector2(RailWidth, height));
@@ -166,14 +165,12 @@ namespace SealCatapult.UI
                     note = null;
                     Rebuild();
                 });
-                // No skin material on a picture inside the scrolling list: the recolour shader is not clipped by its mask.
                 var icon = UiKit.Image(row, TabIcons[i], new Vector2(0f, 0.5f), new Vector2(22, 4), new Vector2(66, 60));
-                icon.material = null;
                 if (TabIcons[i] == "rope")
                 {
                     // A thin upright strip otherwise: laid across, and long enough to read as a rope.
-                    icon.preserveAspect = false;
                     icon.rectTransform.sizeDelta = new Vector2(16, 84);
+                    TileRope(icon);
                     icon.rectTransform.pivot = UiKit.Center;
                     icon.rectTransform.anchoredPosition = new Vector2(55, 4);
                     icon.rectTransform.localRotation = Quaternion.Euler(0, 0, 60f);
@@ -319,63 +316,6 @@ namespace SealCatapult.UI
             Rebuild(animate: false);
         }
 
-        // ---------- upgrades ----------
-
-        void BuildUpgrades(Transform frame, Transform body, SaveData data, bool animate)
-        {
-            var upgrades = GameDatabase.Instance.upgrades.upgrades;
-            UpgradeDef chosen = upgrades.Find(u => u.id.ToString() == picked[0]) ?? upgrades[0];
-            for (int i = 0; i < upgrades.Count; i++)
-            {
-                var def = upgrades[i];
-                int level = Shop.Level(data, def.id);
-                var card = Card(frame, i, Loc.T("up_" + def.id), def == chosen, animate, () => picked[0] = def.id.ToString());
-                UiKit.Image(card, def.icon, UiKit.Top, new Vector2(-46, -12), new Vector2(100, 100));
-                for (int s = 0; s < UpgradeData.MaxLevel; s++)
-                {
-                    // A level not bought yet is a small faint gem: size as well as shade (colour is never the only signal).
-                    bool got = s < level;
-                    var pip = UiKit.Image(card, "gem", UiKit.Top, new Vector2(70, -16 - s * 32), got ? new Vector2(32, 32) : new Vector2(20, 20));
-                    pip.color = got ? Color.white : new Color(1f, 1f, 1f, 0.35f);
-                }
-                int cost = Shop.NextCost(data, def);
-                if (cost < 0) Strip(card, "mark_tick", Loc.T("maxed"));
-                else Strip(card, "star_full", cost.ToString(), !Shop.CanBuy(data, def));
-            }
-
-            var panel = Preview(body, Loc.T("up_" + chosen.id), Describe(chosen, data));
-            UiKit.Image(panel, chosen.icon, UiKit.Top, new Vector2(0, -95), new Vector2(250, 250)).gameObject.AddComponent<PopIn>();
-            int next = Shop.NextCost(data, chosen);
-            if (next < 0) DoneLabel(panel, Loc.T("maxed"));
-            else PriceButton(panel, next, "star_full", Shop.CanBuy(data, chosen), () => BuyUpgrade(chosen));
-        }
-
-        /// <summary>"Lv 2/3: Smash through 3 ice blocks": the level the next purchase gives (the top level once maxed)
-        /// and what it really does.</summary>
-        static string Describe(UpgradeDef def, SaveData data)
-        {
-            int shown = Mathf.Min(Shop.Level(data, def.id) + 1, UpgradeData.MaxLevel);
-            int effect = Shop.Effect(def.id, shown, GameDatabase.Instance.tuning.basePierce);
-            string key = "upd_" + def.id;
-            if (def.id == UpgradeId.Blaze && effect >= Shop.BlazeAll) key += "_all";
-            else if (effect == 1 && Loc.Has(key + "_one")) key += "_one";   // "+1 bounce", not "+1 bounces"
-            return Loc.T("shop_line", Loc.T("lv", shown, UpgradeData.MaxLevel), Loc.T(key, effect));
-        }
-
-        void BuyUpgrade(UpgradeDef def)
-        {
-            var data = SaveSystem.Data;
-            if (!Shop.TryBuy(data, def))
-            {
-                int missing = Shop.NextCost(data, def) - Shop.AvailableStars(data);
-                if (missing > 0) note = Loc.T("need_stars", missing);
-                Rebuild(animate: false);
-                return;
-            }
-            AudioManager.Sfx("star", 0f);
-            Changed();
-        }
-
         // ---------- skins ----------
 
         void BuildSkins(Transform frame, Transform body, SaveData data, SkinKind kind, bool animate)
@@ -388,14 +328,14 @@ namespace SealCatapult.UI
             {
                 var skin = def;
                 var card = Card(frame, i++, Loc.T(def.NameKey), def == chosen, animate, () => picked[tab] = skin.id);
-                Picture(card, def, data, 92f);
+                Picture(card, def, 92f);
                 if (def == worn) Strip(card, "mark_tick", Loc.T("worn"), warm: true);
                 else if (Skins.Owns(data, def)) Strip(card, "mark_tick", Loc.T("owned"));
                 else Strip(card, "star_full", def.price.ToString(), !Skins.CanBuy(data, def));
             }
 
             var panel = Preview(body, Loc.T(chosen.NameKey), Loc.T("hint_" + kind));
-            Stage(panel, chosen, data);
+            Stage(panel, chosen);
             if (chosen == worn) DoneLabel(panel, Loc.T("worn"));
             else if (Skins.Owns(data, chosen))
                 UiKit.Button(panel, Loc.T("equip"), ButtonStyle.Warm, UiKit.Bottom, MainButtonAt, MainButton, () =>
@@ -420,30 +360,21 @@ namespace SealCatapult.UI
             Changed();
         }
 
-        /// <summary>The pup's material with <paramref name="def"/> tried on over what is worn.</summary>
-        static Material PupWith(SkinDef def, SaveData data) => Skins.PupMaterial(
-            def.kind == SkinKind.Fur ? def : Skins.Worn(data, SkinKind.Fur),
-            def.kind == SkinKind.Outfit ? def : Skins.Worn(data, SkinKind.Outfit));
-
         /// <summary>A skin's small picture in the top of its card, <paramref name="size"/> tall.</summary>
-        static void Picture(Transform card, SkinDef def, SaveData data, float size)
+        static void Picture(Transform card, SkinDef def, float size)
         {
             var at = new Vector2(0, -22);
             switch (def.kind)
             {
-                case SkinKind.Fur:
-                    UiKit.Image(card, "pup_idle_0", UiKit.Top, at, new Vector2(size, size)).material = PupWith(def, data);
-                    break;
                 case SkinKind.Outfit:
                 {
                     // Each outfit's own standing frame, whatever is worn now.
                     var pup = UiKit.Image(card, "pup_idle_0", UiKit.Top, at, new Vector2(size, size));
                     pup.sprite = Art.Plain(Skins.OutfitPrefix(def) + "pup_idle_0") ?? pup.sprite;
-                    pup.material = PupWith(def, data);
                     break;
                 }
                 case SkinKind.Launcher:
-                    UiKit.Image(card, Skins.CartBase(def), UiKit.Top, at, new Vector2(size * 1.6f, size)).material = Skins.Paint(def);
+                    UiKit.Image(card, Skins.CartBase(def), UiKit.Top, at, new Vector2(size * 1.6f, size));
                     break;
                 case SkinKind.Rope:
                 {
@@ -453,7 +384,6 @@ namespace SealCatapult.UI
                     rope.rectTransform.pivot = UiKit.Center;
                     rope.rectTransform.anchoredPosition = at + new Vector2(0, -size * 0.5f);   // centred in the picture area
                     rope.rectTransform.localRotation = Quaternion.Euler(0, 0, 60f);
-                    rope.material = Skins.Paint(def);
                     break;
                 }
                 case SkinKind.Trail:
@@ -480,38 +410,34 @@ namespace SealCatapult.UI
         }
 
         /// <summary>The selected skin shown large on the preview's snow patch on the podium (its top face is 345 below the holder's top).</summary>
-        static void Stage(Transform panel, SkinDef def, SaveData data)
+        static void Stage(Transform panel, SkinDef def)
         {
             const float Feet = -345f;
             switch (def.kind)
             {
-                case SkinKind.Fur:
                 case SkinKind.Outfit:
                 {
                     // The front-view wave: the whole pup, its outfit in sight. An outfit tried on is shown in its own
                     // frames: they are loaded while that outfit is switched in, then the worn one comes back.
                     string worn = Art.Outfit;
-                    Image pup;
                     try
                     {
-                        if (def.kind == SkinKind.Outfit) Art.SetOutfit(Skins.OutfitPrefix(def));
-                        pup = UiKit.Cast(panel, "pup_wave", UiKit.Top, new Vector2(0, Feet), 250f, 1.6f);
+                        Art.SetOutfit(Skins.OutfitPrefix(def));
+                        UiKit.Cast(panel, "pup_wave", UiKit.Top, new Vector2(0, Feet), 250f, 1.6f);
                     }
                     finally
                     {
                         Art.SetOutfit(worn);   // never leave the menu's pups in the outfit tried on
                     }
-                    if (pup != null) pup.material = PupWith(def, data);
                     break;
                 }
                 case SkinKind.Launcher:
-                    UiKit.Image(panel, Skins.CartBase(def), UiKit.Top, new Vector2(0, Feet + 200), new Vector2(330, 200)).material = Skins.Paint(def);
+                    UiKit.Image(panel, Skins.CartBase(def), UiKit.Top, new Vector2(0, Feet + 200), new Vector2(330, 200));
                     break;
                 case SkinKind.Rope:
                 {
                     var rope = UiKit.Image(panel, Skins.RopeSprite(def), UiKit.Top, new Vector2(0, -30), new Vector2(26, 130));
                     TileRope(rope);
-                    rope.material = Skins.Paint(def);
                     UiKit.Image(panel, "pup_hang_0", UiKit.Top, new Vector2(0, -130), new Vector2(190, 190));
                     break;
                 }

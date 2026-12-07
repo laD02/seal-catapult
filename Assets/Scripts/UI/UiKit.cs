@@ -152,7 +152,6 @@ namespace SealCatapult.UI
             img.sprite = Art.Get(sprite);
             img.preserveAspect = true;
             img.raycastTarget = false;
-            if (Progress.Skins.IsPup(sprite)) img.material = Progress.Skins.PupMaterial();   // the pup wears its skins on every screen
             return img;
         }
 

@@ -64,6 +64,7 @@ SHEETS: dict[str, list[str | None]] = {
     "outfit_pirate/hud_hat.png": ["pirate_hud_pup", "pirate_pup_hat"],
     "outfit_ninja/hud_hat.png": ["ninja_hud_pup", None],   # its headband came out with fur on it: hat_band.png
     "outfit_ninja/hat_band.png": ["ninja_pup_hat"],
+    "outfit_viking/hud_hat.png": ["viking_hud_pup", "viking_pup_hat"],
     # 23/11: the ice podium the selected skin stands on in the shop
     "shop_podium.png": ["shop_podium"],
     # 18/11: the red X that closes a modal (top-right corner of every panel)
@@ -230,8 +231,16 @@ def cut(sheet: str, names: list[str | None]) -> None:
 
 
 def main() -> None:
+    # Optional sheet names (e.g. outfit_viking/hud_hat.png) cut only those: a full re-run rewrites every
+    # prop and can change committed pictures (glyph_book grew 73 KB -> 821 KB on 25/11).
+    only = set(sys.argv[1:])
+    unknown = only - SHEETS.keys()
+    if unknown:
+        sys.exit(f"unknown sheet(s): {', '.join(sorted(unknown))}")
     failed = []
     for sheet, names in SHEETS.items():
+        if only and sheet not in only:
+            continue
         try:
             cut(sheet, names)
         except ValueError as e:

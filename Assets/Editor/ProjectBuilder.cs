@@ -313,18 +313,6 @@ namespace SealCatapult.EditorTools
             Directory.CreateDirectory(DataDir);
             var tuning = LoadOrCreate<GameTuning>($"{DataDir}/Tuning.asset", out _);
 
-            var upgrades = LoadOrCreate<UpgradeData>($"{DataDir}/Upgrades.asset", out _);
-            // The catalogue is code-defined: ids, icons and prices are rewritten every build (levels keep Inspector edits).
-            upgrades.upgrades.Clear();
-            // 32 stars buy everything; the 18 levels give 54 (an EditMode test keeps the total within reach). The old
-            // prices added up to 117, so under a third of the shop could ever be bought.
-            upgrades.upgrades.Add(new UpgradeDef { id = UpgradeId.Spiky, icon = "icon_spiky", costs = new[] { 1, 2, 3 } });
-            upgrades.upgrades.Add(new UpgradeDef { id = UpgradeId.PuffUp, icon = "icon_ball", costs = new[] { 1, 2, 3 } });
-            upgrades.upgrades.Add(new UpgradeDef { id = UpgradeId.School, icon = "icon_pod", costs = new[] { 1, 2, 3 } });
-            upgrades.upgrades.Add(new UpgradeDef { id = UpgradeId.Ninja, icon = "icon_ninja", costs = new[] { 2, 2, 3 } });
-            upgrades.upgrades.Add(new UpgradeDef { id = UpgradeId.Blaze, icon = "icon_blaze", costs = new[] { 2, 2, 3 } });
-            EditorUtility.SetDirty(upgrades);
-
             var designs = LevelDesigns.All();
             var levels = new LevelData[designs.Length];
             for (int i = 0; i < designs.Length; i++)
@@ -337,7 +325,6 @@ namespace SealCatapult.EditorTools
             Directory.CreateDirectory("Assets/Resources");
             var db = LoadOrCreate<GameDatabase>("Assets/Resources/GameDatabase.asset", out _);
             db.levels = levels;
-            db.upgrades = upgrades;
             db.tuning = tuning;
             EditorUtility.SetDirty(db);
         }
@@ -387,8 +374,8 @@ namespace SealCatapult.EditorTools
 
         /// <summary>The release version (CHANGELOG.md) and its Play version code; bump both for a release, or pass
         /// SEAL_VERSION_CODE for a rebuild of the same version.</summary>
-        const string Version = "0.1.0";
-        const int VersionCode = 1;
+        const string Version = "0.2.0";
+        const int VersionCode = 2;
 
         static void ConfigurePlayer()
         {

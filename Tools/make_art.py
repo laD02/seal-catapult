@@ -176,31 +176,6 @@ def pup(dizzy=False, blink=False):
     return svg(256, 256, shadow(146, 226, 82, 10) + tail + body + scarf(146, 182, 4) + flipper + face + hat, FUR + GEAR_DEFS)
 
 
-def pup_ball(spiky=False):
-    c, r = 128, 80
-    spikes = ""
-    if spiky:
-        for i in range(14):
-            a = 2 * math.pi * i / 14 - math.pi / 2
-            x1, y1 = c + math.cos(a - 0.16) * (r - 4), c + 8 + math.sin(a - 0.16) * (r - 4)
-            x2, y2 = c + math.cos(a + 0.16) * (r - 4), c + 8 + math.sin(a + 0.16) * (r - 4)
-            xt, yt = c + math.cos(a) * (r + 32), c + 8 + math.sin(a) * (r + 32)
-            spikes += (f'<polygon points="{x1:.1f},{y1:.1f} {xt:.1f},{yt:.1f} {x2:.1f},{y2:.1f}" fill="url(#ice)" '
-                       f'stroke="{INK}" stroke-width="3.5" stroke-linejoin="round"/>'
-                       f'<line x1="{(x1+xt)/2:.1f}" y1="{(y1+yt)/2:.1f}" x2="{xt:.1f}" y2="{yt:.1f}" stroke="#fff" '
-                       f'stroke-width="2.5" opacity="0.8"/>')
-    cy = c + 8
-    ball = (f'<circle cx="{c}" cy="{cy}" r="{r}" fill="url(#fur)" stroke="{INK}" stroke-width="{OW}"/>'
-            + fur_strokes(c, cy, r * 0.95, r * 0.95, 22, 9)
-            + f'<path d="M{c-r+10},{cy+30} C{c-r-20},{cy+30} {c-r-24},{cy+6} {c-r-14},{cy-4} C{c-r},{cy+6} {c-r+8},{cy+16} {c-r+14},{cy+20} Z" '
-              f'fill="url(#fur)" stroke="{INK}" stroke-width="{OW-1}" stroke-linejoin="round"/>'
-            + f'<path d="M{c-44},{cy+50} q18,22 46,10" fill="none" stroke="#b9d3e8" stroke-width="6" stroke-linecap="round"/>'
-            + gloss(c - 28, cy - 44, 32, 12, 0.9))
-    defs = FUR + GEAR_DEFS + lg("ice", [(0, ICE_HI), (1, ICE_SH)], 0, 0, 1, 1)
-    body = ball + scarf(c - 30, cy + 44, 10) + pup_face(c + 16, cy - 4, 0.92) + beanie(c + 14, cy - 40, 86, 8)
-    return svg(256, 256, shadow(c, cy + r + 8, r * 0.8, 9) + spikes + body, defs)
-
-
 # ---------------------------------------------------------------- hero rig: two-legged pup (parts)
 # Pivot pixels below are mirrored in Assets/Scripts/Core/PupRig.cs — keep them in sync.
 
@@ -354,35 +329,6 @@ def owl_foot():
                f'<path d="M28,6 C26,24 28,34 34,40 L50,40 C54,30 54,18 52,6 Z" fill="#e8f0f7" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>'
                f'<path d="M30,40 C20,52 18,60 24,62 C30,62 34,54 38,46 C40,58 42,64 48,64 C54,64 52,54 50,46 C56,54 64,60 70,58 '
                f'C76,56 70,46 56,40 Z" fill="#f2a23a" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>', OWL_DEFS)
-
-
-def owl_ball():
-    """Curled-up owlet: wings wrapped around, eyes squeezed shut in determination."""
-    c = 128
-    body = (f'<circle cx="{c}" cy="{c+6}" r="96" fill="url(#owlfur)" stroke="{INK}" stroke-width="{OW}"/>'
-            f'<path d="M48,90 L34,52 L74,76 Z M208,90 L222,52 L182,76 Z" fill="#e8f0f7" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>'
-            f'<path d="M40,150 C70,120 120,150 128,200 C90,214 52,196 40,150 Z" fill="url(#owlfur)" stroke="{INK}" stroke-width="4"/>'
-            f'<path d="M216,150 C186,120 136,150 128,200 C166,214 204,196 216,150 Z" fill="url(#owlfur)" stroke="{INK}" stroke-width="4"/>'
-            '<path d="M84,112 q14,10 28,0 M144,112 q14,10 28,0" fill="none" stroke="#1b2a49" stroke-width="6" stroke-linecap="round"/>'
-            '<path d="M118,126 L128,144 L138,126 Z" fill="#f2a23a" stroke="#1b2a49" stroke-width="3.5" stroke-linejoin="round"/>'
-            '<path d="M60,86 C96,66 160,66 196,86" fill="none" stroke="#5a3a1e" stroke-width="7"/>'
-            + "".join(f'<circle cx="{x}" cy="74" r="16" fill="url(#lens)" stroke="#b07a3a" stroke-width="5"/>' for x in (106, 150))
-            + gloss(92, 70, 24, 9, 0.8))
-    return svg(256, 256, shadow(c, 236, 80, 8) + body, OWL_DEFS)
-
-
-def owl_spiky():
-    inner = owl_ball().split("</defs>", 1)[1].rsplit("</svg>", 1)[0]
-    c, r = 128, 100
-    spikes = ""
-    for i in range(14):
-        a = 2 * math.pi * i / 14 - math.pi / 2
-        x1, y1 = c + math.cos(a - 0.16) * (r - 6), c + 6 + math.sin(a - 0.16) * (r - 6)
-        x2, y2 = c + math.cos(a + 0.16) * (r - 6), c + 6 + math.sin(a + 0.16) * (r - 6)
-        xt, yt = c + math.cos(a) * (r + 26), c + 6 + math.sin(a) * (r + 26)
-        spikes += (f'<polygon points="{x1:.1f},{y1:.1f} {xt:.1f},{yt:.1f} {x2:.1f},{y2:.1f}" fill="url(#ice)" stroke="{INK}" '
-                   f'stroke-width="3.5" stroke-linejoin="round"/>')
-    return svg(256, 256, f'<g transform="translate(18 18) scale(0.86)">{spikes}{inner}</g>', OWL_DEFS + lg("ice", [(0, ICE_HI), (1, ICE_SH)], 0, 0, 1, 1))
 
 
 def owl_standing():
@@ -1148,42 +1094,6 @@ def gear():
                f'<circle cx="64" cy="64" r="10" fill="{INK}"/>')
 
 
-def icon_ball():
-    trail = "".join(f'<path d="M{30+k*6},{196-k*30} q20,-6 34,4" fill="none" stroke="#9fe0fb" stroke-width="8" '
-                    f'stroke-linecap="round" opacity="{0.9-k*0.25}"/>' for k in range(3))
-    inner = pup_ball().split("</defs>", 1)[1].rsplit("</svg>", 1)[0]
-    return svg(256, 256, trail + f'<g transform="translate(40 -10) scale(0.82)">{inner}</g>', FUR + GEAR_DEFS)
-
-
-def icon_pod():
-    inner = pup().split("</defs>", 1)[1].rsplit("</svg>", 1)[0]
-    return svg(256, 256, "".join(f'<g transform="translate({x} {y}) scale(0.55)">{inner}</g>'
-                                 for x, y in ((-6, 20), (110, 50), (30, 110))), FUR + GEAR_DEFS)
-
-
-def bubble_ninja():
-    """Speech bubble with a tiny ninja pup inside: shown while a Ninja pup hangs mid-air before the straight drop."""
-    return svg(160, 140,
-               f'<path d="M80,8 a66,56 0 1 0 0,112 l-6,16 l22,-16 a66,56 0 0 0 -16,-112 Z" fill="#fff8e6" stroke="#f26b3a" stroke-width="6" stroke-linejoin="round"/>'
-               f'<ellipse cx="80" cy="66" rx="24" ry="30" fill="#1b2a49"/><ellipse cx="80" cy="72" rx="14" ry="18" fill="#fff"/>'
-               f'<rect x="56" y="50" width="48" height="14" rx="6" fill="#d9532a"/><path d="M104,54 l22,-10 l-14,16" fill="#d9532a"/>'
-               + eye(72, 57, 4) + eye(88, 57, 4))
-
-
-def icon_ninja():
-    inner = pup().split("</defs>", 1)[1].rsplit("</svg>", 1)[0]
-    return svg(256, 256, f'<g transform="translate(28 20) scale(0.8)">{inner}</g>'
-               f'<rect x="92" y="72" width="104" height="26" rx="10" fill="#d9532a" stroke="{INK}" stroke-width="4"/>'
-               f'<path d="M196,80 l40,-18 l-26,34" fill="#d9532a" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>', FUR + GEAR_DEFS)
-
-
-def icon_blaze():
-    inner = pup_ball().split("</defs>", 1)[1].rsplit("</svg>", 1)[0]
-    flames = "".join(f'<path d="M{x},{y} c-18,-30 10,-44 6,-70 c22,20 30,44 8,74 Z" fill="{c}" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>'
-                     for x, y, c in ((70, 150, "#ff8a3d"), (112, 130, "#ffb347"), (150, 160, "#ff6b5b")))
-    return svg(256, 256, flames + f'<g transform="translate(70 60) scale(0.7)">{inner}</g>', FUR + GEAR_DEFS)
-
-
 def badge_perfect():
     """Gold rosette with a star: the Perfect badge on result cards and map nodes."""
     import math
@@ -1221,7 +1131,6 @@ ASSETS = {
     "ui_pill": ui_pill(),
     "ui_bar": ui_bar(),
     "ribbon": ribbon(),
-    "pup_spiky": owl_spiky(),
     "block_snow": block_snow(),
     "block_ice": block_ice(),
     "block_stone": block_stone(),
@@ -1245,10 +1154,6 @@ ASSETS = {
     "ui_button_warm": button(WARM_HI, WARM, WARM_SH),
     "ui_button_gold": button(GOLD_HI, GOLD, GOLD_SH),
     "ui_panel": panel(),
-    "icon_spiky": owl_spiky(),
-    "icon_ball": icon_ball(),
-    "icon_pod": icon_pod(),
-    "icon_ninja": icon_ninja(),
     "badge_perfect": badge_perfect(),
     "bumper": bumper(),
     "wave_cover": wave_cover(),
@@ -1258,8 +1163,6 @@ ASSETS = {
     "fish": fish(),
     "cage": cage(),
     "cage_open": cage(True),
-    "icon_blaze": icon_blaze(),
-    "bubble_ninja": bubble_ninja(),
     "glyph_gear": gear(),
 }
 ASSETS.update({f"glyph_{k}": svg(128, 128, v.replace("{i}", INK)) for k, v in GLYPHS.items()})

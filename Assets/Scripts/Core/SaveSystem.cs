@@ -8,11 +8,9 @@ namespace SealCatapult.Core
     public class SaveData
     {
         public const int LevelCount = 18;    // the hand-made levels; the arrays grow past it as generated castles are played (no end)
-        public const int UpgradeCount = 5;
 
         public int version = 1;
         public int[] stars = new int[LevelCount];     // best stars per level, 0..3
-        public int[] upgrades = new int[UpgradeCount]; // level per UpgradeId, 0..3
         public int[] perfect = new int[LevelCount];   // 1 = every bear knocked out at least once
         public int spentStars;
         public const float DefaultMusic = 0.6f;
@@ -29,7 +27,7 @@ namespace SealCatapult.Core
         public bool seenIntro;                         // the opening story played once already
         public bool seenHowTo;                         // unused since 15/11 (the first Play starts level 1); kept so old saves still load
         public bool reviewAsked;                       // Play took the one in-app review request (kept by Erase)
-        // Skin shop (Progress/Skins.cs): skins are bought with stars, like the upgrades (spentStars counts both).
+        // Skin shop (Progress/Skins.cs): skins are bought with stars (spentStars).
         public string[] skins = new string[0];          // ids of the skins bought (the free "classic" ones are never stored)
         public string[] worn = new string[0];           // id worn per SkinKind; "" = that kind's classic
 
@@ -41,7 +39,6 @@ namespace SealCatapult.Core
             int levels = Mathf.Clamp(Mathf.Max(stars?.Length ?? 0, perfect?.Length ?? 0), LevelCount,
                 Mathf.Max(LevelCount, SealCatapult.Progress.LevelCatalog.Total));
             stars = Resize(stars, levels, 0, 3);
-            upgrades = Resize(upgrades, UpgradeCount, 0, 3);
             perfect = Resize(perfect, levels, 0, 1);
             musicVolume = float.IsNaN(musicVolume) ? DefaultMusic : Mathf.Clamp01(musicVolume);   // Clamp01 keeps NaN
             sfxVolume = float.IsNaN(sfxVolume) ? DefaultSfx : Mathf.Clamp01(sfxVolume);

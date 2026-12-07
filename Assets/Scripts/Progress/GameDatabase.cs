@@ -2,12 +2,11 @@ using UnityEngine;
 
 namespace SealCatapult.Progress
 {
-    /// <summary>Root data asset at Resources/GameDatabase: levels, upgrades and tuning.</summary>
+    /// <summary>Root data asset at Resources/GameDatabase: levels and tuning.</summary>
     [CreateAssetMenu(menuName = "Seal Catapult/Database", fileName = "GameDatabase")]
     public class GameDatabase : ScriptableObject
     {
         public LevelData[] levels;
-        public UpgradeData upgrades;
         public GameTuning tuning;
 
         static GameDatabase instance;

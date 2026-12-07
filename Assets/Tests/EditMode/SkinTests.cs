@@ -50,37 +50,44 @@ namespace SealCatapult.Tests
         public void BuyingSpendsStarsAndPutsTheSkinOn()
         {
             var data = new SaveData { stars = new[] { 3, 3 } };
-            var pink = Skins.Find("fur_pink");
+            var melon = Skins.Find("ball_melon");
 
-            Assert.IsTrue(Skins.TryBuy(data, pink));
+            Assert.IsTrue(Skins.TryBuy(data, melon));
 
-            Assert.AreEqual(6 - pink.price, Shop.AvailableStars(data));
-            Assert.IsTrue(Skins.Owns(data, pink));
-            Assert.AreSame(pink, Skins.Worn(data, SkinKind.Fur));
-            Assert.IsFalse(Skins.TryBuy(data, pink), "not sold twice");
+            Assert.AreEqual(6 - melon.price, Shop.AvailableStars(data));
+            Assert.IsTrue(Skins.Owns(data, melon));
+            Assert.AreSame(melon, Skins.Worn(data, SkinKind.Ball));
+            Assert.IsFalse(Skins.TryBuy(data, melon), "not sold twice");
         }
 
         [Test]
         public void TooDearIsRefusedAndNothingChanges()
         {
             var data = new SaveData { stars = new[] { 1 } };
-            var coal = Skins.Find("fur_coal");
+            var dragon = Skins.Find("cart_dragon");
 
-            Assert.IsFalse(Skins.TryBuy(data, coal));
+            Assert.IsFalse(Skins.TryBuy(data, dragon));
 
             Assert.AreEqual(1, Shop.AvailableStars(data));
-            Assert.IsFalse(Skins.Owns(data, coal));
-            Assert.IsFalse(Skins.Wear(data, coal), "an unowned skin cannot be worn");
-            Assert.AreSame(Skins.Classic(SkinKind.Fur), Skins.Worn(data, SkinKind.Fur));
+            Assert.IsFalse(Skins.Owns(data, dragon));
+            Assert.IsFalse(Skins.Wear(data, dragon), "an unowned skin cannot be worn");
+            Assert.AreSame(Skins.Classic(SkinKind.Launcher), Skins.Worn(data, SkinKind.Launcher));
         }
 
         [Test]
-        public void SkinsAndUpgradesShareOneWallet()
+        public void ASaveFromBeforeFurAndUpgradesWereDroppedIsRefundedAndRefiled()
         {
-            var data = new SaveData { stars = new[] { 3 }, spentStars = 2 };
+            // 25/11 save: kinds were Fur, Outfit, ...; 6 stars went on fur_pink (2) + Viking (5)... and 3 on upgrades.
+            var data = UnityEngine.JsonUtility.FromJson<SaveData>(
+                "{\"stars\":[3,3,3,3],\"spentStars\":10,\"upgrades\":[1,1,0,0,0]," +
+                "\"skins\":[\"fur_pink\",\"fit_viking\"],\"worn\":[\"fur_pink\",\"fit_viking\",\"\",\"\",\"\",\"\",\"\"]}");
 
-            Assert.IsFalse(Skins.CanBuy(data, Skins.Find("fur_pink")), "2 stars: only 1 left after the upgrades");
-            Assert.IsTrue(Skins.CanBuy(data, Skins.Find("fur_silver")));
+            data.Normalize();
+
+            CollectionAssert.AreEqual(new[] { "fit_viking" }, data.skins, "the fur colour is gone");
+            Assert.AreEqual("fit_viking", Skins.Worn(data, SkinKind.Outfit).id, "still worn, in its new slot");
+            Assert.AreEqual(5, data.spentStars, "only what the owned skins cost: the rest comes back");
+            Assert.AreEqual(7, Shop.AvailableStars(data));
         }
 
         [Test]
@@ -100,16 +107,18 @@ namespace SealCatapult.Tests
         {
             var data = new SaveData
             {
-                skins = new[] { "fur_pink", "fur_pink", "no_such_skin", null, "fur_classic" },
-                worn = new[] { "fur_coal", "fur_pink", "garbage" },   // not owned, wrong kind, unknown
+                stars = new[] { 3 },
+                skins = new[] { "ball_melon", "ball_melon", "no_such_skin", null, "ball_classic" },
+                worn = new[] { "cart_dragon", "garbage", null },   // not owned, unknown, missing
             };
 
             data.Normalize();
 
-            CollectionAssert.AreEqual(new[] { "fur_pink" }, data.skins);
+            CollectionAssert.AreEqual(new[] { "ball_melon" }, data.skins);
             Assert.AreEqual(Skins.KindCount, data.worn.Length);
             foreach (SkinKind kind in Enum.GetValues(typeof(SkinKind)))
                 Assert.AreSame(Skins.Classic(kind), Skins.Worn(data, kind), kind.ToString());
+            Assert.AreEqual(2, data.spentStars, "what the owned melon cost");
         }
 
         [Test]
@@ -120,7 +129,7 @@ namespace SealCatapult.Tests
             data.Normalize();
 
             Assert.IsEmpty(data.skins);
-            Assert.AreSame(Skins.Classic(SkinKind.Fur), Skins.Worn(data, SkinKind.Fur));
+            Assert.AreSame(Skins.Classic(SkinKind.Outfit), Skins.Worn(data, SkinKind.Outfit));
             Assert.AreEqual(3, data.stars[0], "progress kept");
         }
     }

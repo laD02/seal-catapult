@@ -31,8 +31,6 @@ namespace SealCatapult.Attack
 
         public int Lives => lives;
         public bool IsBeaten => beaten;
-        /// <summary>The boss of the loaded level, if any (pups aim ninja kicks at it).</summary>
-        public static BossBear Current { get; private set; }
         float steamTimer;
         bool steamFlip;
 
@@ -81,7 +79,6 @@ namespace SealCatapult.Attack
             boss.lives = lives;
             boss.group = group;
             boss.perch = feet;
-            Current = boss;
             FloorButton.Pressed += boss.OnButton;
             return boss;
         }
@@ -89,7 +86,6 @@ namespace SealCatapult.Attack
         void OnDestroy()
         {
             FloorButton.Pressed -= OnButton;
-            if (Current == this) Current = null;
         }
 
         /// <summary>The button is a switch (reference §10.6: it takes away what the boss stands on): the boss is thrown off

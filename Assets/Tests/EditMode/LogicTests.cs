@@ -39,19 +39,6 @@ namespace SealCatapult.Tests
     public class EconomyTests
     {
         [Test]
-        public void EveryUpgradeCanBeBoughtWithTheStarsTheLevelsGive()
-        {
-            var db = GameDatabase.Instance;
-            int price = 0;
-            foreach (var def in db.upgrades.upgrades)
-            {
-                Assert.AreEqual(UpgradeData.MaxLevel, def.costs.Length, $"{def.id}: one price per level");
-                foreach (int cost in def.costs) price += cost;
-            }
-            Assert.LessOrEqual(price, db.levels.Length * 3, "the whole shop must be within reach of the stars in the game");
-        }
-
-        [Test]
         public void LevelCountMatchesTheSaveFormat() =>
             Assert.AreEqual(SaveData.LevelCount, GameDatabase.Instance.levels.Length);   // the hand-made levels
 
@@ -79,76 +66,6 @@ namespace SealCatapult.Tests
         }
     }
 
-    public class ShopTests
-    {
-        static UpgradeDef Spiky => new UpgradeDef { id = UpgradeId.Spiky, costs = new[] { 3, 6, 10 } };
-
-        static SaveData WithStars(params int[] stars)
-        {
-            var d = new SaveData();
-            for (int i = 0; i < stars.Length; i++) d.stars[i] = stars[i];
-            return d;
-        }
-
-        [Test]
-        public void CannotBuyWithoutEnoughStars()
-        {
-            var d = WithStars(2);
-            Assert.IsFalse(Shop.TryBuy(d, Spiky));
-            Assert.AreEqual(0, d.upgrades[0]);
-            Assert.AreEqual(0, d.spentStars);
-        }
-
-        [Test]
-        public void BuyingSpendsStarsAndRaisesLevel()
-        {
-            var d = WithStars(3, 3, 3);
-            Assert.IsTrue(Shop.TryBuy(d, Spiky));
-            Assert.AreEqual(1, d.upgrades[0]);
-            Assert.AreEqual(3, d.spentStars);
-            Assert.AreEqual(6, Shop.AvailableStars(d));
-            Assert.AreEqual(6, Shop.NextCost(d, Spiky));
-        }
-
-        [Test]
-        public void CannotBuyPastMaxLevel()
-        {
-            var d = WithStars(3, 3, 3, 3, 3, 3, 3, 3, 3, 3);
-            Assert.IsTrue(Shop.TryBuy(d, Spiky));
-            Assert.IsTrue(Shop.TryBuy(d, Spiky));
-            Assert.IsTrue(Shop.TryBuy(d, Spiky));
-            Assert.AreEqual(-1, Shop.NextCost(d, Spiky));
-            Assert.IsFalse(Shop.TryBuy(d, Spiky));
-            Assert.AreEqual(19, d.spentStars);
-        }
-
-        [Test]
-        public void EffectIsTheNumberTheGameUses()
-        {
-            // Ice Spikes adds to the pierce every pup has; Blaze doubles per level and melts everything at the top.
-            Assert.AreEqual(2, Shop.Effect(UpgradeId.Spiky, 1, basePierce: 1));
-            Assert.AreEqual(4, Shop.Effect(UpgradeId.Spiky, 3, basePierce: 1));
-            Assert.AreEqual(2, Shop.Effect(UpgradeId.Blaze, 1, basePierce: 1));
-            Assert.AreEqual(4, Shop.Effect(UpgradeId.Blaze, 2, basePierce: 1));
-            Assert.AreEqual(Shop.BlazeAll, Shop.Effect(UpgradeId.Blaze, UpgradeData.MaxLevel, basePierce: 1));
-            Assert.AreEqual(1, Shop.Effect(UpgradeId.School, 1, basePierce: 1));
-            Assert.AreEqual(3, Shop.Effect(UpgradeId.Ninja, 3, basePierce: 1));
-        }
-
-        [Test]
-        public void EveryUpgradeHasItsDescriptionTexts()
-        {
-            foreach (UpgradeId id in System.Enum.GetValues(typeof(UpgradeId)))
-            {
-                Assert.IsTrue(Loc.Has("up_" + id), "name of " + id);
-                Assert.IsTrue(Loc.Has("upd_" + id), "description of " + id);
-            }
-            Assert.IsTrue(Loc.Has("upd_Blaze_all"));
-            Assert.IsTrue(Loc.Has("upd_PuffUp_one"));
-            Assert.IsTrue(Loc.Has("upd_School_one"));
-        }
-    }
-
     public class SaveSystemTests
     {
         string path;
@@ -173,15 +90,15 @@ namespace SealCatapult.Tests
         [Test]
         public void RoundTripKeepsProgress()
         {
-            var d = new SaveData { spentStars = 4, language = "pl", reviewAsked = true };
+            var d = new SaveData { spentStars = 5, language = "pl", reviewAsked = true,
+                skins = new[] { "fit_viking" }, worn = new[] { "fit_viking", "", "", "", "", "" } };
             d.stars[2] = 3;
             d.stars[3] = 2;
-            d.upgrades[(int)UpgradeId.Ninja] = 2;
             SaveSystem.SaveTo(path, d);
             var loaded = SaveSystem.LoadFrom(path);
             Assert.AreEqual(3, loaded.stars[2]);
-            Assert.AreEqual(2, loaded.upgrades[(int)UpgradeId.Ninja]);
-            Assert.AreEqual(4, loaded.spentStars);
+            Assert.AreEqual("fit_viking", Skins.Worn(loaded, SkinKind.Outfit).id);
+            Assert.AreEqual(5, loaded.spentStars);
             Assert.AreEqual("pl", loaded.language);
             Assert.IsTrue(loaded.reviewAsked);
         }
@@ -275,7 +192,8 @@ namespace SealCatapult.Tests
         [Test]
         public void SpentStarsNeverExceedEarnedStars()
         {
-            var d = new SaveData { spentStars = 50 };
+            // Skins worth 10 stars owned with only 5 earned (a hand-edited save): the balance stays at 0, never below.
+            var d = new SaveData { spentStars = 50, skins = new[] { "fit_pirate", "fit_ninja" } };
             d.stars[0] = 3;
             d.stars[1] = 2;
             d.Normalize();
@@ -285,12 +203,11 @@ namespace SealCatapult.Tests
         [Test]
         public void NormalizeClampsHandEditedValues()
         {
-            File.WriteAllText(path, "{\"stars\":[9,-1],\"upgrades\":[7],\"musicVolume\":3,\"language\":\"xx\"}");
+            File.WriteAllText(path, "{\"stars\":[9,-1],\"musicVolume\":3,\"language\":\"xx\"}");
             var d = SaveSystem.LoadFrom(path);
             Assert.AreEqual(SaveData.LevelCount, d.stars.Length);
             Assert.AreEqual(3, d.stars[0]);
             Assert.AreEqual(0, d.stars[1]);
-            Assert.AreEqual(3, d.upgrades[0]);
             Assert.AreEqual(1f, d.musicVolume);
             Assert.AreEqual("", d.language);
         }

@@ -61,7 +61,6 @@ namespace SealCatapult.Attack
         Action<bool, int, int> onEnd;   // won, pups left, score
         bool ended;
         bool winPending;   // the last bear or the boss is down; End(true) follows after its delay
-        int[] upgrades;
         GameTuning tuning;
 
         public int Ammo { get; private set; }
@@ -418,11 +417,10 @@ namespace SealCatapult.Attack
         int spawned;
 
         /// <summary>Start the attack with the pups that escaped the pit.</summary>
-        public void Begin(int ammo, int[] upgradeLevels, Action<bool, int, int> onEnd, IReadOnlyList<Vector2> exits = null)
+        public void Begin(int ammo, Action<bool, int, int> onEnd, IReadOnlyList<Vector2> exits = null)
         {
             this.exits = exits;
             Ammo = ammo;
-            upgrades = upgradeLevels;
             this.onEnd = onEnd;
             Block.Armed = true;
             AmmoChanged?.Invoke(Ammo);
@@ -443,7 +441,7 @@ namespace SealCatapult.Attack
             var (at, velocity) = Entry(exits != null && spawned < exits.Count ? exits[spawned] : (Vector2?)null);
             at.x = Mathf.Min(at.x, ViewLeft - 0.7f);   // flies in from beyond the left edge of the (wider) view
             spawned++;
-            Current = PufferController.Spawn(at, tuning, upgrades, velocity);
+            Current = PufferController.Spawn(at, tuning, velocity);
             AudioManager.Sfx("launch");
             Current.Finished += OnPupFinished;
         }

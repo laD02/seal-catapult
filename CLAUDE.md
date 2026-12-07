@@ -77,7 +77,7 @@ Follow `~/.claude/rules/ship-push-deploy-qa.md` (applies to every project). Proj
 - Version: `Version` + `VersionCode` in `ProjectBuilder` (`SEAL_VERSION_CODE` overrides the code for a rebuild).
 - Deploy: `ProjectBuilder.BuildAab` signed from env vars, Play internal testing track first.
 - QA on the shipped build: one full level (launch + attack), win and lose, retry, pause, level map,
-  shop/upgrades, sound/music, EN/VI, kill + reopen (progress kept). Game is landscape: rotate the emulator
+  shop/skins, sound/music, EN/VI, kill + reopen (progress kept). Game is landscape: rotate the emulator
   (`adb shell settings put system user_rotation 1`) and check both landscape directions.
 - Remote: `origin` = https://github.com/laD02/seal-catapult.git (renamed from `pup` 2026-11-16), branch `main`. `.utmp/`, `InitTestScene*` and keystores are git-ignored.
 

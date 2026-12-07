@@ -31,5 +31,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 44d160b4c54ed4698b36871234324ac0, type: 2}
   - {fileID: 11400000, guid: 8854ce44d7dcb41c0a59d2682d2077ca, type: 2}
   - {fileID: 11400000, guid: cc1743fccdbc24257a75390d8fa631ea, type: 2}
-  upgrades: {fileID: 11400000, guid: 2a8b928b3c9ce47cd868f97b432c48a8, type: 2}
   tuning: {fileID: 11400000, guid: 97d8b265ac43e4c97a46b6a8f569f1e5, type: 2}

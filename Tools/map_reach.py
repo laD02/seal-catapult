@@ -2,7 +2,7 @@
 
 The map painting covers the screen (MapView.Build), so 4:3 crops its sides and 20:9 its top and bottom; the painting
 pans under a finger by that slack. A stone FAILS when no pan position shows it clear of the screen edge and of the
-map's buttons (Back, Upgrades and its badge, the two page arrows), with and without a 100 px safe-area inset on screens
+map's buttons (Back, Shop and its badge, the two page arrows), with and without a 100 px safe-area inset on screens
 wider than 16:9; a cage or boss stone must also be clear where its cage or bear stands. Not modelled: the area's name
 and star count beside Back (text, it takes no taps), and the hero standing on the current stone. Run after changing a trail (MapTrails.cs), the
 stone count, or the position of a map button; keep the button boxes below in step with MapView.Build / UiKit.TopBar.
@@ -62,9 +62,9 @@ def covered(x, y, cw, ch, r, inset):
     if y < 134 + r and x > right - 134 - r:
         return "next arrow"                            # top-right corner, 110 px at (-24, -24)
     if y > ch - 134 - r and x > right - 344 - r:
-        return "Upgrades"
+        return "Shop"
     if y > ch - 184 - r and x > right - 104 - r:
-        return "Upgrades badge"                        # the spendable-stars star on the button's top-right corner
+        return "Shop badge"                            # the spendable-stars star on the button's top-right corner
     if ch - 224 - r < y < ch - 114 + r and x < left + 134 + r:
         return "previous arrow"                        # bottom-left, 110 px at (24, MapView.PrevArrowUp = 114)
     return None

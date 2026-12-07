@@ -10,7 +10,7 @@ namespace SealCatapult.Core
     /// </summary>
     public class PupRig : MonoBehaviour
     {
-        public enum Pose { Idle, Walk, Crouch, Hang, Flail, Launched, Cheer, Ball, Dizzy, Fly, Dive, NinjaHang, Stuck, Spin, Wave, HatTip, Look, Hop, Dance, Yawn, Sneeze, OpWait, OpPull, DropJump, DropFall, Slide, Bungee, Flung, Roll, ThrowBall, HitBall, Exit }
+        public enum Pose { Idle, Walk, Crouch, Hang, Flail, Launched, Cheer, Ball, Dizzy, Fly, Dive, Stuck, Spin, Wave, HatTip, Look, Hop, Dance, Yawn, Sneeze, OpWait, OpPull, DropJump, DropFall, Slide, Bungee, Flung, Roll, ThrowBall, HitBall, Exit }
 
         enum Anchor { Bottom, Rope, Center }
 
@@ -41,7 +41,7 @@ namespace SealCatapult.Core
 
         static Anim opWait, opPull, dropJump, dropFall;
         static Anim throwBall, hitBall, exitHop;   // the home screen's snowball fight (sheet pup_sheet_throw.png)
-        static Anim idle, walk, crouch, hang, flail, launched, cheer, dizzy, fly, dive, ninjaHang, stuck, spin, wave, hatTip, look, hop, dance, yawn, sneeze;
+        static Anim idle, walk, crouch, hang, flail, launched, cheer, dizzy, fly, dive, stuck, spin, wave, hatTip, look, hop, dance, yawn, sneeze;
         static Anim dizzyBare, idleBare, flailBare, stuckBare;
         static Anim slide;   // arena, after the first hit (always bare-headed by then)
         // Several drawn styles per action (user 17/11: "mỗi loại hoạt ảnh sẽ có nhiều kiểu"): each pup picks one of each
@@ -122,12 +122,11 @@ namespace SealCatapult.Core
             cheer = Load("cheer", 4, 8f, 0, Anchor.Bottom);
             dizzy = Load("dizzy", 4, 6f, 1, Anchor.Bottom);
             // Sheet E (docs/pup-art-brief-2.md): level flight with flapping flippers, the nose-down turn, getting up after
-            // a landing, the ninja hang. Until it is drawn, the nearest older set stands in (see Fallback).
+            // a landing. Until it is drawn, the nearest older set stands in (see Fallback).
             fly = Load("fly", 4, 9f, 0, Anchor.Center);
             // 16-frame redraw (20/11): 0..9 tip nose-down once (0.25 s), 10..15 loop the held torpedo, scarf fluttering
             // (8..9 are drawn a touch steeper than 10..15: looping them would jerk every cycle).
             dive = (Art.Has("pup_dive_15") ? Load("dive", 16, 40f, 10, Anchor.Center) : Load("dive", 2, 10f, 1, Anchor.Center)) ?? launched;
-            ninjaHang = Loop("ninja", 0.8f, Anchor.Center) ?? flail;   // one frame, or the 16-frame hover (20/11)
             // Sheet F (v10): stuck on its back kicking, startled by a stray snowball, curled ball spinning.
             stuck = Load("stuck", 4, 8f, 0, Anchor.Center) ?? dizzy;
             spin = Load("spin", 4, 12f, 0, Anchor.Center) ?? flail;
@@ -246,15 +245,12 @@ namespace SealCatapult.Core
             return new Anim { Frames = frames, Fps = fps, LoopFrom = loopFrom, Anchor = anchor };
         }
 
-        Material defaultMaterial;
-
-        /// <summary>Fur and outfit skins: one shared material for every pup (the renderer's own when nothing is worn).</summary>
+        /// <summary>Outfit skins: a drawn outfit swaps in its own frames.</summary>
         string myOutfit;   // the outfit this rig's frames come from (each rig replays once when it changes)
 
         void WearSkin()
         {
             if (sr == null || ballSr == null) return;
-            sr.sharedMaterial = ballSr.sharedMaterial = SealCatapult.Progress.Skins.PupMaterial() ?? defaultMaterial;
             if (myOutfit == Art.Outfit || current == null) return;
             // A drawn outfit is another set of frames: load it (once, shared) and carry on in the same pose.
             LoadAnims();
@@ -278,7 +274,6 @@ namespace SealCatapult.Core
             ballSr.sortingOrder = order;
             SetBallSprite("pup_ball");
             ballSr.enabled = false;
-            defaultMaterial = sr.sharedMaterial;
             myOutfit = Art.Outfit;   // LoadAnims above loaded this outfit's frames
             WearSkin();
             SealCatapult.Progress.Skins.Changed += WearSkin;
@@ -352,7 +347,6 @@ namespace SealCatapult.Core
                 case Pose.Dizzy: return dizzy;
                 case Pose.Fly: return fly;
                 case Pose.Dive: return dive;
-                case Pose.NinjaHang: return ninjaHang;
                 case Pose.Stuck: return stuck;
                 case Pose.Spin: return spin;
                 case Pose.Wave: return wave;

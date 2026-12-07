@@ -66,8 +66,6 @@ namespace SealCatapult.Launch
             var arm = Art.Spawn(Progress.Skins.CartArm(cart), m.pivot, ArmPivotOffset, ArmWidth, 9);
             arm.name = "Arm";
             m.cupBall = Art.Spawn(Progress.Skins.Current(Progress.SkinKind.Ball).sprite, m.pivot, new Vector2(Reach, CupLift + BallSize * 0.35f), BallSize, 10);
-            var paint = Progress.Skins.Paint(cart);
-            if (paint != null) b.sharedMaterial = arm.sharedMaterial = paint;
             m.SetAngle(RestAngle);
             return m;
         }
