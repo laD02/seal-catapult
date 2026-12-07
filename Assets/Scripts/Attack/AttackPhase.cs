@@ -197,12 +197,8 @@ namespace SealCatapult.Attack
             back.size = new Vector2(b - a, roof - floorTop);
             back.color = rockTint * new Color(0.42f, 0.36f, 0.4f, 1f);
             // A few icicles under the cave roof on either side of the opening.
-            for (float x = a + 0.4f; x < b - 0.3f; x += 0.9f)
-            {
-                if (x > g0 - 0.3f && x < g1 + 0.3f) continue;
-                var ice = Art.Spawn("icicles", parent, new Vector2(x, roof - 0.18f), 0.8f, 8);
-                ice.color = new Color(0.85f, 0.92f, 1f);
-            }
+            Icicles(parent, a, g0, roof);
+            Icicles(parent, g1, b, roof);
         }
 
         static void Terrain(Transform parent, TerrainSpec spec, int order = 9)
@@ -215,6 +211,11 @@ namespace SealCatapult.Attack
             if (spec.shape == TerrainShape.IceShelf)
             {
                 IceShelf(parent, new Rect(Origin + spec.position - spec.size * 0.5f, spec.size));
+                return;
+            }
+            if (spec.shape == TerrainShape.Plank)
+            {
+                Plank(parent, new Rect(Origin + spec.position - spec.size * 0.5f, spec.size));
                 return;
             }
             // Ramp: the same tiled cobble as the blocks, as a triangle mesh, with the same snow rim laid
@@ -245,6 +246,36 @@ namespace SealCatapult.Attack
             Cobble(root, new[] { new Vector2(-hw, -hh), new Vector2(-hw, hh), new Vector2(hw, hh), new Vector2(hw, -hh) }, 9);
             // Its own snow strip: it floats, so it is not part of the ground skyline.
             SnowStrip(parent, new List<Vector2> { new Vector2(r.xMin, r.yMax), new Vector2(r.xMax, r.yMax) });
+            Icicles(parent, r.xMin, r.xMax, r.yMin);
+        }
+
+        /// <summary>Icicles along the underside of a floating rock, as under every CPC ledge and cave roof.</summary>
+        static void Icicles(Transform parent, float x0, float x1, float y)
+        {
+            for (float x = x0 + 0.4f; x < x1 - 0.3f; x += 0.9f)
+                Art.Spawn("icicles", parent, new Vector2(x, y - 0.18f), 0.8f, 8).color = new Color(0.85f, 0.92f, 1f);
+        }
+
+        const float PlankArtThick = 0.5f;   // drawn a little thicker than its collider: the rope lashing shows above and below
+
+        /// <summary>A static wooden plank bridge (TerrainShape.Plank): the drawn plank sliced over the span, or cobble
+        /// rock until that art exists.</summary>
+        static void Plank(Transform parent, Rect r)
+        {
+            if (!Art.Has("wood_plank"))
+            {
+                IceShelf(parent, r);
+                return;
+            }
+            var root = new GameObject("Plank").transform;
+            root.SetParent(parent, false);
+            root.position = r.center;
+            root.gameObject.AddComponent<BoxCollider2D>().size = r.size;
+            // 9-sliced (ProjectBuilder: end caps only): the rounded ends keep their shape on a short or a long span.
+            var art = Art.Spawn("wood_plank", root, Vector2.zero, r.width, 9);
+            art.transform.localScale = Vector3.one;
+            art.drawMode = SpriteDrawMode.Sliced;
+            art.size = new Vector2(r.width, PlankArtThick);
         }
 
         /// <summary>Static cobble rock: cobble body, snow rim along the top, box collider, no rigidbody.</summary>

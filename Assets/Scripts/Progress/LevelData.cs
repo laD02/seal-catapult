@@ -50,7 +50,8 @@ namespace SealCatapult.Progress
 
     /// <summary>Block = rectangle; RampUpRight rises toward +x (solid bottom-right half); RampUpLeft is its mirror.</summary>
     /// <summary>IceShelf: a flat slab of ice with a snow cap that floats in the open air (the reference's right-edge perches).</summary>
-    public enum TerrainShape { Block, RampUpRight, RampUpLeft, IceShelf }
+    /// <summary>Plank: a static wooden bridge laid between two rocks (CPC mission 10's plank walks); appended last so saved assets keep their values.</summary>
+    public enum TerrainShape { Block, RampUpRight, RampUpLeft, IceShelf, Plank }
 
     /// <summary>Solid cobble rock of the arena (plateaus, pillars, ramps): never breaks, never moves. Centre + size, relative to the arena origin.</summary>
     [Serializable]

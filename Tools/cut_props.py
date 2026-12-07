@@ -33,6 +33,8 @@ SHEETS: dict[str, list[str | None]] = {
     # 16/11: the cart redrawn with a flat standing deck for the operator in place of the boiler (user: "thiết kế lại xe
     # bắn để hải cẩu đứng đúng chỗ"); arm and snowball stay from the first sheet
     "catapult_parts_2.png": [None, "catapult_base", None],
+    # 02/12: the plank bridge of the CPC-style arena shapes (LevelGenerator.Shape.Bridge / Pillars), drawn 9-sliced
+    "wood_plank.png": ["wood_plank"],
     "arena_props.png": [
         # names the game already loads; the heavy "stone" block is drawn as a wooden crate, the wedge is unused
         "block_ice", None, "block_snow", "block_stone",

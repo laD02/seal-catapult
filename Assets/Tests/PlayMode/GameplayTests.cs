@@ -42,11 +42,37 @@ namespace SealCatapult.Tests
         }
 
         [UnityTest]
-        public IEnumerator EveryFortressStandsStillBeforeTheAttack()
+        public IEnumerator EveryFortressStandsStillBeforeTheAttack() => StandStill(Enumerable.Range(0, GameDatabase.Instance.levels.Length));
+
+        /// <summary>One generated level of every arena shape and every boss layout (CPC study 02/12) settles like the
+        /// hand-made ones: ledges, planks and stacked ice hold their bears.</summary>
+        [UnityTest, Timeout(900000)]
+        public IEnumerator EveryGeneratedShapeStandsStill()
         {
-            var levels = GameDatabase.Instance.levels;
-            for (int i = 0; i < levels.Length; i++)
+            var samples = GeneratedSamples().ToList();
+            Assert.AreEqual(System.Enum.GetValues(typeof(LevelGenerator.Shape)).Length + 5, samples.Count, "a shape no level plays, or a cage missing");
+            return StandStill(samples);
+        }
+
+        /// <summary>The first level of castle 2 on that plays each shape, then castle 2's four cages and its own boss
+        /// (the three boss layouts take turns by (castle + slot / 10) % 3, so each shows at least once).</summary>
+        static IEnumerable<int> GeneratedSamples()
+        {
+            foreach (LevelGenerator.Shape shape in System.Enum.GetValues(typeof(LevelGenerator.Shape)))
+                for (int i = LevelCatalog.FirstOf(1); i < LevelCatalog.Total; i++)
+                    if (LevelCatalog.KindOf(i) == LevelKind.Normal && LevelGenerator.ShapeFor(LevelCatalog.CastleOf(i), LevelCatalog.SlotOf(i)) == shape) { yield return i; break; }
+            for (int s = 9; s <= LevelGenerator.FinalSlot; s += s == 39 ? 1 : 10) yield return LevelCatalog.FirstOf(1) + s;
+        }
+
+        /// <summary>The bot on one level of every new shape and boss layout: each must reach a result.</summary>
+        [UnityTest, Timeout(3600000)]
+        public IEnumerator BotPlaysEveryGeneratedShape() => Sweep(GeneratedSamples(), "castles");
+
+        IEnumerator StandStill(IEnumerable<int> indices)
+        {
+            foreach (int i in indices)
             {
+                var level = LevelCatalog.Get(i);
                 yield return LoadLevel(i);
                 var blocks = Object.FindObjectsByType<Block>(FindObjectsSortMode.None);
                 var start = blocks.Select(b => (Vector2)b.transform.position).ToArray();
@@ -65,8 +91,8 @@ namespace SealCatapult.Tests
                     float drift = Vector2.Distance(crateStart[c], crates[c].transform.position);
                     Assert.Less(drift, MaxRestDrift, $"level {i + 1}: TNT at {crateStart[c]} moved {drift:0.00} at rest");
                 }
-                Assert.AreEqual(levels[i].blocks.Count, blocks.Length, $"level {i + 1}: block count");
-                Assert.AreEqual(levels[i].bears.Count, bears.Length, $"level {i + 1}: bear count");
+                Assert.AreEqual(level.blocks.Count, blocks.Length, $"level {i + 1}: block count");
+                Assert.AreEqual(level.bears.Count, bears.Length, $"level {i + 1}: bear count");
                 for (int b = 0; b < blocks.Length; b++)
                 {
                     float drift = Vector2.Distance(start[b], blocks[b].transform.position);
@@ -160,7 +186,8 @@ namespace SealCatapult.Tests
                 var launch = Object.FindFirstObjectByType<SealCatapult.Launch.LaunchPhase>();
                 var attack = Object.FindFirstObjectByType<AttackPhase>();
                 float t = 0f, clock = 0f;
-                int dives = 0;
+                bool bungee = LevelCatalog.Get(i).launcher == LaunchStyle.Bungee;
+                int dives = 0, fired = 0;
                 bool shot = false;
                 while (t < 150f && game.Current != GameManager.State.Won && game.Current != GameManager.State.Lost)
                 {
@@ -168,7 +195,10 @@ namespace SealCatapult.Tests
                     if (game.Current == GameManager.State.Launch)
                     {
                         clock += Time.deltaTime;
-                        if (launch.CanFire && clock > 0.3f && launch.ApproachingBottom && launch.TryFire()) clock = 0f;
+                        // A bungee pup bobs straight up and down at the anchor, so ApproachingBottom (right of the anchor) never
+                        // holds there: the bot taps whenever it can, as BungeePitBobsAndCanBeHit does.
+                        bool timed = bungee ? clock > 0.6f : clock > 0.3f && launch.ApproachingBottom;
+                        if (launch.CanFire && timed && launch.TryFire()) { clock = 0f; fired++; }
                     }
                     var p = attack.Current;
                     if (p != null && !p.Dived && !p.Landed)
@@ -187,8 +217,12 @@ namespace SealCatapult.Tests
                 }
                 report.Append($" L{i + 1}:{game.Current} out{launch.Passed} down{attack.BearsDown}/{attack.BearsRequired} dives{dives} {t:0}s |");
                 Time.timeScale = 1f;
+                // the bot once never fired in a bungee pit; a miss is a fair loss, never firing is a bot bug
+                if (bungee) Assert.Greater(fired, 0, $"level {i + 1}: the bot never fired in the bungee pit");
                 if (label == "castles")
-                    Assert.IsTrue(game.Current == GameManager.State.Won || game.Current == GameManager.State.Lost, $"level {i + 1} never reached a result");
+                    Assert.IsTrue(game.Current == GameManager.State.Won || game.Current == GameManager.State.Lost,
+                        $"level {i + 1} never reached a result: state {game.Current}, out {launch.Passed}, down {attack.BearsDown}/{attack.BearsRequired}, " +
+                        $"pup {(attack.Current != null ? $"at {attack.Current.transform.position} v {attack.Current.GetComponent<Rigidbody2D>().linearVelocity} dived {attack.Current.Dived} landed {attack.Current.Landed}" : "none")}");
             }
             Debug.Log($"[SealCatapult] {label}:" + report);
         }

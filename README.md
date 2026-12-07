@@ -53,6 +53,11 @@ $U -batchmode -projectPath . -runTests -testPlatform EditMode -testResults "$PWD
 $U -batchmode -projectPath . -runTests -testPlatform PlayMode -testResults "$PWD/Logs/play.xml"
 ```
 
+**Arena shots (QA of the generated layouts):** `$U -batchmode -quit -projectPath . -buildTarget Android -executeMethod
+SealCatapult.EditorTools.ArenaShots.Shoot` (menu *Seal Catapult → QA → Arena Shots*) renders the phase-2 arena of one level
+of every `LevelGenerator.Shape` with the real `AttackPhase` into `Logs/arena_shots/` (16:9, the game camera's view). Much
+faster than playing to phase 2 on the emulator for each shape; still play a few on the emulator for physics.
+
 ## Install on a phone
 
 Enable *Developer options → USB debugging*, plug in, then:

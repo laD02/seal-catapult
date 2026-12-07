@@ -213,7 +213,7 @@ namespace SealCatapult.EditorTools
                 importer.SetTextureSettings(settings);
                 // beam.png is 320×90: only its ends are caps, so the border is horizontal (a 60 px top/bottom border would squash it).
             // beam and the painted pill buttons only have end caps: horizontal border, the height scales the whole art.
-            bool capsOnly = name == "beam" || name.StartsWith("ui_button");
+            bool capsOnly = name == "beam" || name == "wood_plank" || name.StartsWith("ui_button");
             importer.spriteBorder = capsOnly ? new Vector4(border, 0f, border, 0f) : new Vector4(border, border, border, border);
                 importer.SaveAndReimport();
             }
@@ -226,6 +226,7 @@ namespace SealCatapult.EditorTools
             if (name.StartsWith("block_")) return PaintedBlockPixelsPerUnit;
             if (name.StartsWith("rock_cobble")) return 1024f / 11f;   // the pit painting's own scale: 1024 px = 11 units
             if (name == "rock_top") return 96f / 0.7f;
+            if (name == "wood_plank") return 165f / 0.5f;   // 165 px tall = AttackPhase.PlankArtThick, so its 9-sliced end caps keep their shape
             return PixelsPerUnit;
         }
 
@@ -234,6 +235,7 @@ namespace SealCatapult.EditorTools
             if (name.StartsWith("block_")) return 40f;   // the painted outline and rounded corner, at 300 px/unit
             if (name == "cave_wall") return 40f;
             if (name == "beam") return 60f;
+            if (name == "wood_plank") return 120f;       // the rounded plank end and its nail; the ropes stretch with the span
             if (name == "ui_panel") return 72f;          // painted panel: snow caps over the corners
             if (name.StartsWith("ui_button")) return 62f; // painted pill: round end caps
             if (name == "ui_bar") return 14f;            // 64×32 px: a 44 px border is larger than the sprite and the sliced bar vanishes (boss life bar, 13/11)

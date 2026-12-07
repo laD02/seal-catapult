@@ -63,6 +63,23 @@ namespace SealCatapult.Progress
             return this;
         }
 
+        /// <summary>A floating rock ledge of any thickness: centre x, top y, width (CPC's overhangs and low roofs; icicles hang
+        /// under it). Same shape as <see cref="Shelf"/>, so it has its own snow cap and stays out of the ground skyline.</summary>
+        public LevelBlueprint Ledge(float x, float top, float w, float thick)
+        {
+            terrain.Add(new TerrainSpec { shape = TerrainShape.IceShelf, position = new Vector2(x, top - thick * 0.5f), size = new Vector2(w, thick) });
+            return this;
+        }
+
+        /// <summary>A static wooden plank bridge: centre x, top y, width.</summary>
+        public LevelBlueprint Plank(float x, float top, float w)
+        {
+            terrain.Add(new TerrainSpec { shape = TerrainShape.Plank, position = new Vector2(x, top - PlankThick * 0.5f), size = new Vector2(w, PlankThick) });
+            return this;
+        }
+
+        public const float PlankThick = 0.3f;
+
         /// <summary>The reference's right-edge perch: a shelf past the arena's end with a bear on it, half off screen.</summary>
         public LevelBlueprint EdgePerch(float top, bool helmet = false) => Shelf(EdgeX, top, 2.4f).Bear(EdgeX, top, helmet: helmet);
 

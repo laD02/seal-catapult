@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+- Arena layouts redrawn after the original catapult game: every level on the map has its own shape (ice gates,
+  towers, stairs, overhangs with icicles, ice houses, plank bridges), chosen to suit each castle's map.
 - New shop page on a bright bay painting: a tab list on the left, cards in the middle and the chosen item large on an
   ice podium on the right. Upgrades moved into its first tab.
 - Skins in 7 kinds, bought with stars like the upgrades: fur colours, outfits, catapult balls, flight trails, impact

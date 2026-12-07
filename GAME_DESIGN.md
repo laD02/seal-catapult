@@ -1239,3 +1239,48 @@ với ảnh" nên làm lại sát mẫu: nền sáng, bệ băng, khung lưới,
   tương quan theo chiều dọc) nên ghép liền không lộ mối khi `SwingRope` lát dọc. Chỉ tab Màu lông còn là đổi màu.
 - **Tranh mới**: `skin_props.png` (7 hình hiệu ứng + dấu tick + 8 quả bóng), `shop_podium.png`, cắt bằng `Tools/cut_props.py`.
   Thêm PNG mới xong phải chạy `ProjectBuilder.ConfigureArt`.
+
+## Pha 2 theo khuôn CPC, mỗi ô bản đồ một hình (02/12)
+(người dùng: "xem lại các pha 2 của cpc thiết kế như nào, từ đó thiết kế lại bố cục các pha cho hợp lí tương ứng với từng
+màn trên map"; chốt: chỉ làm lại màn tự sinh, giữ 1 màn hình cố định, vẽ thêm hình bằng ChatGPT)
+
+**Xem lại CPC** (video Flash `1Dp_WM-9ag0` màn 1–12 và bản iPhone ngang `NwzKf6-4DRo`, tờ ảnh 1 khung/4 s):
+- Mỗi màn có **một hình dấu ấn**: đồi gợn (M1, M11), dầm/cổng vòm băng (M2, M12), khung chữ T/F (M3), hang đá có trần nhũ
+  băng (M3–4), bậc zíc-zắc (M4), mỏm đá chìa từ hai bên (M5), nhà chóp băng nhốt gấu (M6), bàn chữ T + trần đá thấp (M7),
+  nhà băng 2 tầng (M8), tường răng cưa (M9), buồng đá + lồng + nút + cầu ván (M10).
+- Địa hình **bao quanh** sân (vách trái, mỏm treo có nhũ băng, trần), không chỉ sàn phẳng. Gấu ở **3 tầng** (sàn, giữa, gờ
+  cao), đứng **thành cụm 2–3**, 4–9 con mỗi màn, cần hạ 2→6 (khoảng 2/3 số gấu). Sau màn có hình mới là một màn **thở**.
+- Bản iPhone: sân rộng ~2 màn hình, camera lia; **không làm theo** (giữ quyết định 20/11 "phải thấy hết").
+
+**Làm trong game** (`LevelGenerator`):
+- 14 khuôn (`LevelGenerator.Shape`): Hills, Arch, TFrame, Stairs, Overhang, IceHouse, Table, TwoStorey, Battlements, Pillars,
+  Shelter (trần đá thấp), Cave, Gate, Bridge (cầu ván). Hạt ngẫu nhiên chỉ xê dịch số đo (độ cao cột, vị trí ±0,3).
+- **Khuôn theo ô bản đồ** (`ShapeFor(castle, slot)`): ô đầu mỗi chục (sau lồng) là Hills để thở; ô 2–9 chạy danh sách 8 khuôn
+  **của thành đó**, lệch 3 mỗi chục để một khuôn không rơi lại đúng ô cũ. Danh sách hợp tranh bản đồ: Frost Bay cổng/khung/nhà
+  băng; Hẻm núi cột đá, bậc, mỏm; Rừng cầu ván, nhà 2 tầng; Bến cảng cầu ván, mỏm; Hang động trần thấp, hang, mỏm; Núi lửa bậc,
+  cột, trần; Hoa anh đào cổng, nhà băng; Cung điện tường răng cưa, nhà 2 tầng, cổng; Lãnh nguyên nhà băng, tường; Ngai vàng
+  trộn tất cả.
+- **Gấu được che** (dưới dầm, mỏm, cầu, trong nhà) chỉ tính cho Hoàn hảo, không bao giờ tính vào số cần hạ để qua màn.
+  Dư gấu 3 → 2 → 1 → 0 theo độ khó d (mốc 3, 6, 10). Thêm gấu theo d: gờ mép phải (khi phía phải trống), lính dưới sàn ở chỗ
+  trống (`FloorFree`), thỉnh thoảng một thùng TNT cạnh gấu. Tối đa 10 gấu.
+- **Engine**: `LevelBlueprint.Ledge` (mỏm đá nổi dày tuỳ ý), `Plank` (cầu ván tĩnh, `TerrainShape.Plank` thêm cuối enum để
+  asset cũ giữ giá trị). Mọi mỏm nổi có **nhũ băng** bên dưới như CPC (`AttackPhase.Icicles`). Ván vẽ tranh `wood_plank`
+  (ChatGPT, `Assets/Art/Reference/wood_plank.png`, cắt bằng `Tools/cut_props.py`, 9-slice 120 px hai đầu, 330 px/đơn vị), chưa có tranh thì vẽ bằng đá cuội.
+- **Trần đá phải thấp**: hải cẩu bay vào ở độ cao 7,6–8,8, mép trên màn hình ~9,9, nên "trần" CPC ở đây là mỏm/mái thấp
+  (đỉnh ≤ 4,6), không phải trần trên cao.
+- Test: `NothingOverlaps` (thân gấu không lồng vào đá/băng, khối không chồng nhau), `MapStonesGetVariedShapes` (mỗi thành ≥ 7
+  khuôn, hai ô kề nhau khác khuôn) cộng các test cũ.
+- **Màn lồng/trùm: 3 bố cục thay phiên** theo (thành + ô/10) % 3: A bệ–cột trùm–đá cao (bố cục cũ); B kiểu CPC M10: lồng treo
+  dưới mái đá mọc từ vách trái, nút trên mái và dưới sàn, trùm trên tảng đá cao bên phải; C trùm đứng trên cầu ván giữa hai
+  cột. Mọi bố cục để **trống sàn bên trái chỗ trùm đứng**: nút hất trùm sang trái (`BossBear.Toppled` −4, 6) và nó rơi xa vài
+  đơn vị; trên cầu không đặt gì bên trái trùm. Xích lồng dài 2,7 trên tâm lồng (`CageHang`), nên lồng dưới mái đặt ở
+  đáy mái − 2,7.
+- `Logs/arena_shots/` (công cụ `ArenaShots`) chụp cả 14 khuôn và 3 bố cục trùm; test `NothingOverlaps` giờ kiểm cả màn trùm
+  (gấu, trùm, nút đều đứng trên vật).
+- PlayMode (07/12): `EveryGeneratedShapeStandsStill` (14 khuôn + 3 bố cục trùm đứng yên trước tấn công) pass;
+  `BotPlaysEveryGeneratedShape` mọi màn ra kết quả, bot đơn giản (lao vào gấu gần nhất theo x) thắng 11/18: thua Bridge,
+  Pillars, Battlements, Table một lần mỗi khuôn (bot lao cả vào gấu nấp dưới cầu/mái) và 3 màn trùm (bot không bấm nút,
+  kể cả bố cục A cũ). Bot trước đây không bắn được ở hố dây nhún (`ApproachingBottom` đòi hải cẩu lệch phải neo): sửa
+  trong `Sweep`.
+- Trên máy ảo: cài và chạy được, nhưng chạm qua adb trễ ~0,75 s nên không canh được nhịp đu: pha 2 kiểm bằng bot + ảnh.
+- 18 màn vẽ tay giữ nguyên.
