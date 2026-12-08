@@ -401,8 +401,8 @@ namespace SealCatapult.EditorTools
 
         /// <summary>The release version (CHANGELOG.md) and its Play version code; bump both for a release, or pass
         /// SEAL_VERSION_CODE for a rebuild of the same version.</summary>
-        const string Version = "0.2.0";
-        const int VersionCode = 2;
+        const string Version = "0.3.0";
+        const int VersionCode = 3;
 
         static void ConfigurePlayer()
         {

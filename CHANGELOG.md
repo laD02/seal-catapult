@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-12-08
+
+What's new (store text): Come back every day! A daily gift of stars on a 7-day calendar, three new daily quests,
+chests of stars at the end of each chapter, and a new Knight outfit in the shop.
+
 - Daily gift: a star gift every day on a 7-day calendar (1, 1, 2, 1, 2, 2 and 4 stars); keep your streak going, and
   watch an ad to double the gift or to save a streak after one missed day.
 - Daily quests: three new quests every day (knock out bears, win levels, earn 3 stars, combos, a perfect level), each

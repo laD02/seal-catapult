@@ -103,7 +103,8 @@ namespace SealCatapult.UI
             if (quests == null) quests = QuestsView.Show(Popups, Rebuild);
         }
 
-        /// <summary>Back from the background, maybe on a new day: the badges and the waiting gift are read again.</summary>
+        /// <summary>Back from the background, maybe on a new day: the badges are read again, and the gift opens if it has
+        /// not been offered yet this session.</summary>
         void OnApplicationPause(bool paused)
         {
             if (paused || canvas == null) return;
@@ -119,6 +120,7 @@ namespace SealCatapult.UI
 
         void Rebuild()
         {
+            if (this == null) return;   // a late ad reward's onChanged after the menu scene was left: no stray menu there
             if (canvas != null) Destroy(canvas.gameObject);
             canvas = UiKit.CreateCanvas("MainMenu");
             var root = UiKit.SafeRoot(canvas);
