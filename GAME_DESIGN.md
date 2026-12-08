@@ -1179,11 +1179,11 @@ với ảnh" nên làm lại sát mẫu: nền sáng, bệ băng, khung lưới,
 - **Tín hiệu không chỉ bằng màu**: tab đang mở = dòng vàng cam + to hơn; thẻ đang chọn = viền vàng dày (hình riêng nằm sau thẻ:
   `Outline` của UI chỉ vẽ lại sprite viền tối) + to hơn; đang dùng = dải vàng cam + tick + chữ; đã có = tick + chữ; chưa đủ
   sao = ổ khóa + chữ mờ, vẫn bấm được và phần xem trước ghi "Cần thêm N sao".
-- **6 loại skin, 49 skin** (`Progress/Skins.cs`, mỗi loại có 1 bản "Cổ điển" miễn phí), **chỉ đổi hình, không đổi lối chơi**:
+- **6 loại skin, 50 skin** (`Progress/Skins.cs`, mỗi loại có 1 bản "Cổ điển" miễn phí), **chỉ đổi hình, không đổi lối chơi**:
   Trang phục (4) · Bóng (quả bóng trên cần máy phóng) · Vệt bay · Va chạm · Máy phóng · Dây đu (mỗi loại 9). Mọi skin đều
   **vẽ**, không có skin đổi màu: tab Màu lông và shader `Recolor` đã bỏ (người dùng 07/12).
 - **Mua bằng sao** (người dùng 23/11: "bỏ cá đi, mua bằng sao"; bản đầu có tiền "cá" riêng, đã bỏ). Ví là
-  `spentStars`. Giá 1–5 sao, cả 43 skin trả tiền = 138 sao; sao kiếm vô hạn ở các lâu đài sinh tự động.
+  `spentStars`. Giá 1–5 sao, cả 44 skin trả tiền = 143 sao; sao kiếm vô hạn ở các lâu đài sinh tự động.
   Xóa dữ liệu lưu xóa cả skin (câu xác nhận có ghi).
 - **Save**: `skins` (id đã mua), `worn` (id đang dùng theo `SkinKind`, "" = cổ điển). `Skins.Normalize` bỏ id lạ/trùng
   (cả id màu lông cũ `fur_*`), không cho mặc thứ chưa sở hữu, xếp `worn` theo **loại của chính id** chứ không theo ô cũ
@@ -1194,7 +1194,11 @@ với ảnh" nên làm lại sát mẫu: nền sáng, bệ băng, khung lưới,
 - **Trang phục vẽ tay** (tab Trang phục): **Hải tặc** và **Ninja** (băng đầu xanh đen có tua + tấm bạc, áo võ xanh đen,
   đai đỏ; 25/11, cả 43 tờ đạt lần đầu nhờ gửi kèm ảnh mẫu bộ đồ + câu "This is a DIFFERENT sheet… redraw THESE poses
   only" cho các tờ giống nhau). **Viking** (25/11: mũ sắt xám tròn có 2 sừng kem + vành đồng đinh tán, áo gi-lê nâu viền lông, thắt lưng
-  khóa đồng tròn; cả 43 tờ đạt lần đầu cùng cách trên, mỗi tờ gửi 2 ảnh: tờ wave đã duyệt + tờ gốc). Ảnh HUD + mũ rơi
+  khóa đồng tròn; cả 43 tờ đạt lần đầu cùng cách trên, mỗi tờ gửi 2 ảnh: tờ wave đã duyệt + tờ gốc). **Hiệp sĩ** (08/12: mũ sắt
+  bạc hở mặt có lưới thông hơi + chùm lông đỏ, giáp ngực bạc, áo choàng đỏ có sao vàng, thắt lưng nâu khóa vàng; 2 tờ phải vẽ
+  lại: một lần tải nhầm ảnh cũ trong chat dài, một lần mũ rơi vẫn là mũ len đỏ ở `stuck_bare` → câu lệnh phải nói rõ "the red
+  beanie LYING ON THE GROUND must become the helmet"). Mỗi tờ vẽ trong **một chat mới** (gửi tờ wave đã duyệt + tờ gốc): trong
+  chat dài script tải ảnh lấy nhầm ảnh cũ; ảnh tạo ra có `alt` bắt đầu bằng "Ảnh được tạo", dùng nó để lấy đúng ảnh. Ảnh HUD + mũ rơi
   (`outfit_<tên>/hud_hat.png`) vẽ bằng cách gửi tờ mẫu bộ đồ + `outfit_pirate/hud_hat.png` làm khuôn bố cục; mũ rơi phải
   "nothing inside it", không thì dính lông (ninja phải vẽ lại riêng `hat_band.png`). Bộ đầu là **Hải tặc** (mũ ba góc đầu lâu có viền đỏ + áo thuyền trưởng đỏ viền
   vàng, thắt lưng nâu). **Không có bịt mắt** (người dùng: "các ảnh bịt mắt bị lệch r kìa"): ChatGPT không giữ được chỗ

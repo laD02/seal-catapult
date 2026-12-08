@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- A fourth hand-drawn outfit in the shop: the Knight, with a plumed helmet and a red tabard, for 5 stars.
+
 ## [0.2.0] — 2026-12-07
 
 What's new (store text): A brand-new shop with 49 skins to buy with stars: three hand-drawn outfits (Pirate,

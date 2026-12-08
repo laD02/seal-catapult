@@ -63,6 +63,7 @@ namespace SealCatapult.Core
             ["sk_ice"] = new[] { "Ice crystal", "Pha lê băng", "Eiskristall", "Cristal de glace", "Cristal de hielo", "Cristallo di ghiaccio", "Lodowy kryształ" },
             ["sk_ninja"] = new[] { "Ninja", "Ninja", "Ninja", "Ninja", "Ninja", "Ninja", "Ninja" },
             ["sk_viking"] = new[] { "Viking", "Viking", "Wikinger", "Viking", "Vikingo", "Vichingo", "Wiking" },
+            ["sk_knight"] = new[] { "Knight", "Hiệp sĩ", "Ritter", "Chevalier", "Caballero", "Cavaliere", "Rycerz" },
             ["sk_dragon"] = new[] { "Dragon", "Rồng", "Drache", "Dragon", "Dragón", "Drago", "Smok" },
             ["sk_rocket"] = new[] { "Rocket", "Tên lửa", "Rakete", "Fusée", "Cohete", "Razzo", "Rakieta" },
             ["sk_bamboo"] = new[] { "Bamboo", "Tre", "Bambus", "Bambou", "Bambú", "Bambù", "Bambus" },

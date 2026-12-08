@@ -47,6 +47,7 @@ namespace SealCatapult.Progress
             new SkinDef("fit_pirate", SkinKind.Outfit, 5, "pirate"),
             new SkinDef("fit_ninja", SkinKind.Outfit, 5, "ninja"),
             new SkinDef("fit_viking", SkinKind.Outfit, 5, "viking"),
+            new SkinDef("fit_knight", SkinKind.Outfit, 5, "knight"),
 
             // The ball on the whacker's arm.
             new SkinDef("ball_classic", SkinKind.Ball, 0, "snowball"),
