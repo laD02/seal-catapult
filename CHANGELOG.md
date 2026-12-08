@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- A fifth hand-drawn outfit in the shop: the Chef, with a tall white hat and a buttoned chef jacket, for 5 stars.
+- Redrawn rope swing: the pup now hugs the rope with its flippers and swings along with it, in every outfit.
+- Pups in outfits no longer grow and shrink as they fidget in the waiting line.
+
 ## [0.3.0] — 2026-12-08
 
 What's new (store text): Come back every day! A daily gift of stars on a 7-day calendar, three new daily quests,

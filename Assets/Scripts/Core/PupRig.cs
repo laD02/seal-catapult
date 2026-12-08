@@ -59,18 +59,13 @@ namespace SealCatapult.Core
         // swing and the upside-down bungee bounce. Their frame follows the rope (DrivenPhase), not a clock.
         static Anim swingDrawn, bungee;
 
-        /// <summary>The swing frames lean with the swing themselves, so the rope should not tilt the body further.</summary>
-        public static bool SwingIsDrawn => swingDrawn != null;
-
         /// <summary>0..1 position in a rope-driven loop (swing: left-to-right then back; bungee: sinking then rising), set
         /// each frame by the launcher. Null lets the frames run on their clock.</summary>
         public float? DrivenPhase { get; set; }
 
-        /// <summary>Rope angle over the swing's reach, −1 (far left) .. 1 (far right), set by the launcher while swinging.
-        /// The drawn swing is lopsided (QA 17/11, user: "lắc lư trên dây còn chưa đều 2 bên"), so only its left half is
-        /// used (frames 0 = far left .. SwingCentre = hanging straight) and mirrored for the right half: both ends match.</summary>
-        public float? SwingLean { get; set; }
-        const int SwingCentre = 4;
+        /// <summary>True while the drawn rope-hug frames are on show: the rope's tail is drawn behind them only then (the
+        /// older hang frames still have their rope painted in).</summary>
+        public bool ShowsDrawnSwing => current != null && current == swingDrawn;
 
         SpriteRenderer sr, ballSr;
         Anim current;
@@ -406,6 +401,15 @@ namespace SealCatapult.Core
         /// <summary>True when the frames are shown as drawn (facing right).</summary>
         public bool FacingRight => sr.transform.localScale.x >= 0f;
 
+        /// <summary>Swing (08/12): the pup hugs the rope and always looks right, toward the catapult (user: one way only,
+        /// mirroring it on the left half "xấu lắm"). The frames are drawn hanging straight (SwingRope turns them);
+        /// DrivenPhase plays the small flutter loop.</summary>
+        void SwingFrame(float phase, int count)
+        {
+            Face(true);
+            frame = Mathf.Clamp((int)(Mathf.Repeat(phase, 1f) * count), 0, count - 1);
+        }
+
         public void Face(bool right)
         {
             var s = sr.transform.localScale;
@@ -438,13 +442,9 @@ namespace SealCatapult.Core
             }
 
             int count = current.Frames.Length;
-            if (SwingLean.HasValue && current == swingDrawn && current != null && count > SwingCentre)
-            {
-                float lean = Mathf.Clamp(SwingLean.Value, -1f, 1f);
-                frame = Mathf.Clamp(Mathf.RoundToInt((1f - Mathf.Abs(lean)) * SwingCentre), 0, SwingCentre);
-                Face(lean <= 0f);   // the left-half frames, mirrored when the pup is on the right
-            }
-            else if (DrivenPhase.HasValue && (current == swingDrawn || current == bungee) && current != null)
+            if (ShowsDrawnSwing)
+                SwingFrame(DrivenPhase ?? 0f, count);
+            else if (DrivenPhase.HasValue && current == bungee && current != null)
                 frame = Mathf.Clamp((int)(Mathf.Repeat(DrivenPhase.Value, 1f) * count), 0, count - 1);
             else if (current == walk)
             {

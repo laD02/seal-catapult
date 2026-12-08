@@ -340,7 +340,14 @@ Học theo Angry Birds 2; thay cụm nút tròn trên-giữa của R7e:
 - **Lao**: xoay đầu xuống trong 0,12 s rồi giữ thẳng như ngư lôi theo hướng bay; chỉ cuộn tròn và xoay khi chạm vật đầu tiên
   (`PufferController.NoseDown` / `BallUpOnImpact`).
 - **Hải cẩu nằm**: đứng dậy, ngồi choáng tại chỗ (sao quay, khói trên đầu) 1,1 s rồi mờ dần; không đi bộ ra nữa.
-- **Đu dây**: thân văng rộng hơn dây 1,5 lần (tối đa 95°), tay vẫn ở đầu dây; ở hai đầu cú đu thân gần nằm ngang.
+- **Đu dây** (vẽ lại 08/12; người dùng: "ko cần giống [CPC] đâu, đẹp và nhìn hợp lí là đc"): hải cẩu **ôm dây** như trẻ
+  trèo dây: nhìn nghiêng, hai vây trước quấn quanh dây, chân sau kẹp dây, dây chạy sau lưng xuống quá chân. Thân xuôi
+  thẳng theo dây (`BodyWhip` 1), luôn nhìn sang phải về phía máy bắn (người dùng: "cho 1 hướng thôi … 2 hướng xấu lắm"), 16 khung chỉ rung nhẹ khăn
+  và miệng theo pha dây. Các bản bị loại: dây buộc đỉnh mũ, chỉ thân xoay dưới đầu thẳng, dây vào gáy kiểu CPC, hai vây
+  ôm vòng trên đầu (nhìn như mũ trùm).
+  - Vẽ: ChatGPT vẽ dây thẳng đứng màu **#00FF00** xuyên suốt ô; `slice_sheets.py` lấy đỉnh dây xanh làm điểm neo rồi xóa
+    dây (`GREEN_ROPE`, `key_green`, cả viền nhạt 3 px), game tự vẽ đoạn dây đuôi sau lưng bằng skin dây đang dùng
+    (`SwingRope` `tail`, dài `2 × HangReach`). Bộ đồ vẽ lại tờ này từ bản gốc + tờ `wave` của bộ đó, giữ dây xanh.
 - **Hàng chờ**: mỗi con có nhịp riêng, cứ 2–5,5 s lại reo 1 s hoặc quay lại nhìn hàng; con lên dây ngồi xổm 0,25 s ở mép cầu.
 - **Chữ OK / GREAT / OOPS**: nghiêng 10°, đứng yên, nằm dưới cầu bên trái. **×N combo**: nghiêng 12° ngay chỗ gấu ngã.
 - **Va chạm**: vòng bụi tuyết bắn ra khi vỡ băng và khi chạm gấu; chớp trắng tròn khi đập đá; 8 mảnh băng lơ lửng 3–4,5 s sau khi vỡ.
@@ -418,7 +425,7 @@ Học theo Angry Birds 2; thay cụm nút tròn trên-giữa của R7e:
   phải khác nhau … hài hước"; rồi "hài hước đừng lố quá"): đu dây = `pup_sheet_y` (16 khung, thân lắc theo dây, chân văng),
   dây nhún = `pup_sheet_z` (`Pose.Bungee`, 16 khung: chìm duỗi chân, bật co gối cười), nhảy không dây = `pup_sheet_q2`
   (bịt mũi nhảy, rơi vỗ vây). Khung đu và nhún chọn theo pha dây (`SwingRope.Phase` → `PupRig.DrivenPhase`), không chạy
-  tự do, nên thân khớp nhịp dây; khung đu tự nghiêng nên dây không vung thân thêm (`SwingIsDrawn`). Bản vẽ "lố" đầu tiên
+  tự do, nên thân khớp nhịp dây. (08/12: đu dây vẽ lại thành ôm dây, xem "Đu dây" ở trên.) Bản vẽ "lố" đầu tiên
   (lè lưỡi, thân kéo dãn, nhún treo ngược) bị loại.
 - **Kẹt vách kiểu CPC** (người dùng 17/11: "vẽ lại hải cẩu dính … dính chưa nằm đúng vị trí", "nhìn hơi xấu, học kiểu của
   cpc"; chơi CPC trực tiếp): chim kẹt trần nằm ngửa ép lưng vào đá, mặt và bụng quay ra, vây dang chữ T, chân đạp, mất mũ;
@@ -431,8 +438,7 @@ Học theo Angry Birds 2; thay cụm nút tròn trên-giữa của R7e:
   (bỏ cú nảy thấp `bearBounce`).
 - **Sửa 17/11 (tiếp)**: không còn va chạm với cầu (hải cẩu bay qua cầu, chỉ đá chặn); hải cẩu kẹt = một kiểu bẹp như bánh,
   tay chân dang, mặt quay ra (`pup_sheet_t4`, 16 khung, lưng áp đá), dính ngay chỗ chạm, chồng lên nhau được (người dùng:
-  "dính đè nhau cx đc"). Đu dây cân hai bên: chỉ dùng nửa trái của bộ khung (0 = xa trái … 4 = thẳng) và lật gương cho bên
-  phải theo góc dây (`SwingRope.Lean` → `PupRig.SwingLean`). Văng theo CPC (xem lại 20–30 fps): giữ MỘT tư thế vùng vẫy và
+  "dính đè nhau cx đc"). (08/12: đu dây chỉ một hướng, không lật gương.) Văng theo CPC (xem lại 20–30 fps): giữ MỘT tư thế vùng vẫy và
   xoay cả thân ~1 vòng/0,5 s theo chiều bay (`Tumble`/`Spin`), không cuộn tròn, không đổi sang khung lộn nhào; mỗi lần đập
   có mây tuyết trắng + vòng vàng + vài cục tuyết (`Fx.Splat`), nảy 3 lần (`BaseBounces` 3, giữ 75 % tốc độ).
 - **Văng theo CPC, xem lại 60 fps (17/11)** (người dùng: "vẽ lại văng, ko đc tận dụng", "cpc có kiểu văng lộn lung tung
@@ -953,7 +959,7 @@ cáo, gói khởi đầu, thẻ mùa) để **đợt 2**.
   Mở app thì hủy hết. Người chơi tắt thông báo ở Android là xong, không có công tắc riêng (Cài đặt hết chỗ).
 - **Bố cục Màn hình chính**: hai ray nút thêm một hàng ở trên (y +152): trái **Quà ngày** (ấm), phải **Thử thách** (xanh);
   chấm đỏ có số khi có thứ để nhận (số, không chỉ màu). Popup kiểu bảng băng chung (ruy băng, nút X, Back đóng).
-- **Cân bằng**: mỗi tuần ~13 sao quà + 21 sao thử thách (gấp đôi nếu xem ▶); cả 44 skin trả tiền = 143 sao. Khi người chơi
+- **Cân bằng**: mỗi tuần ~13 sao quà + 21 sao thử thách (gấp đôi nếu xem ▶); cả 45 skin trả tiền = 148 sao. Khi người chơi
   mua hết skin, sao thưởng hết giá trị: cần thêm skin trước khi người chơi lâu năm nhiều lên.
 
 ## 14. Kế hoạch sản xuất
@@ -1098,8 +1104,7 @@ Code dùng chung: `UiKit.Cast` (nhân vật đứng theo chân), `UiKit.ListRow`
 - 16 khung, đợt 19/11 (tiếp): thêm `hang`, `hang_fast` (đu dây), `cheer_bare`, `walk_bare`. Còn dưới 16: `op_pull` (8),
   `lever`, `reach`, `grab`, `leap`, `ready`, `idle`/`idle_bare` (đứng yên + thở bằng code), `ball`/`ball_bare` (một hình
   xoay), `dive`, `ninja`.
-  - Đu dây 16 khung vẽ đủ một nhịp lắc (ra, về, sang bên kia, về) nên `PupRig.Swing` chạy thẳng vòng, không ping-pong,
-    giữ nhịp cũ (fps × 4/6).
+  - Đu dây 16 khung (08/12: ôm dây, cùng một tư thế) chạy theo pha dây (`DrivenPhase`), không ping-pong.
   - Bước đi tính theo quãng đường cho CẢ vòng (`WalkCycle = 0.88`), không theo từng khung: thêm khung không làm chân
     bước chậm lại (trước đó `WalkStep` mỗi khung khiến bộ 16 khung bước chậm gấp đôi).
   - Hải cẩu không mũ: mõm hở viền chỗ ria nên nền trắng tràn vào xoá cả đầu, xin "viền kín" 2 lần vẫn hở. Sửa trong
@@ -1215,11 +1220,11 @@ với ảnh" nên làm lại sát mẫu: nền sáng, bệ băng, khung lưới,
 - **Tín hiệu không chỉ bằng màu**: tab đang mở = dòng vàng cam + to hơn; thẻ đang chọn = viền vàng dày (hình riêng nằm sau thẻ:
   `Outline` của UI chỉ vẽ lại sprite viền tối) + to hơn; đang dùng = dải vàng cam + tick + chữ; đã có = tick + chữ; chưa đủ
   sao = ổ khóa + chữ mờ, vẫn bấm được và phần xem trước ghi "Cần thêm N sao".
-- **6 loại skin, 50 skin** (`Progress/Skins.cs`, mỗi loại có 1 bản "Cổ điển" miễn phí), **chỉ đổi hình, không đổi lối chơi**:
-  Trang phục (4) · Bóng (quả bóng trên cần máy phóng) · Vệt bay · Va chạm · Máy phóng · Dây đu (mỗi loại 9). Mọi skin đều
+- **6 loại skin, 51 skin** (`Progress/Skins.cs`, mỗi loại có 1 bản "Cổ điển" miễn phí), **chỉ đổi hình, không đổi lối chơi**:
+  Trang phục (5) · Bóng (quả bóng trên cần máy phóng) · Vệt bay · Va chạm · Máy phóng · Dây đu (mỗi loại 9). Mọi skin đều
   **vẽ**, không có skin đổi màu: tab Màu lông và shader `Recolor` đã bỏ (người dùng 07/12).
 - **Mua bằng sao** (người dùng 23/11: "bỏ cá đi, mua bằng sao"; bản đầu có tiền "cá" riêng, đã bỏ). Ví là
-  `spentStars`. Giá 1–5 sao, cả 44 skin trả tiền = 143 sao; sao kiếm vô hạn ở các lâu đài sinh tự động.
+  `spentStars`. Giá 1–5 sao, cả 45 skin trả tiền = 148 sao; sao kiếm vô hạn ở các lâu đài sinh tự động.
   Xóa dữ liệu lưu xóa cả skin (câu xác nhận có ghi).
 - **Save**: `skins` (id đã mua), `worn` (id đang dùng theo `SkinKind`, "" = cổ điển). `Skins.Normalize` bỏ id lạ/trùng
   (cả id màu lông cũ `fur_*`), không cho mặc thứ chưa sở hữu, xếp `worn` theo **loại của chính id** chứ không theo ô cũ
@@ -1233,7 +1238,9 @@ với ảnh" nên làm lại sát mẫu: nền sáng, bệ băng, khung lưới,
   khóa đồng tròn; cả 43 tờ đạt lần đầu cùng cách trên, mỗi tờ gửi 2 ảnh: tờ wave đã duyệt + tờ gốc). **Hiệp sĩ** (08/12: mũ sắt
   bạc hở mặt có lưới thông hơi + chùm lông đỏ, giáp ngực bạc, áo choàng đỏ có sao vàng, thắt lưng nâu khóa vàng; 2 tờ phải vẽ
   lại: một lần tải nhầm ảnh cũ trong chat dài, một lần mũ rơi vẫn là mũ len đỏ ở `stuck_bare` → câu lệnh phải nói rõ "the red
-  beanie LYING ON THE GROUND must become the helmet"). Mỗi tờ vẽ trong **một chat mới** (gửi tờ wave đã duyệt + tờ gốc): trong
+  beanie LYING ON THE GROUND must become the helmet"). **Đầu bếp** (08/12: mũ đầu bếp trắng cao có viền đỏ mảnh, áo
+  đầu bếp trắng 2 hàng nút vàng, khăn quàng đỏ nhỏ; 1 tờ phải vẽ lại: `stuck` lộn ngược nhưng ChatGPT vẽ mặt xuôi, miệng sát mũ →
+  câu lệnh phải nói "the FACE is upside down too, MOUTH ABOVE the eyes"; `launch_panic` ra 1261×1247, đưa về 1254 trước khi cắt). Mỗi tờ vẽ trong **một chat mới** (gửi tờ wave đã duyệt + tờ gốc): trong
   chat dài script tải ảnh lấy nhầm ảnh cũ; ảnh tạo ra có `alt` bắt đầu bằng "Ảnh được tạo", dùng nó để lấy đúng ảnh. Ảnh HUD + mũ rơi
   (`outfit_<tên>/hud_hat.png`) vẽ bằng cách gửi tờ mẫu bộ đồ + `outfit_pirate/hud_hat.png` làm khuôn bố cục; mũ rơi phải
   "nothing inside it", không thì dính lông (ninja phải vẽ lại riêng `hat_band.png`). Bộ đầu là **Hải tặc** (mũ ba góc đầu lâu có viền đỏ + áo thuyền trưởng đỏ viền
@@ -1243,6 +1250,10 @@ với ảnh" nên làm lại sát mẫu: nền sáng, bệ băng, khung lưới,
   `Assets/Art/Reference/outfit_<tên>/<tên tờ gốc>`, cắt bằng `python3 -I Tools/slice_sheets.py --outfit <tên>` thành
   `<tên>_pup_<anim>_<i>`; `Art.Outfit` đổi mọi hình `pup*` sang khung của bộ đang mặc (thiếu hoạt ảnh nào thì dùng khung
   gốc của hoạt ảnh đó). Mỗi hoạt ảnh được co về đúng cỡ trung bình của bản gốc (`match_classic`), nén ASTC 6×6.
+  09/12 (người dùng: "hàng trên thì lúc to lúc nhỏ"): khung bao của bản gốc phình theo khăn bay nên bộ đồ đứng yên to hơn
+  ~7 %, nhảy múa nhỏ hơn ~12 %. `even_outfit_queue` (chạy sau `--outfit`) kéo tỉ lệ bề rộng mũ (bộ đồ / gốc) của mọi động
+  tác hàng chờ về trung vị; bỏ qua động tác lệch >15 % (mũ nghiêng), `hattip` (mũ rời đầu) và pirate (vành mũ ba góc đo
+  không ổn định, tờ gốc vốn đều).
   Cách vẽ đạt: tờ đầu gửi kèm lời tả bộ đồ; các tờ sau trong cùng chat; **luôn so từng tờ với tờ gốc cạnh nhau**: ChatGPT
   hay chép tư thế của tờ trước khi hai tờ giống nhau (treo dây / bungee, các kiểu văng), tờ đó vẽ lại trong chat mới với
   2 ảnh (ảnh mẫu bộ đồ + tờ gốc).

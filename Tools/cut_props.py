@@ -66,6 +66,7 @@ SHEETS: dict[str, list[str | None]] = {
     "outfit_ninja/hat_band.png": ["ninja_pup_hat"],
     "outfit_viking/hud_hat.png": ["viking_hud_pup", "viking_pup_hat"],
     "outfit_knight/hud_hat.png": ["knight_hud_pup", "knight_pup_hat"],
+    "outfit_chef/hud_hat.png": ["chef_hud_pup", "chef_pup_hat"],
     # 23/11: the ice podium the selected skin stands on in the shop
     "shop_podium.png": ["shop_podium"],
     # 18/11: the red X that closes a modal (top-right corner of every panel)

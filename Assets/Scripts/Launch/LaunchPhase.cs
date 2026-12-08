@@ -236,7 +236,6 @@ namespace SealCatapult.Launch
             {
                 hanging.SwingSpeed = rope.Omega;
                 hanging.DrivenPhase = rope.Phase;
-                hanging.SwingLean = style == LaunchStyle.Swing ? rope.Lean : (float?)null;
             }
         }
 

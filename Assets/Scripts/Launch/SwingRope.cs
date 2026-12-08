@@ -33,6 +33,9 @@ namespace SealCatapult.Launch
         float length = IdleLength;
         bool carrying;
         Transform rider;
+        Transform hugger;   // the pup hugging the rope right now: the rope's tail runs on behind its back
+        PupRig huggerRig;
+        SpriteRenderer tail;
         float spriteWidth;
         float carrySwing = CarrySwingMin;
         bool bungee;
@@ -69,6 +72,10 @@ namespace SealCatapult.Launch
                 r.segments[i] = sr;
             }
             r.spriteWidth = r.segments[0].sprite != null ? r.segments[0].sprite.bounds.size.x : RopeWidth;
+            // 08/12: the swing frames show the pup hugging the rope, so the rope runs on past the grip, behind the pup.
+            r.tail = Art.Spawn(Progress.Skins.RopeSprite(ropeSkin), go.transform, anchor, RopeWidth, 6);
+            r.tail.drawMode = SpriteDrawMode.Tiled;
+            r.tail.enabled = false;
             r.angle = 0.15f;
             r.Draw();
             return r;
@@ -155,6 +162,14 @@ namespace SealCatapult.Launch
                 segments[i].size = new Vector2(spriteWidth, (d.magnitude + SegmentOverlap) / k);   // local units, before the uniform scale
                 a = b;
             }
+            tail.enabled = hugger != null && !bungee && huggerRig != null && huggerRig.ShowsDrawnSwing;
+            if (!tail.enabled) return;
+            // The drawn rope ran the whole frame, top (the grip) to bottom (past the hind flippers).
+            float tailLength = huggerRig.FrameHeight;
+            Vector2 down = hugger.rotation * Vector3.down;
+            tail.transform.position = end + down * (tailLength * 0.5f);
+            tail.transform.rotation = hugger.rotation;
+            tail.size = new Vector2(spriteWidth, (tailLength + SegmentOverlap) / k);
         }
 
         const int Segments = 6;
@@ -208,6 +223,7 @@ namespace SealCatapult.Launch
                 yield return null;
             }
             carrying = false;   // let go: the rope keeps its momentum and settles back into an idle sway
+            hugger = null;
         }
 
         /// <summary>Keep swinging with this pup hanging on (after Grab). `wildness` 0..1 grows with each pup in the queue:
@@ -237,9 +253,6 @@ namespace SealCatapult.Launch
             }
         }
 
-        /// <summary>Rope angle over the swing's reach, −1 .. 1 (0 = hanging straight down).</summary>
-        public float Lean => bungee ? 0f : Mathf.Clamp(angle / Mathf.Max(carrySwing, 0.01f), -1f, 1f);
-
         /// <summary>Rope angle from straight down, radians (0 = the bottom of the swing).</summary>
         public float Angle => angle;
 
@@ -248,21 +261,25 @@ namespace SealCatapult.Launch
         {
             Vector2 v = Velocity;
             rider = null;
+            hugger = null;
+            tail.enabled = false;   // the whack callback may run after this frame's Draw: no tail on the flying pup
             carrying = false;
             return v;
         }
 
         void Hang(Transform pup)
         {
-            // CPC (live, 16/11): the body whips further out than the rope and lies nearly flat at the ends of the swing.
-            // The hands stay on the rope end; only the body swings wider, capped just past horizontal.
-            float body = Mathf.Clamp(angle * (PupRig.SwingIsDrawn ? 1f : BodyWhip), -MaxBodyTilt, MaxBodyTilt);   // drawn swing frames lean on their own
+            // 08/12: the pup hugs the rope end and its body hangs in line with the rope (user: believable beats copying
+            // CPC's whip); the turn pivots on the grip.
+            float body = Mathf.Clamp(angle * BodyWhip, -MaxBodyTilt, MaxBodyTilt);
             Vector2 down = new Vector2(Mathf.Sin(body), -Mathf.Cos(body));
             pup.position = End + down * HangOffset;
             pup.rotation = Quaternion.Euler(0, 0, body * Mathf.Rad2Deg);
+            if (hugger != pup) huggerRig = pup.GetComponent<PupRig>();
+            hugger = pup;
         }
 
-        const float BodyWhip = 1.5f;                       // body angle per rope angle
+        const float BodyWhip = 1f;                         // body hangs in line with the rope (user 08/12: believable, not CPC)
         const float MaxBodyTilt = 95f * Mathf.Deg2Rad;
     }
 }

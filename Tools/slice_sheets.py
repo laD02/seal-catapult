@@ -308,9 +308,26 @@ def strip_ledge(img: Image.Image) -> Image.Image:
         y -= 1
     if y < h - 1:                     # a slab was there (frames on the rope have none)
         a[max(0, y - 3):, :, 3] = 0   # a few rows more take the slab's snow lip
-    out = Image.fromarray(a, "RGBA")
+    out = Image.fromarray(a)
     box = out.getchannel("A").getbbox()
     return out.crop(box) if box else out
+
+
+# Swing (08/12, user: "đẹp và nhìn hợp lí"): the pup hugs a flat #00FF00 rope drawn through the whole cell. The rope
+# anchors the frame (its top is the rope anchor), then is keyed out so the game draws its own rope skin behind the pup.
+GREEN_ROPE = {"swing"}
+
+
+def key_green(img: Image.Image) -> Image.Image:
+    a = np.asarray(img).copy()
+    rgb = a[..., :3].astype(int)
+    green = (rgb[..., 1] > rgb[..., 0] + 15) & (rgb[..., 1] > rgb[..., 2] + 15)   # the light fringe too
+    near = green.copy()
+    for d in (1, 2, 3):   # the rope's pale anti-aliased edge, not the pup's dark outline next to it
+        near[:, d:] |= green[:, :-d]
+        near[:, :-d] |= green[:, d:]
+    a[..., 3] = np.where(green | (near & (rgb.min(axis=-1) > 150)), 0, a[..., 3])
+    return Image.fromarray(a)
 
 
 def pad(img: Image.Image) -> Image.Image:
@@ -465,6 +482,8 @@ def main() -> None:
         except (ValueError, OSError, KeyError, IndexError, ZeroDivisionError) as e:   # a row that measures 0 (no beanie found) fails alone
             failed.append(f"{entry[0]}: {e}")
             print(f"{entry[0]}: FAILED, {e}")
+    if OUTFIT and not failed:   # a failed sheet leaves old frames on disk: do not resize those again
+        even_outfit_queue(OUTFIT)   # before the aliases: {outfit}_pup (the shop picture) copies the evened idle frame
     for alias, source in ALIASES.items():
         if OUTFIT:
             if alias.startswith("pup") and (OUT / f"{OUTFIT}_{source}.png").exists():
@@ -476,6 +495,65 @@ def main() -> None:
             print(f"alias {alias}: source {source}.png missing, old copy left as is")
     if failed:
         sys.exit("some sheets were not cut:\n  " + "\n  ".join(failed))
+
+
+def hat_width(img: Image.Image, share: float = 0.16) -> float:
+    """Width of the top band of the drawing: the hat, which is the same object in every queue pose of one outfit."""
+    a = np.asarray(img.getchannel("A")) > 128
+    rows = np.nonzero(a.any(axis=1))[0]
+    if rows.size == 0:
+        return 0.0
+    top, height = rows[0], rows[-1] - rows[0]
+    xs = np.nonzero(a[top:top + max(3, int(height * share))].any(axis=0))[0]
+    return float(xs[-1] - xs[0]) if xs.size else 0.0
+
+
+# Queue poses whose hat stays on the head (08/12, user: "hàng trên thì lúc to lúc nhỏ"). match_classic sizes each
+# outfit animation by its bounding box, but the classic box swells with the flying scarf, so outfit idle came out ~7 %
+# too big and dance ~12 % too small. The classic frames are even (even_size), so the outfit/classic hat ratio of each
+# pose is pulled to the median ratio of all of them.
+QUEUE_POSES = ("idle", "walk", "look", "wave", "hop", "dance", "yawn", "sneeze", "ready")   # not hattip: the hat leaves the head
+
+
+# The pirate's tricorn brim measures a different width in every pose (its raw sheets are already even by eye): skip it.
+HAT_UNMEASURABLE = {"pirate"}
+
+
+def even_outfit_queue(outfit: str) -> None:
+    if outfit in HAT_UNMEASURABLE:
+        return
+    def frames(prefix: str, anim: str) -> list[Path]:
+        return [p for p in (OUT / f"{prefix}pup_{anim}_{i}.png" for i in range(16)) if p.exists()]
+
+    def median_hat(paths: list[Path]) -> float:
+        widths = [w for w in (hat_width(Image.open(p)) for p in paths) if w > 0]
+        return float(np.median(widths)) if widths else 0.0
+
+    ratios = {}
+    for anim in QUEUE_POSES:
+        mine, classic = median_hat(frames(f"{outfit}_", anim)), median_hat(frames("", anim))
+        if mine and classic:
+            ratios[anim] = mine / classic
+    if len(ratios) < 3:
+        print(f"{outfit}: too few queue poses to even out ({len(ratios)})")
+        return
+    first = float(np.median(list(ratios.values())))
+    kept = [r for r in ratios.values() if 0.85 <= first / r <= 1.18]   # outliers do not steer the target
+    if not kept:
+        print(f"{outfit}: queue poses disagree, not evened")
+        return
+    target = float(np.median(kept))
+    for anim, ratio in ratios.items():
+        k = target / ratio
+        if not 0.85 <= k <= 1.18:   # a tilted hat (pirate wave/ready) measures wrong: leave that pose alone
+            print(f"  {anim}: hat is {1 / k:.2f}x the queue median, not touched (check this sheet by eye)")
+            continue
+        if abs(k - 1.0) < 0.04:   # hat widths are whole pixels: smaller steps are noise and would resample again
+            continue
+        for p in frames(f"{outfit}_", anim):
+            img = Image.open(p)
+            img.resize((max(1, round(img.width * k)), max(1, round(img.height * k))), Image.LANCZOS).save(p)
+        print(f"  {anim}: queue size x{k:.2f}")
 
 
 def box_size(img: Image.Image) -> float:
@@ -575,6 +653,8 @@ def cut_sheet(entry: tuple) -> None:
             scaled = [even_size(f) for f in scaled]
         try:
             placed = place(scaled, mode) if mode != "cell" else [pad(f) for f in scaled]
+            if anim in GREEN_ROPE:
+                placed = [key_green(f) for f in placed]
         except ValueError as e:
             raise ValueError(f"{anim}: {e}") from e
         results.append((anim, slots, placed))
