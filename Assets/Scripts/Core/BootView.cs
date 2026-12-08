@@ -19,6 +19,8 @@ namespace SealCatapult.Core
             QualitySettings.vSyncCount = 0;   // vSync would override the cap and render 90/120 fps on fast panels (heat, battery)
             Application.targetFrameRate = GameFps;
             SaveSystem.Load();
+            Ads.AdMob.Policy.WinsSinceAd = SaveSystem.Data.adWins;   // short sessions add up (GAME_DESIGN.md §13b)
+            Reminder.Init();   // clears the reminders: the player is here
             Ads.AdMob.Create();   // consent form (if required) shows over the logo, then ads preload in the background
             var cam = new GameObject("Main Camera") { tag = "MainCamera" }.AddComponent<Camera>();
             cam.gameObject.AddComponent<AudioListener>();

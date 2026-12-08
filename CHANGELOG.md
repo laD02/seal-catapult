@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+- Daily gift: a star gift every day on a 7-day calendar (1, 1, 2, 1, 2, 2 and 4 stars); keep your streak going, and
+  watch an ad to double the gift or to save a streak after one missed day.
+- Daily quests: three new quests every day (knock out bears, win levels, earn 3 stars, combos, a perfect level), each
+  worth a star, or two with an ad.
+- Chapter chest: the first win of a bonus or boss level opens a chest of stars, doubled by an optional ad.
+- Shop: watch an ad for a free star, three times a day.
+- A friendly evening reminder when today's gift is waiting (you can turn it off in Android settings).
+- Gifts, quests and chests pay stars you spend in the shop, the same as stars from levels.
 - A fourth hand-drawn outfit in the shop: the Knight, with a plumed helmet and a red tabard, for 5 stars.
 
 ## [0.2.0] — 2026-12-07

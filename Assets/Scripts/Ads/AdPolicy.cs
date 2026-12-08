@@ -2,20 +2,27 @@ namespace SealCatapult.Ads
 {
     /// <summary>
     /// When an ad may show (GAME_DESIGN.md §13b). Pure C#, no Unity calls, so EditMode tests cover every rule.
-    /// Counts are per session: reopening the game starts them again.
+    /// The win count is kept in the save (<see cref="WinsSinceAd"/>, 08/12) so short sessions add up; the cooldown is per session.
     /// </summary>
     public sealed class AdPolicy
     {
         /// <summary>One interstitial per this many level wins.</summary>
-        public const int InterstitialEveryWins = 4;
+        public const int InterstitialEveryWins = 3;
         /// <summary>Minimum time between two full-screen ads of any kind, in seconds.</summary>
-        public const float FullscreenCooldown = 180f;
+        public const float FullscreenCooldown = 120f;
         /// <summary>No interstitial until the player has cleared this many levels (counted from the save).</summary>
         public const int NewPlayerLevels = 3;
 
         int winsSinceAd;
         float lastAdTime = float.NegativeInfinity;
         int bonusLevel = -1;   // level the rewarded "+1 pup" was earned for; -1 = none
+
+        /// <summary>Level wins since the last full-screen ad; restored from and copied to the save by the game.</summary>
+        public int WinsSinceAd
+        {
+            get => winsSinceAd;
+            set => winsSinceAd = value < 0 ? 0 : value;
+        }
 
         public void RecordWin() => winsSinceAd++;
 

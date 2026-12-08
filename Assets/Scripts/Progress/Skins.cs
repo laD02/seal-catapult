@@ -217,7 +217,7 @@ namespace SealCatapult.Progress
             // fur colours. Invariant: changing a price or removing a skin changes every player's balance on the next load.
             int spent = 0;
             foreach (string id in owned) spent += Find(id).price;
-            data.spentStars = Math.Min(spent, Shop.TotalStars(data));   // a hand-edited save never shows a negative balance
+            data.spentStars = Math.Min(spent, Shop.Income(data));   // a hand-edited save never shows a negative balance
         }
 
         // ---- what the game draws ----

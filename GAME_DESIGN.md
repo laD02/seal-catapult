@@ -878,7 +878,7 @@ chen giữa màn, mỗi quy tắc chặn đúng một lời chê hay gặp ở t
 | Vị trí | Quy tắc | Chặn lời chê nào |
 |---|---|---|
 | Banner | **Không có.** Game ngang, hành động: banner che sân chơi và gây chạm nhầm | Banner che, chạm nhầm |
-| Interstitial | Chỉ khi bấm **Tiếp tục** trên thẻ thắng, trước khi sang màn sau. Tối đa **1 lần mỗi 4 màn thắng**; cách mọi quảng cáo toàn màn **≥ 180 giây**; chưa có khi người chơi mới qua dưới **3 màn**; không có sau màn thưởng và màn boss (thẻ kết thúc chặng), không có khi bấm Chơi lại hay Bản đồ | "Quảng cáo sau mỗi màn", quảng cáo ngay sau phần hướng dẫn |
+| Interstitial | Chỉ khi bấm **Tiếp tục** trên thẻ thắng, trước khi sang màn sau. Tối đa **1 lần mỗi 3 màn thắng** (08/12, trước là 4; đếm lưu trong save); cách mọi quảng cáo toàn màn **≥ 120 giây** (trước 180); chưa có khi người chơi mới qua dưới **3 màn**; không có sau màn thưởng và màn boss (thẻ kết thúc chặng), không có khi bấm Chơi lại hay Bản đồ | "Quảng cáo sau mỗi màn", quảng cáo ngay sau phần hướng dẫn |
 | Rewarded | Chỉ khi người chơi tự bấm nút có huy hiệu ▶: trên **thẻ thua**, nút "QC: +1 hải cẩu ▶" (tiếng Việt viết tắt cho vừa nút; ngôn ngữ khác ghi đủ chữ quảng cáo, vd. "Ad: +1 pup"); nút vàng chính luôn là lượt chơi lại miễn phí (R9) — chơi lại đúng màn đó với thêm 1 hải cẩu, dùng **một lần** (màn kế hay lần chơi lại sau đó trở lại bình thường) | Ép xem video; thua mãi là kẹt |
 | Khi quảng cáo lỗi / không mạng | Rewarded: hiện "Chưa có quảng cáo", **không tặng gì**. Interstitial: bỏ qua, sang màn luôn | Tắt mạng để lấy quà miễn phí; game treo chờ quảng cáo |
 | Âm thanh | Âm thanh game tắt (nút loa, menu tạm dừng, Cài đặt) thì quảng cáo cũng tắt tiếng (`MobileAds.SetApplicationMuted`) | Quảng cáo kêu to khi đã tắt âm |
@@ -887,7 +887,8 @@ chen giữa màn, mỗi quy tắc chặn đúng một lời chê hay gặp ở t
 Kỹ thuật: plugin Google Mobile Ads Unity (OpenUPM `com.google.ads.mobile`); quy tắc nằm ở lớp C# thuần
 `AdPolicy` (test EditMode), phần gọi SDK ở `Ads`. Bản test/QA và máy ảo luôn dùng **ID quảng cáo test** của Google;
 chỉ bản AAB phát hành dùng ID thật trong `AdsConfig.cs` (ID còn là chỗ trống thì vẫn dùng ID test và log lỗi, không
-crash). Đếm "4 màn thắng" và "180 giây" theo phiên chơi (mở lại game thì đếm lại); "3 màn" đếm theo save (màn có ≥ 1 sao).
+crash). Đếm "3 màn thắng" lưu trong save (`adWins`, 08/12: phiên ngắn cộng dồn), "120 giây" theo phiên; "3 màn" đếm theo
+save (màn có ≥ 1 sao).
 
 ## 13c. Ngôn ngữ và đánh giá trong app (người dùng 13/11/2026: "làm SEO thật tốt, ưu tiên EU")
 
@@ -919,6 +920,41 @@ crash). Đếm "4 màn thắng" và "180 giây" theo phiên chơi (mở lại ga
   tín hiệu cá nhân hóa quảng cáo. Bật khi consent quảng cáo cho phép (`AdMob.StartSdk`), tắt khi người chơi rút đồng ý ở
   Cài đặt → Quyền riêng tư. Không có consent thì không có số liệu (chấp nhận).
 - Editor và test: không gửi gì (`#if UNITY_ANDROID && !UNITY_EDITOR`).
+- Thêm 08/12: `rewarded_ad` (tên `ad_reward` Firebase giữ riêng; `placement`: gift, rescue, quest, chest, shop, pup; `earned`) để biết chỗ ▶ nào được bấm.
+
+## 13e. Quay lại mỗi ngày + thêm chỗ ▶ (người dùng 08/12/2026: "thêm các tính năng để tăng động lực người dùng và tăng thu nhập")
+
+Khảo sát 08/12: game chưa có gì kéo người chơi quay lại mỗi ngày, quảng cáo chỉ ở 2 chỗ. Học từ one-fill-line
+(`DESIGN.md` §7, §7b ở repo đó). Người dùng chốt: **thưởng bằng sao** (một ví duy nhất, không thêm tiền mới), IAP (Bỏ quảng
+cáo, gói khởi đầu, thẻ mùa) để **đợt 2**.
+
+- **Ví sao**: ví = sao kiếm từ màn + `bonusStars` (sao thưởng) − `spentStars` (`Shop.AvailableStars`). Sao thưởng chỉ để
+  tiêu ở Cửa hàng; mọi chỗ "sao của màn" (bản đồ, thống kê) vẫn đếm sao của màn. Xóa dữ liệu xóa cả sao thưởng.
+- **Quà ngày** (`Progress/Daily.cs`, `UI/DailyView.cs`): lịch 7 ô, quà theo ngày của chuỗi: **1, 1, 2, 1, 2, 2, 4 sao** rồi
+  lặp. Ngày theo **giờ máy** (ngày lịch địa phương). Nhận: nút vàng "Nhận +N" hoặc nút ▶ "×2" (xem hết mới được gấp đôi;
+  không có quảng cáo thì dòng "Chưa có quảng cáo", nút Nhận vẫn còn). Tự mở **một lần mỗi phiên** khi vào Màn hình chính mà
+  quà đang chờ (không đè truyện mở đầu).
+- **Chuỗi ngày**: nhận hôm sau thì chuỗi +1; bỏ đúng **một** ngày khi chuỗi ≥ 2 thì có nút ▶ "Giữ chuỗi" (xem hết = ngày bỏ
+  lỡ được lấp, chuỗi đi tiếp; không có quà cho ngày đó); bỏ lâu hơn thì về 1. Ghi `bestStreak`. Đồng hồ máy lùi lại thì quà
+  chỉ mở khi qua ngày đã nhận; lượt ▶ ở Cửa hàng và bộ thử thách cũng giữ theo ngày muộn nhất đã thấy (lật ngày không nạp
+  lại). Hệ quả chấp nhận: ai đặt đồng hồ tới tương lai rồi nhận quà thì phải chờ tới ngày đó (review 08/12).
+- **Thử thách ngày** (`Progress/Quests.cs`, `UI/QuestsView.cs`; không gọi "Nhiệm vụ" vì "Nhiệm vụ N" là tên màn): 3 thử thách khác loại mỗi ngày, chọn theo ngày (cùng ngày
+  cùng bộ): hạ N gấu (25/40), thắng N màn (3/5), 3 sao N lần (2), N lần một hải cẩu hạ ≥ 3 gấu (2), 1 màn hoàn hảo. Mỗi
+  thử thách **+1 sao**, ▶ ×2 = +2. Tính ở `GameManager.Finish` cho mọi lượt (chơi lại cũng tính). Thử thách xong chưa nhận thì
+  nút ở Màn hình chính có chấm đỏ + số; hết ngày chưa nhận thì mất.
+- **Rương chương**: thắng **lần đầu** màn kết thúc chương (màn cá, màn boss: `GameManager.IsChapterEnd`) được **+2 sao**, ghi
+  vào save ngay lúc thắng (tắt app giữa chừng không mất). Bảng rương hiện trên thẻ thắng, có ▶ ×2 (+2 nữa) và nút OK.
+- **▶ +1 sao ở Cửa hàng**: nút ▶ cạnh ví, **3 lượt mỗi ngày**, chấm số lượt còn lại; hết lượt thì ẩn.
+- **Interstitial** (§13b đổi): 1 lần mỗi **3** màn thắng, cách ≥ **120 s**, bộ đếm màn thắng **lưu trong save** (`adWins`);
+  vẫn không trước 3 màn, không sau màn cuối chương.
+- **Thông báo nhắc chơi** (`Core/Reminder.cs`, gói `com.unity.mobile.notifications`): xin quyền Android 13 lần đầu nhận quà
+  ngày (không xin lúc mở app). Khi app xuống nền: hủy thông báo cũ, đặt 1 thông báo **19:00** (hôm nay nếu quà chưa nhận và
+  chưa tới 19:00, không thì ngày mai) "Quà hôm nay đang chờ" (chuỗi ≥ 2 thì nhắc giữ chuỗi), và 1 thông báo sau **3 ngày**.
+  Mở app thì hủy hết. Người chơi tắt thông báo ở Android là xong, không có công tắc riêng (Cài đặt hết chỗ).
+- **Bố cục Màn hình chính**: hai ray nút thêm một hàng ở trên (y +152): trái **Quà ngày** (ấm), phải **Thử thách** (xanh);
+  chấm đỏ có số khi có thứ để nhận (số, không chỉ màu). Popup kiểu bảng băng chung (ruy băng, nút X, Back đóng).
+- **Cân bằng**: mỗi tuần ~13 sao quà + 21 sao thử thách (gấp đôi nếu xem ▶); cả 44 skin trả tiền = 143 sao. Khi người chơi
+  mua hết skin, sao thưởng hết giá trị: cần thêm skin trước khi người chơi lâu năm nhiều lên.
 
 ## 14. Kế hoạch sản xuất
 

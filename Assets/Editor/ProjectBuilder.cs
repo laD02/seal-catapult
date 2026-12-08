@@ -77,6 +77,32 @@ namespace SealCatapult.EditorTools
         /// later levels. Never upload it.</summary>
         public static void BuildApkQa() => BuildAndroid(false, true);
 
+        const string NotifyDir = "Assets/Art/Notify";   // Tools/make_notify_icons.py
+
+        /// <summary>The reminder's icons (Core/Reminder.cs, GAME_DESIGN.md §13e) and a restart keeps the reminders. False
+        /// (and the build stops) when an icon is missing: Android drops a notification whose small icon does not exist.</summary>
+        static bool ConfigureNotifications()
+        {
+            Unity.Notifications.NotificationSettings.AndroidSettings.RescheduleOnDeviceRestart = true;
+            Unity.Notifications.NotificationSettings.AndroidSettings.ClearDrawableResources();
+            foreach (var (id, file, type) in new[]
+            {
+                ("icon_small", "notify_small.png", Unity.Notifications.NotificationIconType.Small),
+                ("icon_large", "notify_large.png", Unity.Notifications.NotificationIconType.Large),
+            })
+            {
+                var image = AssetDatabase.LoadAssetAtPath<Texture2D>($"{NotifyDir}/{file}");
+                if (image == null)
+                {
+                    Debug.LogError($"[SealCatapult] {NotifyDir}/{file} missing: run Tools/make_notify_icons.py");
+                    if (Application.isBatchMode) EditorApplication.Exit(1);
+                    return false;
+                }
+                Unity.Notifications.NotificationSettings.AndroidSettings.AddDrawableResource(id, image, type);
+            }
+            return true;
+        }
+
         /// <summary>Re-applies the sprite import settings to every frame in Resources/Art. Frames the slicer adds later
         /// import as "Multiple" by default and then fail to load as one Sprite (16/11: the new queue fidgets fell back
         /// to old side-view frames and flickered). Run after Tools/slice_sheets.py.</summary>
@@ -98,6 +124,7 @@ namespace SealCatapult.EditorTools
         {
             ConfigurePlayer();
             ConfigureAudio();
+            if (!ConfigureNotifications()) return;
             EditorUserBuildSettings.buildAppBundle = appBundle;
             if (appBundle && !ConfigureSigning()) return;
             if (!appBundle) PlayerSettings.Android.useCustomKeystore = false;

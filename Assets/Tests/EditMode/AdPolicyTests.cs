@@ -14,9 +14,9 @@ namespace SealCatapult.Tests
             return p;
         }
 
-        [Test] public void NoInterstitialBeforeFourWins() => Assert.IsFalse(WithWins(3).ShouldShowInterstitial(1000f, Veteran, false));
+        [Test] public void NoInterstitialBeforeThreeWins() => Assert.IsFalse(WithWins(2).ShouldShowInterstitial(1000f, Veteran, false));
 
-        [Test] public void InterstitialOnTheFourthWin() => Assert.IsTrue(WithWins(4).ShouldShowInterstitial(1000f, Veteran, false));
+        [Test] public void InterstitialOnTheThirdWin() => Assert.IsTrue(WithWins(3).ShouldShowInterstitial(1000f, Veteran, false));
 
         [Test] public void NewPlayerSeesNoInterstitial() => Assert.IsFalse(WithWins(4).ShouldShowInterstitial(1000f, Veteran - 1, false));
 
@@ -28,8 +28,8 @@ namespace SealCatapult.Tests
             var p = WithWins(4);
             p.RecordFullscreenAd(1000f);
             for (int i = 0; i < 4; i++) p.RecordWin();
-            Assert.IsFalse(p.ShouldShowInterstitial(1000f + AdPolicy.FullscreenCooldown - 1f, Veteran, false), "inside 180 s");
-            Assert.IsTrue(p.ShouldShowInterstitial(1000f + AdPolicy.FullscreenCooldown, Veteran, false), "after 180 s");
+            Assert.IsFalse(p.ShouldShowInterstitial(1000f + AdPolicy.FullscreenCooldown - 1f, Veteran, false), "inside the cooldown");
+            Assert.IsTrue(p.ShouldShowInterstitial(1000f + AdPolicy.FullscreenCooldown, Veteran, false), "after the cooldown");
         }
 
         [Test]
@@ -43,9 +43,9 @@ namespace SealCatapult.Tests
         [Test]
         public void WinsKeepCountingWhenNoAdWasReady()
         {
-            var p = WithWins(4);   // 4th win: allowed, but no ad was loaded, so nothing recorded
+            var p = WithWins(3);   // 3rd win: allowed, but no ad was loaded, so nothing recorded
             p.RecordWin();
-            Assert.IsTrue(p.ShouldShowInterstitial(1000f, Veteran, false), "the 5th win still qualifies");
+            Assert.IsTrue(p.ShouldShowInterstitial(1000f, Veteran, false), "the 4th win still qualifies");
         }
 
         [Test]
@@ -59,6 +59,15 @@ namespace SealCatapult.Tests
             for (int i = 0; i < 4; i++) p.RecordWin();
             Assert.IsTrue(p.ShouldShowInterstitial(1000f, Veteran, false), "cooldown cleared");
             Assert.AreEqual(0, p.TakeBonusPups(2), "bonus cleared");
+        }
+
+        [Test]
+        public void RestoredWinCountCarriesOverASession()
+        {
+            var p = new AdPolicy { WinsSinceAd = AdPolicy.InterstitialEveryWins };   // read back from the save at boot
+            Assert.IsTrue(p.ShouldShowInterstitial(0f, Veteran, false));
+            p.RecordFullscreenAd(0f);
+            Assert.AreEqual(0, p.WinsSinceAd, "an ad restarts the count the save keeps");
         }
 
         [Test]

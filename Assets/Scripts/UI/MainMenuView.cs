@@ -61,7 +61,54 @@ namespace SealCatapult.UI
                 {
                     SaveSystem.Data.seenIntro = true;
                     SaveSystem.Save();
+                    MaybeOpenGift();
                 });
+            else MaybeOpenGift();
+        }
+
+        /// <summary>The gift opens by itself once a session while it waits (GAME_DESIGN.md §13e).</summary>
+        static bool giftOffered;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() => giftOffered = false;
+
+        void MaybeOpenGift()
+        {
+            if (giftOffered || !Progress.Daily.GiftReady(SaveSystem.Data, Progress.Daily.Today)) return;
+            giftOffered = true;
+            OpenGift();
+        }
+
+        /// <summary>The daily popups live on their own canvas: a menu rebuild (stars changed) must not close them.</summary>
+        Transform Popups
+        {
+            get
+            {
+                if (popups == null) popups = UiKit.CreateCanvas("MenuPopups", 15).transform;
+                return popups;
+            }
+        }
+
+        Transform popups;
+        DailyView gift;
+        QuestsView quests;
+
+        void OpenGift()
+        {
+            if (gift == null) gift = DailyView.Show(Popups, Rebuild);
+        }
+
+        void OpenQuests()
+        {
+            if (quests == null) quests = QuestsView.Show(Popups, Rebuild);
+        }
+
+        /// <summary>Back from the background, maybe on a new day: the badges and the waiting gift are read again.</summary>
+        void OnApplicationPause(bool paused)
+        {
+            if (paused || canvas == null) return;
+            Rebuild();
+            if (quests == null) MaybeOpenGift();   // never on top of the quests the player is reading
         }
 
         void OnDestroy()
@@ -115,6 +162,14 @@ namespace SealCatapult.UI
             var rail = new Vector2(300, 112);
             UiKit.Button(root, Loc.T("shop"), ButtonStyle.Warm, new Vector2(0f, 0.5f), new Vector2(24, 20), rail, () => shop.Open(), "glyph_shop");
             UiKit.Button(root, Loc.T("story"), ButtonStyle.Teal, new Vector2(0f, 0.5f), new Vector2(24, -112), rail, () => IntroView.Play(null), "glyph_book");   // its own painted mark (ui_icon_book.png): ▶ is Play
+            // Daily play (GAME_DESIGN.md §13e): one more row on top of each rail, a badge when something waits.
+            int today = Progress.Daily.Today;
+            var giftButton = UiKit.Button(root, Loc.T("daily_gift"), ButtonStyle.Warm, new Vector2(0f, 0.5f), new Vector2(24, 152), rail, OpenGift,
+                Art.Has("glyph_gift") ? "glyph_gift" : "star_full");
+            Popup.Badge(giftButton.transform, Progress.Daily.GiftReady(data, today) ? 1 : 0);
+            var questButton = UiKit.Button(root, Loc.T("quests"), ButtonStyle.Teal, new Vector2(1f, 0.5f), new Vector2(-24, 152), rail, OpenQuests,
+                Art.Has("glyph_quest") ? "glyph_quest" : "row_star");
+            Popup.Badge(questButton.transform, Progress.Quests.ToClaim(data, today));
             UiKit.Button(root, Loc.T("map"), ButtonStyle.Teal, new Vector2(1f, 0.5f), new Vector2(-24, 20), rail,
                 () => SceneLoader.Load(SceneLoader.LevelMap), "glyph_map");
             UiKit.Button(root, Loc.T("stats"), ButtonStyle.Teal, new Vector2(1f, 0.5f), new Vector2(-24, -112), rail,
@@ -134,6 +189,16 @@ namespace SealCatapult.UI
         void HandleBack()
         {
             if (ScreenFader.LoadPending || IntroView.HandleBack() || settings.HandleBack() || info.HandleBack() || shop.HandleBack()) return;
+            if (gift != null)
+            {
+                gift.Close();
+                return;
+            }
+            if (quests != null)
+            {
+                quests.Close();
+                return;
+            }
             if (statsPopup != null)
             {
                 Destroy(statsPopup);

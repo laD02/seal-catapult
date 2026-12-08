@@ -196,7 +196,7 @@ namespace SealCatapult.Core
                 // Back pauses a running level and leaves a finished one (the result card has no pause).
                 // Not while Retry/Continue is already leaving (wipe or ad): a second load would replace that one.
                 if (Current != State.Won && Current != State.Lost) TogglePause();
-                else if (!ScreenFader.LoadPending) ToMap();
+                else if (!result.CloseChest() && !ScreenFader.LoadPending) ToMap();   // an open chest popup closes first
             }
             if (Current == State.Launch && GameInput.ActionPressed()) launch.TryFire();
             else if (Current == State.Transition && Time.time > missionShownAt + MissionTapGrace && GameInput.ActionPressed()) ContinueMission();
@@ -317,9 +317,11 @@ namespace SealCatapult.Core
             GameInput.GameplayEnabled = false;
             Application.targetFrameRate = BootView.StillFps;   // the result card is a still screen (heat, battery)
             hud.ShowHint(false);
+            var data = SaveSystem.Data;
             if (won)
             {
                 AdMob.Policy.RecordWin();
+                data.adWins = AdMob.Policy.WinsSinceAd;   // saved below: short sessions add up
                 AdMob.TryConsentAgain();   // a player offline at launch gets the consent check once back online
             }
             // The fish run ends only when the pups run out, so it is rated on the fish caught, not on pups left.
@@ -328,19 +330,22 @@ namespace SealCatapult.Core
                 : StarRating.Rules(won, puffersLeft, score, level.threeStarScore);
             int stars = (rules.passed ? 1 : 0) + (rules.second ? 1 : 0) + (rules.third ? 1 : 0);
             bool perfect = won && attack.Perfect;
-            var data = SaveSystem.Data;
             int previous = data.StarsOf(LevelIndex);
             data.Record(LevelIndex, stars, perfect);
             if (previous == 0 && stars > 0) MapView.HopFrom = LevelIndex;   // the map shows the hero hopping on
             // Statistics count every attempt, won or lost.
             data.totalBears += attack.BearsDown;
             foreach (int d in attack.Dives) data.AddDive(d);
+            int questsDone = Quests.Record(data, Daily.Today, won, stars, perfect, attack.BearsDown, attack.Dives);
+            // The chapter chest: the first win of a bonus or boss level, paid now so a kill before the card loses nothing.
+            bool chest = won && previous == 0 && IsChapterEnd(level);
+            if (chest) data.bonusStars += ChestStars;
             SaveSystem.Save();
             Analytics.GameAnalytics.LevelEnd(LevelIndex + 1, won, stars, exits != null ? exits.Count : 0);
             AudioManager.Sfx(won ? "win" : "lose", 0f);
             bool bonus = level.kind == LevelKind.Bonus;
             result.Show(LevelIndex + 1, won, perfect, rules, bonus ? attack.FishCollected : attack.BearsDown,
-                bonus ? attack.FishTotal : attack.BearsRequired, bonus, level.kind == LevelKind.Boss);
+                bonus ? attack.FishTotal : attack.BearsRequired, bonus, level.kind == LevelKind.Boss, questsDone, chest ? ChestStars : 0);
             if (InAppReview.ShouldAsk(data, LevelIndex, won)) StartCoroutine(InAppReview.AskOnce());
         }
 
@@ -406,6 +411,16 @@ namespace SealCatapult.Core
             AdMob.InterstitialThen(cleared, chapterEnd, () => SceneLoader.Load(SceneLoader.LevelMap));
         }
 
+        /// <summary>Bonus stars in the chest of a chapter's first clear (GAME_DESIGN.md §13e); an ad doubles them.</summary>
+        public const int ChestStars = 2;
+
+        /// <summary>The chest's ▶ x2 was watched: the same stars again (the first ones were paid on the win).</summary>
+        public static void AddChestStars()
+        {
+            SaveSystem.Data.bonusStars += ChestStars;
+            SaveSystem.Save();
+        }
+
         /// <summary>The bonus (fish) and boss levels close a chapter: no interstitial when leaving them.</summary>
         public static bool IsChapterEnd(LevelData level)
         {
@@ -419,7 +434,7 @@ namespace SealCatapult.Core
         {
             if (leaving) return;
             leaving = true;
-            AdMob.ShowRewarded(earned =>
+            AdMob.ShowRewarded("pup", earned =>
             {
                 if (this == null) return;   // the level was left while the ad was up: nothing here to retry or relabel
                 leaving = false;

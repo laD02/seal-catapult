@@ -71,7 +71,10 @@ The game is landscape: `adb shell settings put system user_rotation 1` after boo
 frame for this build (Vulkan surface); capture through the emulator console instead:
 `adb emu screenrecord screenshot <dir>` (saves a portrait PNG, rotate it 90°). `Pixel_PlayStore_34` is nearly full with
 other projects' apps, so installs fail with `INSTALL_FAILED_INSUFFICIENT_STORAGE`; QA uses the fresh AVD `Pixel_QA_34`
-(create with `avdmanager create avd -n Pixel_QA_34 -k "system-images;android-34;google_apis_playstore;arm64-v8a" -d pixel_3a`).
+(create with `avdmanager create avd -n Pixel_QA_34 -k "system-images;android-34;google_apis_playstore;arm64-v8a" -d pixel_3a`). By 2026-12-08 `Pixel_QA_34`'s
+/data was ~85% full too (the QA APK unpacks to ~560 MB): move old captures off `/sdcard` first. Other sessions on this
+Mac use the same AVD: `pgrep -fl qemu-system` before `adb emu kill`, and never kill an emulator another session started.
+The screenshot may come out landscape already: rotate only when it is taller than wide.
 
 **Ads and consent in QA:** the QA APK (development build) uses Google's test ad units and asks UMP to act as an EU
 player (`ConsentDebugSettings.DebugGeography = EEA` in `AdMob.TryConsent`), so the GDPR form and the Settings "Privacy"
@@ -135,6 +138,15 @@ created 2026-11-16** (Firebase APIs only, no app restriction): the `google-servi
 key, which is restricted to `com.onelinefill.game` and made Firebase Installations answer 403 ACCESS_DENIED. Collection is off in the manifest and turned on
 after ads consent. Check events live: `adb shell setprop debug.firebase.analytics.app <package>`, then Firebase console →
 Analytics → DebugView.
+
+## Daily play and reminders
+
+Rules: `GAME_DESIGN.md` §13e. Code: `Progress/Daily.cs` (gift, streak, shop ad stars), `Progress/Quests.cs` (daily
+quests), `UI/DailyView.cs`, `UI/QuestsView.cs`, `UI/Popup.cs`, `Core/Reminder.cs` (local notifications,
+`com.unity.mobile.notifications` 2.5.0). Notification icons: `python3 Tools/make_notify_icons.py` writes
+`Assets/Art/Notify/`; `ProjectBuilder` registers them (`icon_small`, `icon_large`) before every Android build. Test a
+reminder on the emulator: take the gift, allow notifications, send the app to the background, then move the clock
+(`adb shell su 0 date ...`) past 19:00.
 
 ## Ads (AdMob)
 

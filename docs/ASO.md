@@ -150,6 +150,7 @@ What's inside
 • 50 skins bought with stars: hand-drawn outfits (Pirate, Ninja, Viking, Knight), catapults, ropes, catapult balls, flight trails and impact effects
 • Floor buttons, ice gates, bumpers and TNT in later levels
 • A stats page: bears knocked out, double, triple and quadruple combos, Perfect missions
+• A daily gift on a 7-day calendar, daily streaks, three new quests every day and a chest of stars for each chapter
 • Hand-painted cartoon art and a short opening story
 
 Play your way
@@ -189,6 +190,7 @@ Có gì trong game
 • 50 skin mua bằng sao: trang phục vẽ tay (Hải tặc, Ninja, Viking, Hiệp sĩ), máy phóng, dây đu, bóng máy phóng, vệt bay và hiệu ứng va chạm
 • Nút sàn, cổng băng, vòng bật và thùng TNT ở các màn sau
 • Trang thống kê: tổng gấu đã hạ, số lần hạ 2, 3, 4 gấu một lượt, số màn hoàn hảo
+• Quà mỗi ngày theo lịch 7 ngày, chuỗi ngày, 3 thử thách mới mỗi ngày và rương sao cho mỗi chương
 • Tranh hoạt hình vẽ tay và một đoạn truyện mở đầu ngắn
 
 Chơi theo cách của bạn
@@ -285,6 +287,7 @@ Das steckt drin
 • 50 Skins für Sterne: handgezeichnete Outfits (Pirat, Ninja, Wikinger, Ritter), Katapulte, Seile, Katapultbälle, Flugspuren und Treffereffekte
 • Bodenschalter, Eistore, Bumper und TNT in späteren Leveln
 • Eine Statistikseite: besiegte Bären, Zweier-, Dreier- und Viererkombos, perfekte Missionen
+• Ein Tagesgeschenk im 7-Tage-Kalender, Tagesserien, jeden Tag drei neue Aufgaben und eine Sternentruhe für jedes Kapitel
 • Handgemalte Cartoon-Grafik und eine kurze Vorgeschichte
 
 Spiel, wie du willst
@@ -323,6 +326,7 @@ Au programme
 • 50 skins à acheter avec des étoiles : tenues dessinées à la main (Pirate, Ninja, Viking, Chevalier), catapultes, cordes, balles de catapulte, traînées et effets d'impact
 • Interrupteurs au sol, portes de glace, bumpers et TNT dans les niveaux suivants
 • Une page de statistiques : ours mis K.O., combos doubles, triples et quadruples, missions parfaites
+• Un cadeau chaque jour sur un calendrier de 7 jours, des séries, trois nouveaux défis par jour et un coffre d'étoiles par chapitre
 • Des dessins façon dessin animé peints à la main et une courte histoire d'introduction
 
 Joue à ta façon
@@ -361,6 +365,7 @@ Qué incluye
 • 50 aspectos que se compran con estrellas: atuendos dibujados a mano (Pirata, Ninja, Vikingo, Caballero), catapultas, cuerdas, bolas de catapulta, estelas y efectos de impacto
 • Interruptores en el suelo, puertas de hielo, rebotadores y TNT en los niveles posteriores
 • Una página de estadísticas: osos derribados, combos dobles, triples y cuádruples, misiones perfectas
+• Un regalo diario en un calendario de 7 días, rachas, tres retos nuevos cada día y un cofre de estrellas por capítulo
 • Dibujos animados pintados a mano y una breve historia inicial
 
 Juega a tu manera
@@ -399,6 +404,7 @@ Cosa c'è dentro
 • 50 skin da comprare con le stelle: completi disegnati a mano (Pirata, Ninja, Vichingo, Cavaliere), catapulte, corde, palle da catapulta, scie ed effetti d'impatto
 • Pulsanti a terra, cancelli di ghiaccio, respingenti e TNT nei livelli successivi
 • Una pagina di statistiche: orsi messi KO, combo doppie, triple e quadruple, missioni perfette
+• Un regalo ogni giorno su un calendario di 7 giorni, serie di giorni, tre nuove sfide al giorno e un forziere di stelle per capitolo
 • Grafica a cartone animato dipinta a mano e una breve storia iniziale
 
 Gioca come vuoi
@@ -437,6 +443,7 @@ Co jest w grze
 • 50 skórek za gwiazdki: ręcznie rysowane stroje (Pirat, Ninja, Wiking, Rycerz), katapulty, liny, kule katapulty, smugi i efekty uderzeń
 • Przyciski w podłodze, lodowe bramy, odbijacze i TNT w dalszych poziomach
 • Strona statystyk: znokautowane niedźwiedzie, combo podwójne, potrójne i poczwórne, perfekcyjne misje
+• Dzienny prezent w 7-dniowym kalendarzu, serie dni, trzy nowe wyzwania każdego dnia i skrzynia gwiazdek za każdy rozdział
 • Ręcznie malowana grafika w stylu kreskówki i krótka historia na początek
 
 Graj po swojemu

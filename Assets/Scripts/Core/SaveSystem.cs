@@ -8,6 +8,7 @@ namespace SealCatapult.Core
     public class SaveData
     {
         public const int LevelCount = 18;    // the hand-made levels; the arrays grow past it as generated castles are played (no end)
+        const int MaxBonusStars = 100000;    // a hand-edited save cannot overflow the wallet
 
         public int version = 1;
         public int[] stars = new int[LevelCount];     // best stars per level, 0..3
@@ -30,6 +31,19 @@ namespace SealCatapult.Core
         // Skin shop (Progress/Skins.cs): skins are bought with stars (spentStars).
         public string[] skins = new string[0];          // ids of the skins bought (the free "classic" ones are never stored)
         public string[] worn = new string[0];           // id worn per SkinKind; "" = that kind's classic
+        // Daily play (GAME_DESIGN.md §13e). Days are local calendar days since 2000-01-01 (Progress/Daily.Today).
+        public int bonusStars;                          // stars from gifts, quests, chests and shop ads: spent like level stars
+        public int giftDay = -1;                        // day the daily gift was last taken; -1 = never
+        public int giftStreak;                          // consecutive days the gift was taken, ending on giftDay
+        public int bestStreak;
+        public int adStarsDay = -1;                     // day of the shop's "+1 star" ads, and how many were watched that day
+        public int adStarsUsed;
+        public int questDay = -1;                     // day the three quests below were rolled for
+        public int[] questIds = new int[0];           // index into Quests.Pool, one per slot
+        public int[] questProgress = new int[0];
+        public int[] questClaimed = new int[0];       // 1 = reward taken
+        public int adWins;                              // level wins since the last full-screen ad (AdPolicy, kept across sessions)
+        public bool askedNotify;                        // the Android 13 notification permission was asked once
 
         /// <summary>Repairs data from older or hand-edited files so the game never indexes out of range.</summary>
         public void Normalize()
@@ -42,7 +56,8 @@ namespace SealCatapult.Core
             perfect = Resize(perfect, levels, 0, 1);
             musicVolume = float.IsNaN(musicVolume) ? DefaultMusic : Mathf.Clamp01(musicVolume);   // Clamp01 keeps NaN
             sfxVolume = float.IsNaN(sfxVolume) ? DefaultSfx : Mathf.Clamp01(sfxVolume);
-            int earned = 0;
+            bonusStars = Mathf.Clamp(bonusStars, 0, MaxBonusStars);
+            int earned = bonusStars;
             foreach (int s in stars) earned += s;
             spentStars = Mathf.Clamp(spentStars, 0, earned);   // the shop balance never goes negative
             totalBears = Mathf.Max(0, totalBears);
@@ -50,7 +65,12 @@ namespace SealCatapult.Core
             combo3 = Mathf.Max(0, combo3);
             combo4 = Mathf.Max(0, combo4);
             if (Array.IndexOf(Loc.Codes, language) < 0) language = "";
-            SealCatapult.Progress.Skins.Normalize(this);
+            giftStreak = Mathf.Max(0, giftStreak);
+            bestStreak = Mathf.Max(bestStreak, giftStreak);
+            adStarsUsed = Mathf.Max(0, adStarsUsed);
+            adWins = Mathf.Max(0, adWins);
+            SealCatapult.Progress.Quests.Normalize(this);
+            SealCatapult.Progress.Skins.Normalize(this);   // after bonusStars: the balance it allows counts them
         }
 
         /// <summary>Best stars of a level; 0 for one never won (the arrays only reach as far as levels were played).</summary>
@@ -162,7 +182,9 @@ namespace SealCatapult.Core
                 muted = keep.muted,
                 language = keep.language,
                 reviewAsked = keep.reviewAsked,
+                askedNotify = keep.askedNotify,   // like the review: Android's answer belongs to the install, not the progress
             };
+            Ads.AdMob.Policy.WinsSinceAd = 0;   // the next win copies the policy's count back into the save
             SealCatapult.Progress.Skins.NotifyChanged();   // skins go with the progress: pups go back to classic
             Save();
         }

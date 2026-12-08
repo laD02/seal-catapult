@@ -235,6 +235,15 @@ namespace SealCatapult.Ads
             }));
         }
 
+        /// <summary>Restarts the cooldown and the win count, and saves the count. Runs when the queued callback is drained,
+        /// most likely as the ad closes, so a kill during the ad can still bring the old count back.</summary>
+        static void RecordFullscreenAd()
+        {
+            Policy.RecordFullscreenAd(Time.realtimeSinceStartup);
+            SaveSystem.Data.adWins = 0;
+            SaveSystem.Save();
+        }
+
         static bool Fresh(float loadedAt) => Time.realtimeSinceStartup - loadedAt < MaxAge;
 
         /// <summary>Shows an interstitial if the rules allow and one is ready, then runs <paramref name="next"/>
@@ -267,7 +276,7 @@ namespace SealCatapult.Ads
             ad.OnAdFullScreenContentOpened += () => Post(() =>
             {
                 opened = true;
-                Policy.RecordFullscreenAd(Time.realtimeSinceStartup);
+                RecordFullscreenAd();
             });
             ad.OnAdFullScreenContentClosed += () => Post(Finish);
             ad.OnAdFullScreenContentFailed += _ => Post(Finish);
@@ -277,8 +286,15 @@ namespace SealCatapult.Ads
         }
 
         /// <summary>Opt-in rewarded ad. <paramref name="result"/> gets true only when the reward was earned; false when
-        /// no ad is ready (offline, no fill, no consent), so the caller says "No ad available" and gives nothing.</summary>
-        public static void ShowRewarded(Action<bool> result)
+        /// no ad is ready (offline, no fill, no consent), so the caller says "No ad available" and gives nothing.
+        /// <paramref name="placement"/> names the ▶ button for analytics (GAME_DESIGN.md §13d).</summary>
+        public static void ShowRewarded(string placement, Action<bool> result) => Rewarded(earned =>
+        {
+            Analytics.GameAnalytics.AdReward(placement, earned);
+            result(earned);
+        });
+
+        static void Rewarded(Action<bool> result)
         {
             var self = instance;
             var ad = self != null ? self.rewarded : null;
@@ -301,7 +317,7 @@ namespace SealCatapult.Ads
             ad.OnAdFullScreenContentOpened += () => Post(() =>
             {
                 opened = true;
-                Policy.RecordFullscreenAd(Time.realtimeSinceStartup);
+                RecordFullscreenAd();
             });
             ad.OnAdFullScreenContentClosed += () => Post(() => self.StartCoroutine(After(RewardGrace, Finish)));
             ad.OnAdFullScreenContentFailed += _ => Post(Finish);

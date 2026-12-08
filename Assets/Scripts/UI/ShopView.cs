@@ -91,6 +91,7 @@ namespace SealCatapult.UI
             title.enableAutoSizing = true;
             title.fontSizeMin = 30;
             title.fontSizeMax = 58;
+            AdStarButton(bar, data);
 
             var body = UiKit.Node(root, "Body");
             body.anchorMin = Vector2.zero;
@@ -112,6 +113,28 @@ namespace SealCatapult.UI
                 TextAlignmentOptions.Left, true);
             heading.textWrappingMode = TextWrappingModes.NoWrap;
             BuildSkins(frame, body, data, (SkinKind)tab, animate);
+        }
+
+        /// <summary>▶ "+1" beside the wallet (GAME_DESIGN.md §13e): a few rewarded ads a day for a star each; gone when
+        /// today's are used. The badge counts what is left.</summary>
+        void AdStarButton(Transform bar, SaveData data)
+        {
+            int day = Daily.Today;   // the count shown is the one paid, even if midnight passes while the ad plays
+            int left = Daily.AdStarsLeft(data, day);
+            if (left <= 0) return;
+            var button = Popup.AdButton(bar, Loc.T("ad_star"), new Vector2(1f, 0.5f), new Vector2(-298, 0), new Vector2(260, 104), "shop", earned =>
+            {
+                if (earned && Daily.TakeAdStar(SaveSystem.Data, day))
+                {
+                    SaveSystem.Save();
+                    AudioManager.Sfx("star");
+                    note = null;
+                    onChanged?.Invoke();
+                }
+                else if (!earned) note = Loc.T("ad_none");
+                if (canvas.enabled) Rebuild(false);
+            });
+            Popup.Badge(button.transform, left);
         }
 
         // ---------- tabs ----------

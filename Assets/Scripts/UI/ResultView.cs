@@ -31,7 +31,10 @@ namespace SealCatapult.UI
         /// star's rule names the boss.</param>
         /// <param name="rules">Which star rules were met; each star sits over its own rule, so the middle one can
         /// stay empty while the third is earned.</param>
-        public void Show(int levelNumber, bool won, bool perfect, (bool passed, bool second, bool third) rules, int down, int required, bool bonus, bool boss)
+        /// <param name="questsDone">Daily quests this attempt completed: a line under the card says so.</param>
+        /// <param name="chestStars">Stars of the chapter chest this win paid (0: none): its popup follows the card.</param>
+        public void Show(int levelNumber, bool won, bool perfect, (bool passed, bool second, bool third) rules, int down, int required, bool bonus, bool boss,
+            int questsDone = 0, int chestStars = 0)
         {
             canvas.enabled = true;
             var overlay = UiKit.Overlay(canvas.transform, "Overlay");
@@ -112,6 +115,16 @@ namespace SealCatapult.UI
                 if (!earned[i]) rule.alpha = 0.6f;   // with the empty star above it: shape, not only colour
             }
 
+            // Daily quests finished by this attempt (GAME_DESIGN.md §13e): one line in the air under the card.
+            if (questsDone > 0)
+            {
+                var done = UiKit.Text(holder, Loc.T("quest_done") + " (" + Loc.T("quests") + ")", 44, UiKit.Center, new Vector2(0, -500),
+                    new Vector2(1000, 60), Color.white, TMPro.TextAlignmentOptions.Center, true);
+                done.raycastTarget = false;
+                done.gameObject.AddComponent<PopIn>().delay = 1f;
+            }
+            if (won && chestStars > 0) StartCoroutine(ChestAfter(overlay, chestStars));
+
             // CPC: one main button at the bottom right. Map and Retry are small round buttons at the bottom left.
             var round = new Vector2(110, 110);
             UiKit.Button(panel, null, ButtonStyle.Teal, UiKit.BottomLeft, new Vector2(50, 40), round, game.ToMap, "glyph_map");
@@ -147,6 +160,54 @@ namespace SealCatapult.UI
             }
             adLabel = ad.GetComponentInChildren<TMPro.TextMeshProUGUI>();
         }
+
+        const float ChestDelay = 1.4f;   // after the stars have popped in
+
+        /// <summary>The chapter chest (GAME_DESIGN.md §13e): its stars were paid on the win; ▶ x2 adds them again.
+        /// A Top-anchored y is the top edge (UiKit.Place pivots on the anchor).</summary>
+        IEnumerator ChestAfter(RectTransform overlay, int stars)
+        {
+            yield return new WaitForSecondsRealtime(ChestDelay);
+            if (overlay == null) yield break;
+            chestPopup = Popup.Open(overlay, Loc.T("chest_title"), new Vector2(820, 640), () => CloseChest(), out var panel);
+            var chest = UiKit.Image(panel, Art.Has("chest_open") ? "chest_open" : "star_full", UiKit.Top, new Vector2(0, -130), new Vector2(220, 220));
+            chest.raycastTarget = false;
+            chest.gameObject.AddComponent<Bob>().amplitude = 8f;
+            var got = UiKit.Text(panel, Loc.T("stars_plus", stars), 64, UiKit.Top, new Vector2(0, -360), new Vector2(700, 80), Color.white,
+                TMPro.TextAlignmentOptions.Center, true);
+            got.raycastTarget = false;
+            var note = UiKit.Text(panel, "", 36, UiKit.Top, new Vector2(0, -440), new Vector2(700, 50), Color.white,
+                TMPro.TextAlignmentOptions.Center, true);
+            note.raycastTarget = false;
+            AudioManager.Sfx("star");
+            UiKit.Button(panel, Loc.T("continue"), ButtonStyle.Gold, UiKit.Bottom, new Vector2(-190, 40), new Vector2(340, 110), () => CloseChest());
+            Button ad = null;
+            ad = Popup.AdButton(panel, Loc.T("ad_double"), UiKit.Bottom, new Vector2(190, 40), new Vector2(340, 110), "chest", earned =>
+            {
+                if (earned) GameManager.AddChestStars();   // paid even if the popup is gone by now
+                if (got == null) return;
+                if (!earned)
+                {
+                    note.text = Loc.T("ad_none");   // under the line, so what was paid stays readable
+                    return;
+                }
+                got.text = Loc.T("stars_plus", stars * 2);
+                note.text = "";
+                AudioManager.Sfx("star");
+                Destroy(ad.gameObject);
+            });
+        }
+
+        /// <summary>Android Back, X or Continue over the chest: closes it (the card stays). True when a chest was open,
+        /// even if it stays up because its ▶ reward is still on its way.</summary>
+        public bool CloseChest()
+        {
+            if (chestPopup == null) return false;
+            if (!Popup.AdBusy) Destroy(chestPopup);
+            return true;
+        }
+
+        GameObject chestPopup;
 
         /// <summary>UI confetti of stars and snowflakes bursting from the top of the screen.</summary>
         static IEnumerator Confetti(RectTransform parent)

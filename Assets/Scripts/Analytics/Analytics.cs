@@ -53,6 +53,10 @@ namespace SealCatapult.Analytics
         public static void LevelEnd(int level, bool won, int stars, int pupsOut) =>
             Log("level_end", ("level_name", level.ToString()), ("success", won ? 1 : 0), ("stars", stars), ("pups_out", pupsOut));
 
+        /// <summary>A rewarded ad offered by a ▶ button: where (gift, rescue, quest, chest, shop, pup) and whether it paid.</summary>
+        public static void AdReward(string placement, bool earned) =>
+            Log("rewarded_ad", ("placement", placement), ("earned", earned ? 1 : 0));   // "ad_reward" is reserved by Firebase
+
         static void Log(string name, params (string key, object value)[] parameters)
         {
 #if UNITY_ANDROID && !UNITY_EDITOR
