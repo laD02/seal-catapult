@@ -65,6 +65,8 @@ namespace SealCatapult.Core
             ["sk_viking"] = new[] { "Viking", "Viking", "Wikinger", "Viking", "Vikingo", "Vichingo", "Wiking" },
             ["sk_knight"] = new[] { "Knight", "Hiệp sĩ", "Ritter", "Chevalier", "Caballero", "Cavaliere", "Rycerz" },
             ["sk_chef"] = new[] { "Chef", "Đầu bếp", "Koch", "Chef", "Chef", "Cuoco", "Kucharz" },
+            ["sk_astronaut"] = new[] { "Astronaut", "Phi hành gia", "Astronaut", "Astronaute", "Astronauta", "Astronauta", "Astronauta" },
+            ["sk_cowboy"] = new[] { "Cowboy", "Cao bồi", "Cowboy", "Cow-boy", "Vaquero", "Cowboy", "Kowboj" },
             ["sk_dragon"] = new[] { "Dragon", "Rồng", "Drache", "Dragon", "Dragón", "Drago", "Smok" },
             ["sk_rocket"] = new[] { "Rocket", "Tên lửa", "Rakete", "Fusée", "Cohete", "Razzo", "Rakieta" },
             ["sk_bamboo"] = new[] { "Bamboo", "Tre", "Bambus", "Bambou", "Bambú", "Bambù", "Bambus" },

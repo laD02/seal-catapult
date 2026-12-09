@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 - A fifth hand-drawn outfit in the shop: the Chef, with a tall white hat and a buttoned chef jacket, for 5 stars.
+- A sixth outfit: the Astronaut, with a round white space helmet and a puffy spacesuit, for 5 stars.
+- A seventh outfit: the Cowboy, with a brown cowboy hat, a red polka-dot bandana and a leather vest with a sheriff star, for 5 stars.
 - Redrawn rope swing: the pup now hugs the rope with its flippers and swings along with it, in every outfit.
 - Pups in outfits no longer grow and shrink as they fidget in the waiting line.
 

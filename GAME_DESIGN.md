@@ -959,7 +959,7 @@ cáo, gói khởi đầu, thẻ mùa) để **đợt 2**.
   Mở app thì hủy hết. Người chơi tắt thông báo ở Android là xong, không có công tắc riêng (Cài đặt hết chỗ).
 - **Bố cục Màn hình chính**: hai ray nút thêm một hàng ở trên (y +152): trái **Quà ngày** (ấm), phải **Thử thách** (xanh);
   chấm đỏ có số khi có thứ để nhận (số, không chỉ màu). Popup kiểu bảng băng chung (ruy băng, nút X, Back đóng).
-- **Cân bằng**: mỗi tuần ~13 sao quà + 21 sao thử thách (gấp đôi nếu xem ▶); cả 45 skin trả tiền = 148 sao. Khi người chơi
+- **Cân bằng**: mỗi tuần ~13 sao quà + 21 sao thử thách (gấp đôi nếu xem ▶); cả 47 skin trả tiền = 158 sao. Khi người chơi
   mua hết skin, sao thưởng hết giá trị: cần thêm skin trước khi người chơi lâu năm nhiều lên.
 
 ## 14. Kế hoạch sản xuất
@@ -1220,11 +1220,11 @@ với ảnh" nên làm lại sát mẫu: nền sáng, bệ băng, khung lưới,
 - **Tín hiệu không chỉ bằng màu**: tab đang mở = dòng vàng cam + to hơn; thẻ đang chọn = viền vàng dày (hình riêng nằm sau thẻ:
   `Outline` của UI chỉ vẽ lại sprite viền tối) + to hơn; đang dùng = dải vàng cam + tick + chữ; đã có = tick + chữ; chưa đủ
   sao = ổ khóa + chữ mờ, vẫn bấm được và phần xem trước ghi "Cần thêm N sao".
-- **6 loại skin, 51 skin** (`Progress/Skins.cs`, mỗi loại có 1 bản "Cổ điển" miễn phí), **chỉ đổi hình, không đổi lối chơi**:
-  Trang phục (5) · Bóng (quả bóng trên cần máy phóng) · Vệt bay · Va chạm · Máy phóng · Dây đu (mỗi loại 9). Mọi skin đều
+- **6 loại skin, 53 skin** (`Progress/Skins.cs`, mỗi loại có 1 bản "Cổ điển" miễn phí), **chỉ đổi hình, không đổi lối chơi**:
+  Trang phục (7) · Bóng (quả bóng trên cần máy phóng) · Vệt bay · Va chạm · Máy phóng · Dây đu (mỗi loại 9). Mọi skin đều
   **vẽ**, không có skin đổi màu: tab Màu lông và shader `Recolor` đã bỏ (người dùng 07/12).
 - **Mua bằng sao** (người dùng 23/11: "bỏ cá đi, mua bằng sao"; bản đầu có tiền "cá" riêng, đã bỏ). Ví là
-  `spentStars`. Giá 1–5 sao, cả 45 skin trả tiền = 148 sao; sao kiếm vô hạn ở các lâu đài sinh tự động.
+  `spentStars`. Giá 1–5 sao, cả 47 skin trả tiền = 158 sao; sao kiếm vô hạn ở các lâu đài sinh tự động.
   Xóa dữ liệu lưu xóa cả skin (câu xác nhận có ghi).
 - **Save**: `skins` (id đã mua), `worn` (id đang dùng theo `SkinKind`, "" = cổ điển). `Skins.Normalize` bỏ id lạ/trùng
   (cả id màu lông cũ `fur_*`), không cho mặc thứ chưa sở hữu, xếp `worn` theo **loại của chính id** chứ không theo ô cũ
@@ -1240,7 +1240,7 @@ với ảnh" nên làm lại sát mẫu: nền sáng, bệ băng, khung lưới,
   lại: một lần tải nhầm ảnh cũ trong chat dài, một lần mũ rơi vẫn là mũ len đỏ ở `stuck_bare` → câu lệnh phải nói rõ "the red
   beanie LYING ON THE GROUND must become the helmet"). **Đầu bếp** (08/12: mũ đầu bếp trắng cao có viền đỏ mảnh, áo
   đầu bếp trắng 2 hàng nút vàng, khăn quàng đỏ nhỏ; 1 tờ phải vẽ lại: `stuck` lộn ngược nhưng ChatGPT vẽ mặt xuôi, miệng sát mũ →
-  câu lệnh phải nói "the FACE is upside down too, MOUTH ABOVE the eyes"; `launch_panic` ra 1261×1247, đưa về 1254 trước khi cắt). Mỗi tờ vẽ trong **một chat mới** (gửi tờ wave đã duyệt + tờ gốc): trong
+  câu lệnh phải nói "the FACE is upside down too, MOUTH ABOVE the eyes"; `launch_panic` ra 1261×1247, đưa về 1254 trước khi cắt). **Phi hành gia** (09/12: mũ du hành trắng tròn hở mặt, viền mặt cam, ăng-ten bóng vàng; áo du hành trắng phồng, cổ cam, hộp xanh trước ngực, cổ tay cam; 9 tờ phải vẽ lại: ChatGPT đội mũ cho các tờ gốc đầu trần (`fling_star`, `fling_top`, `flung`, `slide`, `r2`, `t4`) → câu lệnh phải nói "the head stays BARE fur in EVERY frame: NO helmet, NO antenna"; `r2` gốc giữ nguyên hướng, game tự xoay → đừng bảo "rotated"; `i` vỡ lưới; `z` mất dáng giơ tay và vẽ thêm dây → "do NOT draw any cord"). **Cao bồi** (09/12: mũ cao bồi nâu vành cong, dải mũ nâu đậm; khăn cổ đỏ chấm trắng; áo gi-lê da nâu ngắn có sao cảnh sát trưởng vàng; câu lệnh đã có sẵn các bài học của Phi hành gia nên chỉ 1 tờ phải vẽ lại: `drop_jump` bị vẽ thành nhảy → tả rõ từng hàng "ngồi, một tay che miệng cười, NOT jumping"). Mỗi tờ vẽ trong **một chat mới** (gửi tờ wave đã duyệt + tờ gốc): trong
   chat dài script tải ảnh lấy nhầm ảnh cũ; ảnh tạo ra có `alt` bắt đầu bằng "Ảnh được tạo", dùng nó để lấy đúng ảnh. Ảnh HUD + mũ rơi
   (`outfit_<tên>/hud_hat.png`) vẽ bằng cách gửi tờ mẫu bộ đồ + `outfit_pirate/hud_hat.png` làm khuôn bố cục; mũ rơi phải
   "nothing inside it", không thì dính lông (ninja phải vẽ lại riêng `hat_band.png`). Bộ đầu là **Hải tặc** (mũ ba góc đầu lâu có viền đỏ + áo thuyền trưởng đỏ viền

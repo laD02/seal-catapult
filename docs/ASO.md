@@ -147,7 +147,7 @@ How it plays
 What's inside
 • 18 levels in two areas: Frost Bay (10 fortress levels, a bonus fish level and a boss level with caged pups to free) and the Glacier River (6 harder fortresses)
 • Up to 3 stars per level, and a Perfect badge for knocking out every bear
-• 51 skins bought with stars: hand-drawn outfits (Pirate, Ninja, Viking, Knight, Chef), catapults, ropes, catapult balls, flight trails and impact effects
+• 53 skins bought with stars: hand-drawn outfits (Pirate, Ninja, Viking, Knight, Chef, Astronaut, Cowboy), catapults, ropes, catapult balls, flight trails and impact effects
 • Floor buttons, ice gates, bumpers and TNT in later levels
 • A stats page: bears knocked out, double, triple and quadruple combos, Perfect missions
 • A daily gift on a 7-day calendar, daily streaks, three new quests every day and a chest of stars for each chapter
@@ -187,7 +187,7 @@ Cách chơi
 Có gì trong game
 • 18 màn ở hai vùng: Vịnh Băng Giá (10 màn pháo đài, một màn thưởng nhặt cá và một màn boss có lồng nhốt hải cẩu con) và Sông Băng (6 pháo đài khó hơn)
 • Tối đa 3 sao mỗi màn, và huy hiệu Hoàn hảo khi hạ hết gấu
-• 51 skin mua bằng sao: trang phục vẽ tay (Hải tặc, Ninja, Viking, Hiệp sĩ, Đầu bếp), máy phóng, dây đu, bóng máy phóng, vệt bay và hiệu ứng va chạm
+• 53 skin mua bằng sao: trang phục vẽ tay (Hải tặc, Ninja, Viking, Hiệp sĩ, Đầu bếp, Phi hành gia, Cao bồi), máy phóng, dây đu, bóng máy phóng, vệt bay và hiệu ứng va chạm
 • Nút sàn, cổng băng, vòng bật và thùng TNT ở các màn sau
 • Trang thống kê: tổng gấu đã hạ, số lần hạ 2, 3, 4 gấu một lượt, số màn hoàn hảo
 • Quà mỗi ngày theo lịch 7 ngày, chuỗi ngày, 3 thử thách mới mỗi ngày và rương sao cho mỗi chương
@@ -284,7 +284,7 @@ So wird gespielt
 Das steckt drin
 • 18 Level in zwei Gebieten: die Frostbucht (10 Festungslevel, ein Bonuslevel mit Fischen und ein Bosslevel mit gefangenen Robbenbabys) und der Gletscherfluss (6 schwerere Festungen)
 • Bis zu 3 Sterne pro Level und ein Perfekt-Abzeichen, wenn alle Bären fallen
-• 51 Skins für Sterne: handgezeichnete Outfits (Pirat, Ninja, Wikinger, Ritter, Koch), Katapulte, Seile, Katapultbälle, Flugspuren und Treffereffekte
+• 53 Skins für Sterne: handgezeichnete Outfits (Pirat, Ninja, Wikinger, Ritter, Koch, Astronaut, Cowboy), Katapulte, Seile, Katapultbälle, Flugspuren und Treffereffekte
 • Bodenschalter, Eistore, Bumper und TNT in späteren Leveln
 • Eine Statistikseite: besiegte Bären, Zweier-, Dreier- und Viererkombos, perfekte Missionen
 • Ein Tagesgeschenk im 7-Tage-Kalender, Tagesserien, jeden Tag drei neue Aufgaben und eine Sternentruhe für jedes Kapitel
@@ -323,7 +323,7 @@ Comment jouer
 Au programme
 • 18 niveaux dans deux zones : la Baie Gelée (10 niveaux de forteresse, un niveau bonus de poissons et un niveau de boss avec des bébés phoques en cage) et la Rivière Glacée (6 forteresses plus dures)
 • Jusqu'à 3 étoiles par niveau, et un badge Parfait quand tous les ours tombent
-• 51 skins à acheter avec des étoiles : tenues dessinées à la main (Pirate, Ninja, Viking, Chevalier, Chef), catapultes, cordes, balles de catapulte, traînées et effets d'impact
+• 53 skins à acheter avec des étoiles : tenues dessinées à la main (Pirate, Ninja, Viking, Chevalier, Chef, Astronaute, Cow-boy), catapultes, cordes, balles de catapulte, traînées et effets d'impact
 • Interrupteurs au sol, portes de glace, bumpers et TNT dans les niveaux suivants
 • Une page de statistiques : ours mis K.O., combos doubles, triples et quadruples, missions parfaites
 • Un cadeau chaque jour sur un calendrier de 7 jours, des séries, trois nouveaux défis par jour et un coffre d'étoiles par chapitre
@@ -362,7 +362,7 @@ Cómo se juega
 Qué incluye
 • 18 niveles en dos zonas: la Bahía Helada (10 niveles de fortaleza, un nivel extra de peces y un nivel de jefe con crías enjauladas) y el Río Glaciar (6 fortalezas más difíciles)
 • Hasta 3 estrellas por nivel y una insignia Perfecto si caen todos los osos
-• 51 aspectos que se compran con estrellas: atuendos dibujados a mano (Pirata, Ninja, Vikingo, Caballero, Chef), catapultas, cuerdas, bolas de catapulta, estelas y efectos de impacto
+• 53 aspectos que se compran con estrellas: atuendos dibujados a mano (Pirata, Ninja, Vikingo, Caballero, Chef, Astronauta, Vaquero), catapultas, cuerdas, bolas de catapulta, estelas y efectos de impacto
 • Interruptores en el suelo, puertas de hielo, rebotadores y TNT en los niveles posteriores
 • Una página de estadísticas: osos derribados, combos dobles, triples y cuádruples, misiones perfectas
 • Un regalo diario en un calendario de 7 días, rachas, tres retos nuevos cada día y un cofre de estrellas por capítulo
@@ -401,7 +401,7 @@ Come si gioca
 Cosa c'è dentro
 • 18 livelli in due zone: la Baia Gelata (10 livelli fortezza, un livello bonus con i pesci e un livello boss con cuccioli in gabbia) e il Fiume Glaciale (6 fortezze più difficili)
 • Fino a 3 stelle per livello e un distintivo Perfetto quando cadono tutti gli orsi
-• 51 skin da comprare con le stelle: completi disegnati a mano (Pirata, Ninja, Vichingo, Cavaliere, Cuoco), catapulte, corde, palle da catapulta, scie ed effetti d'impatto
+• 53 skin da comprare con le stelle: completi disegnati a mano (Pirata, Ninja, Vichingo, Cavaliere, Cuoco, Astronauta, Cowboy), catapulte, corde, palle da catapulta, scie ed effetti d'impatto
 • Pulsanti a terra, cancelli di ghiaccio, respingenti e TNT nei livelli successivi
 • Una pagina di statistiche: orsi messi KO, combo doppie, triple e quadruple, missioni perfette
 • Un regalo ogni giorno su un calendario di 7 giorni, serie di giorni, tre nuove sfide al giorno e un forziere di stelle per capitolo
@@ -440,7 +440,7 @@ Jak grać
 Co jest w grze
 • 18 poziomów w dwóch krainach: Mroźna Zatoka (10 poziomów z fortecami, poziom bonusowy z rybami i poziom z bossem, gdzie trzeba uwolnić małe foki z klatek) oraz Lodowa Rzeka (6 trudniejszych fortec)
 • Do 3 gwiazdek na poziom i odznaka Perfekcyjnie, gdy padną wszystkie niedźwiedzie
-• 51 skórek za gwiazdki: ręcznie rysowane stroje (Pirat, Ninja, Wiking, Rycerz, Kucharz), katapulty, liny, kule katapulty, smugi i efekty uderzeń
+• 53 skórek za gwiazdki: ręcznie rysowane stroje (Pirat, Ninja, Wiking, Rycerz, Kucharz, Astronauta, Kowboj), katapulty, liny, kule katapulty, smugi i efekty uderzeń
 • Przyciski w podłodze, lodowe bramy, odbijacze i TNT w dalszych poziomach
 • Strona statystyk: znokautowane niedźwiedzie, combo podwójne, potrójne i poczwórne, perfekcyjne misje
 • Dzienny prezent w 7-dniowym kalendarzu, serie dni, trzy nowe wyzwania każdego dnia i skrzynia gwiazdek za każdy rozdział
@@ -478,7 +478,7 @@ Gotowy? Załaduj katapultę i wystrzel swoją pierwszą fokę.
 | 2 | Pha 1: hải cẩu đu dây ngay trên máy bắn, cần đang quét lên | Tap to launch through the gap | Chạm đúng lúc, bay qua khe |
 | 3 | Combo: chữ "×2"/"×3" lớn giữa màn, gấu lộn nhào | Bounce for big combos | Nảy liên tiếp, combo cực đã |
 | 4 | Thẻ kết quả thắng: 3 sao + "Nhiệm vụ hoàn hảo!" | Earn 3 stars and Perfect badges | Giành 3 sao và huy hiệu Hoàn hảo |
-| 5 | Cửa hàng: tab Trang phục, Viking trên bệ | 51 skins to collect | 51 skin để sưu tầm |
+| 5 | Cửa hàng: tab Trang phục, Viking trên bệ | 53 skins to collect | 53 skin để sưu tầm |
 | 6 | Bản đồ Vịnh Băng Giá với nút boss có lồng | 18 levels in two areas, a bonus and a boss | 18 màn ở hai vùng, màn thưởng và boss |
 | 7 | Màn boss: gấu boss trên bệ, lồng nhốt hải cẩu con | Free the caged pups | Giải cứu hải cẩu bị nhốt |
 | 8 | Tranh truyện mở đầu (story_5: Pip thoát) | Plays offline, no account | Chơi không cần mạng |
